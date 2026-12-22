@@ -19,7 +19,8 @@
   "exports": {
     ".": "./skills/family-shopping/scripts/core.mjs",
     "./ireland": "./skills/family-shopping/scripts/ireland.mjs",
-    "./capture": "./skills/family-shopping/scripts/capture.mjs"
+    "./capture": "./skills/family-shopping/scripts/capture.mjs",
+    "./supply": "./skills/family-shopping/scripts/supply.mjs"
   },
   "scripts": {
     "test": "node --test",
