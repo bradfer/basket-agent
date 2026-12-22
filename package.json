@@ -1,0 +1,42 @@
+{
+  "name": "@bradfer/basket-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Family grocery shopping guardrails and multi-agent coordination for personal assistants",
+  "keywords": [
+    "mcp",
+    "agent-skills",
+    "groceries",
+    "shopping",
+    "agentic-commerce",
+    "household",
+    "approval"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": "./skills/family-shopping/scripts/core.mjs",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node skills/family-shopping/scripts/basket.mjs demo_shop",
+    "mcp": "node skills/family-shopping/scripts/basket.mjs mcp"
+  },
+  "bin": {
+    "basket-agent": "bin/basket-agent.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "examples",
+    "server.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bradfer/basket-agent.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.bradfer/basket-agent"
+}

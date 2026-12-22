@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bradfer/basket-agent",
+  "description": "Compare household grocery quotes, resolve duplicate requests and check carts before approval.",
+  "repository": {
+    "url": "https://github.com/bradfer/basket-agent",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@bradfer/basket-agent",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
