@@ -108,3 +108,57 @@ export function household(initial,roles){
  }
  return {read,dispatch,consume}
 }
+
+// Opt-in single-process pilot. Host assigns a fresh opaque run ID and owns the private journal.
+export function auditedHousehold(initial,roles,{runId,append}={}){
+  need(typeof runId==='string'&&/^[A-Za-z0-9_-]{8,80}$/.test(runId)&&typeof append==='function','invalid_journal')
+  const grants=structuredClone(roles)
+  const room=household(initial,grants)
+  const aliases=new Map(Object.keys(grants).map((id,i)=>[id,'p'+(i+1)]))
+  const actions=new Set(['request','resolve','approve','revoke'])
+  const reasons=new Set(['access_denied','missing_retry_key','key_reused','stale_revision','owner_only',
+    'approval_blocked','unsupported_action','invalid_request','duplicate_requestId'])
+  let seq=0,locked=false,busy=false
+  function check(){
+    need(!locked,'journal_unavailable')
+    need(!busy,'journal_busy')
+  }
+  function record(actor,operation,now,execute){
+    check()
+    need(Number.isSafeInteger(now)&&now>=0,'invalid_clock')
+    busy=true
+    try{
+      const before=room.read().policy.revision
+      let result,reason
+      try{result=execute()}
+      catch(error){reason=reasons.has(error?.message)?error.message:'invalid_input'}
+      const outcome=reason?'denied':result.replayed?'retry':operation==='consume'?
+        (result.matched?'matched':'stopped'):'accepted'
+      const event=Object.freeze({runId,sequence:++seq,at:now,operation,
+        participant:operation==='consume'?'host':aliases.get(actor)??'unknown',
+        role:operation==='consume'?'host':aliases.has(actor)&&['owner','contributor'].includes(grants[actor])?grants[actor]:'unknown',
+        before,after:room.read().policy.revision,outcome,reason:reason??null,may_pay:false})
+      // An unacknowledged write leaves state uncertain. Quarantine this instance, including reads.
+      try{
+        const ack=append(event)
+        if(ack instanceof Promise)ack.catch(()=>{})
+        need(ack===true,'missing_ack')
+      }catch{
+        locked=true
+        throw Error('journal_unavailable')
+      }
+      if(reason)throw Error(reason)
+      return result
+    }finally{busy=false}
+  }
+  return {
+    read(){check();return room.read()},
+    dispatch(actor,action,now=Date.now()){
+      return record(actor,actions.has(action?.type)?action.type:'unknown',now,()=>{
+        need(typeof actor==='string','access_denied')
+        return room.dispatch(actor,action,now)
+      })
+    },
+    consume(cart,now=Date.now()){return record(null,'consume',now,()=>room.consume(cart,now))}
+  }
+}

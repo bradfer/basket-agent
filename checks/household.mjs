@@ -1,11 +1,13 @@
 // This file runs from an isolated installation directory, not the source tree.
 import assert from 'node:assert/strict'
-import {household,compareCart} from '@bradfer/basket-agent'
+import {auditedHousehold,compareCart} from '@bradfer/basket-agent'
 import {importIreland} from '@bradfer/basket-agent/ireland'
 import {fixture} from './node_modules/@bradfer/basket-agent/examples/ireland.mjs'
 const now=Date.now()
 const {policy}=fixture(now)
-const room=household(policy,{a:'contributor',b:'contributor',owner:'owner'})
+const journal=[]
+const room=auditedHousehold(policy,{a:'contributor',b:'contributor',owner:'owner'},
+  {runId:'test-0001',append:event=>{journal.push(event);return true}})
 for (const [index,actor] of ['a','b'].entries()){
  const request={type:'request',key:'milk',revision:index+1,item:{id:'whole-milk',pack:'2L',qty:1}}
  room.dispatch(actor,request,now)
@@ -35,3 +37,6 @@ assert.equal(compareCart({policy:active,quotes,cart:changed}).status,'stop_and_r
 assert.deepEqual(room.consume(changed,now+1000),{matched:false,may_pay:false})
 assert.deepEqual(room.consume(cart,now+1000),{matched:false,may_pay:false})
 console.log('PASS: two contributors, retries, owner resolution, stale rejection, synthetic Irish quotes, changed cart and replay blocked')
+assert.deepEqual(journal.map(e=>e.outcome),['accepted','retry','accepted','retry','denied','accepted','denied','accepted','stopped','stopped'])
+assert.equal(journal.at(-1).sequence,10)
+console.log('PASS: 10 ordered audit events including retries, denied approval and stopped handoffs')

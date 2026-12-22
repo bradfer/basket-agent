@@ -9,3 +9,7 @@ The 0.1.0 baseline passed 29 tests. Add ten fixed discovery searches, unavailabl
 ### IE-01 · Irish retailer snapshot import
 
 Add the 0.2.0 host entry point and a synthetic three-store, two-agent end-to-end scenario. No retailer access or new MCP privilege. Store-specific IDs require trusted mappings. Reject invalid context, stale evidence and ambiguous matches. Calculated unit prices are for display. Corrected a test expectation after checking the fixture (€1.40 / 0.8 kg = €1.75/kg). Local verification passed 52 tests plus both installed-package checks. Roll back the package and manifest together to 0.1.0 if host integrations cannot import the new module.
+
+### AUD-01 · Private household decision journal
+
+Add an opt-in audited coordinator and exclusive local JSON Lines example. Preserve the original in-memory coordinator. Reject missing or asynchronous acknowledgements. Quarantine on write failure. Tests cover denial, retry, revocation, attempted injection, failed persistence, re-entry, changed cart and replay. Rollback means pausing audited sessions and reconciling any uncertain journal before reverting. Never fall back silently to unaudited actions.
