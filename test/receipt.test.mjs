@@ -106,3 +106,26 @@ test('actual receipt needs matching actual feed mode and never claims realised s
  assert.equal(result.simulation,false)
  assert.equal(result.realisedSavings,null)
 })
+test('1,000 fee and evidence combinations reconcile with an independent minimum',()=>{
+ let withheld=0
+ for(let i=0;i<1000;i++){
+   const x=sample(now)
+   for(const [j,q] of x.batch.feeds.entries()){
+     const delta=(i*(37+2*j))%950
+     q.fees+=delta
+     q.checkout+=delta
+     if(i%7===j)q.evidence='guide'
+   }
+   const result=compareReceipt(x.receipt,x.batch,now)
+   const candidates=x.batch.feeds.filter(q=>q.evidence==='checkout'&&q.checkout<=7000)
+   const selected=Math.min(...candidates.map(q=>q.checkout))
+   const prior=candidates.find(q=>q.store==='dunnes-ie')
+   const expected=prior&&candidates.length>1?prior.checkout-selected:null
+   assert.equal(result.switchingEstimate,expected)
+   if(expected===null)withheld++
+   assert.equal(result.realisedSavings,null)
+   assert.equal(result.historicalDifference,5709-selected)
+   assert.equal(Object.values(result.breakdown).reduce((a,b)=>a+b),5709-selected)
+ }
+ assert.equal(withheld,143)
+})

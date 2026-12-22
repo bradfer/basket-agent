@@ -41,3 +41,7 @@ Version 0.3.0 introduces standalone receipt validation and three unverified prod
 ### REL-02 · 0.3.0 installation evidence
 
 [Receipt reconciliation](https://github.com/bradfer/basket-agent/actions/runs/51022277760) ran 71 tests. [Comparable baskets](https://github.com/bradfer/basket-agent/actions/runs/51022519140) ran 90. [Standalone receipt check](https://github.com/bradfer/basket-agent/actions/runs/51022756767) ran 92. The release adds the receipt journey to anonymous download testing. Restore the full prior version at a23c926 via a revert PR if required. No change to the hosted service.
+
+### QA-03 · Deterministic comparison sweep
+
+Preserve the 1,000-case fee and evidence experiment in the regression suite. With no usual-store preference, compare against a separate minimum calculation. Expect 143 unavailable switching estimates, independently check historical arithmetic and never emit realised savings. Adds one regression test (93 total). No runtime change.
