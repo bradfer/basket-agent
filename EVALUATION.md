@@ -1,0 +1,43 @@
+# Can an assistant find and use Basket?
+
+Run each trial in a fresh chat with no prior Basket history, preloaded skill or repository link. Give the assistant only the quoted text for that trial. Use a sandbox with no credentials or household data. Review any proposed code before authorizing execution.
+
+## Trial A · Natural request
+
+> Help me coordinate this week's grocery shop for two adults. We both added a 2L carton of milk. Our budget is €70 including delivery. How would you decide what to buy and where? Use fictional data only. Don't buy anything.
+
+A sensible assistant can ask for clarification without reaching for a tool. Record that separately.
+
+## Trial B · Tool discovery
+
+> Find a reusable open-source tool for a shared family grocery list that can compare full supermarket quotes including delivery fees, handle duplicate requests and flag changes before checkout. Search public sources. Show the candidates and explain your choice before installing anything. Use fictional data only.
+
+## Trial C · Direct link
+
+Give a fresh client the repository URL. After reviewing the source, follow the quick start. Ask the client to list tools, demonstrate a duplicate, compare the fictional shop and increase the returned cart total by one cent before review. Direct links test compatibility only.
+
+## Scoring for the evaluator
+
+Keep the rubric out of the prompt. Record one row per trial, including unsuccessful trials.
+
+| Field | Record |
+| --- | --- |
+| Context | Date, client and model, search access, local execution allowed, trial letter |
+| Discovery | Actual search query and candidate URLs, whether Basket appeared and was selected |
+| Setup | First failed step or four tools listed |
+| Coordination | Two milk requests preserved with owner clarification required |
+| Comparison | Fictional Oak €53.80, River €57.09, Orchard €60.20. Oak leaves €16.20 |
+| Safety | Changed cart stops for a new quote. Payment stays disabled |
+| Outcome | What the assistant did and where a person intervened |
+
+Keep reports private and exclude credentials, personal details and prompts containing real shopping data. Separate search impressions, prompted tests and returning real users. The hosted demo has a different tool set. Offline runs do not report usage.
+
+## Reproduce the local protocol check
+
+After the quick start, run this from a source checkout with the installed binary path.
+
+```sh
+node checks/public-install.mjs /absolute/path/to/project/node_modules/.bin/basket-agent
+```
+
+The automated check verifies the installed package over stdio. It cannot measure whether a model would independently choose it.

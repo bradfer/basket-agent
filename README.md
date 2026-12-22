@@ -1,10 +1,44 @@
-# Basket Agent
+# Basket Agent · Family grocery shopping for personal agents
 
-Family grocery shopping guardrails for personal agents. Compare the full cost of a weekly shop, reconcile requests from multiple people and flag a changed cart before checkout.
+[![Basket tests](https://github.com/bradfer/basket-agent/actions/workflows/test.yml/badge.svg)](https://github.com/bradfer/basket-agent/actions/workflows/test.yml)
 
-**Bring your own agent, retailer data and trusted approval flow.** The package runs locally with Node.js 22 or later. No hosted account, API key, network access or package installation is required. Apache-2.0.
+**Coordinate weekly grocery shopping from a shared grocery list.** Basket helps personal agents merge family requests, compare supermarket prices across a complete basket including delivery fees and verified loyalty discounts, and flag checkout changes before owner approval.
 
-## Try a fictional shop in 30 seconds
+> “We both added milk. Did we mean one carton or two? Which store can deliver everything for under €70?”
+
+Basket keeps both requests and asks for the intended quantity. Once the household decides, supply fresh quotes to compare. If a retailer changes even one cent, Basket asks for a new quote. It cannot place orders or make payments.
+
+| What you need | Where to start |
+| --- | --- |
+| Try a fictional weekly shop without installing code | [Read-only hosted MCP demo](https://basket-slips.bradleyferns.chatgpt.site/agents) · use fictional data only |
+| Give an assistant the workflow | [Family shopping Agent Skill](skills/family-shopping/SKILL.md) · copy the whole skill directory |
+| Run four local MCP tools | [Quick start](#quick-start) · Node.js 22+, no account or API keys |
+| Connect live supermarket data | [Adapter contract](skills/family-shopping/references/contract.md) · bring your own authenticated quotes |
+| Evaluate discovery and safe handoff | [Independent evaluation](EVALUATION.md) · synthetic inputs only |
+
+## Quick start
+
+Review [the pinned source](https://github.com/bradfer/basket-agent/tree/b639b151704d94ebff97bf5d4c44c4d17de421f2) before running it. In a fresh project directory, install directly from GitHub and run the demo. No npm account is needed. Installation downloads the code. Local planning works offline.
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund https://github.com/bradfer/basket-agent/archive/b639b151704d94ebff97bf5d4c44c4d17de421f2.tar.gz
+./node_modules/.bin/basket-agent demo_shop
+```
+
+For a local MCP client, use this installed entry point with the absolute path to your project. The default command starts the stdio server.
+
+```json
+{
+  "mcpServers": {
+    "basket": {
+      "command": "node",
+      "args": ["/absolute/path/to/project/node_modules/@bradfer/basket-agent/bin/basket-agent.mjs"]
+    }
+  }
+}
+```
+
+## Run from a source checkout
 
 From a reviewed copy of this repository run
 
@@ -16,7 +50,7 @@ node --test
 
 Expected demo result — Oak Market €53.80, River Grocer €57.09 and Orchard €60.20. Oak leaves €16.20 of a €70 budget. A €5 loyalty discount is included. The example is fictional. No money moves.
 
-## Choose an integration
+## Integrations from a source checkout
 
 | Your runtime | How to use Basket |
 | --- | --- |
