@@ -15,15 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: node --test
-      - run: node examples/two-agents.mjs
-      - name: Exercise the packaged CLI as a fresh MCP client
-        run: |
-          archive=$(npm pack --silent --offline --ignore-scripts --pack-destination "$RUNNER_TEMP")
-          npm install --prefix "$RUNNER_TEMP/client" --ignore-scripts --offline --no-audit --no-fund "$RUNNER_TEMP/$archive"
-          node checks/public-install.mjs "$RUNNER_TEMP/client/node_modules/.bin/basket-agent"
+      - name: Regression and installed MCP end-to-end tests
+        run: sh checks/verify.sh
   public-download:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'bradfer/basket-agent'
+    if: github.event_name == 'push' && github.repository == 'bradfer/basket-agent'
     runs-on: ubuntu-latest
     permissions: {}
     timeout-minutes: 5
@@ -37,4 +32,7 @@ jobs:
           tar -xzf source.tar.gz --strip-components=1
           url=$(grep -m1 -oE 'https://github.com/bradfer/basket-agent/archive/[0-9a-f]{40}\.tar\.gz' README.md)
           npm install --prefix "$RUNNER_TEMP/client" --ignore-scripts --no-audit --no-fund "$url"
+          export EXPECTED_VERSION=$(node -p 'require("./package.json").version')
           node checks/public-install.mjs "$RUNNER_TEMP/client/node_modules/.bin/basket-agent"
+          cp checks/household.mjs "$RUNNER_TEMP/client/"
+          node "$RUNNER_TEMP/client/household.mjs"

@@ -32,6 +32,7 @@ async function call(name,args={}) {
 try {
   const hello = await send('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'public-install-check',version:'1'}})
   assert.ok(hello.capabilities.tools)
+  if(process.env.EXPECTED_VERSION) assert.equal(hello.serverInfo.version,process.env.EXPECTED_VERSION)
   await send('notifications/initialized',{},true)
   const {tools} = await send('tools/list')
   assert.deepEqual(tools.map(t=>t.name).sort(),['demo_shop','merge_requests','plan_my_shop','review_my_shop'])

@@ -1,0 +1,16 @@
+{
+  "baseline": [
+    "\"weekly grocery shopping\" MCP",
+    "\"shared grocery list\" MCP",
+    "\"compare supermarket prices\" MCP",
+    "\"family grocery\" MCP",
+    "grocery multi-agent MCP",
+    "\"grocery shopping\" \"delivery fees\" MCP"
+  ],
+  "additional": [
+    "\"weekly shop\" supermarket MCP",
+    "\"family shopping\" groceries MCP",
+    "\"grocery price comparison\" MCP",
+    "household groceries budget MCP"
+  ]
+}

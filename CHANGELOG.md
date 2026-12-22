@@ -1,0 +1,25 @@
+# Change record
+
+## 0.2.0 candidate · 22 December 2026
+
+### DIST-01 · Reproducible distribution checks
+
+The 0.1.0 baseline passed 29 tests. Add ten fixed discovery searches, unavailable-result handling, package/manifest consistency and a single regression and installed MCP test command. No runtime tool change. Verify with `sh checks/verify.sh` on Node 22 and 24. Revert this commit to restore the previous workflow. Retain the search sets for comparable evaluations.
+
+### IE-01 · Irish retailer snapshot import
+
+Add the 0.2.0 host entry point and a synthetic three-store, two-agent end-to-end scenario. No retailer access or new MCP privilege. Store-specific IDs require trusted mappings. Reject invalid context, stale evidence and ambiguous matches. Calculated unit prices are for display. Corrected a test expectation after checking the fixture (€1.40 / 0.8 kg = €1.75/kg). Local verification passed 52 tests plus both installed-package checks. Roll back the package and manifest together to 0.1.0 if host integrations cannot import the new module.
+
+### AUD-01 · Private household decision journal
+
+Add an opt-in audited coordinator and exclusive local JSON Lines example. Preserve the original in-memory coordinator. Reject missing or asynchronous acknowledgements. Quarantine on write failure. Tests cover denial, retry, revocation, attempted injection, failed persistence, re-entry, changed cart and replay. Rollback means pausing audited sessions and reconciling any uncertain journal before reverting. Never fall back silently to unaudited actions.
+
+### REL-01 · Pin public install and check the README path
+
+The README now points to 0.2.0 source commit 2ec19220d95eadd5d6292090c137ed5e225b660a. Run both installed-package scenarios against this anonymous download on same-repo pushes. The previous stable download was b639b151704d94ebff97bf5d4c44c4d17de421f2. Coordinate the README, workflow and version if reverting.
+
+| Iteration | Local tests | Installed scenarios | GitHub evidence |
+| --- | ---: | --- | --- |
+| DIST-01 | 31 | MCP | [Actions](https://github.com/bradfer/basket-agent/actions/runs/51019905604) |
+| IE-01 | 52 | MCP, household | [Actions](https://github.com/bradfer/basket-agent/actions/runs/51020273354) |
+| AUD-01 | 59 | MCP, household and journal | [Commit](https://github.com/bradfer/basket-agent/commit/2ec19220d95eadd5d6292090c137ed5e225b660a) |
