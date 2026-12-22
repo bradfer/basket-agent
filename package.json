@@ -1,6 +1,6 @@
 {
   "name": "@bradfer/basket-agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "Apache-2.0",
   "description": "Family grocery shopping guardrails and multi-agent coordination for personal assistants",

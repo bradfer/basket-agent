@@ -33,3 +33,7 @@ Add bounded, local, normalized TSV import for one final payment. Verify fees, or
 ### VALUE-01 · Comparable basket analysis
 
 Add an offline host API and basket-compare CLI. Separate signed historical and current-store differences. Withhold estimates for ineligible baskets and exclude guide prices, missing evidence and substitutions. A synthetic 329-cent result is not realised savings. Local checks passed 90 tests plus the installed package scenarios. Roll back the command and module together. No changes to MCP permissions.
+
+### RCPT-02 · Reconciliation without a feed
+
+Version 0.3.0 introduces standalone receipt validation and three unverified product references. Candidate mappings cannot enter comparisons. Feature branches check the documented stable pin and independently test their candidate package. Main also requires the pinned version to match package.json. Roll back the CLI and version metadata as a unit.

@@ -87,3 +87,22 @@ for(const [name,edit] of Object.entries({
 for(const field of ['method','destination','household','simulation'])test('block cross-context '+field,()=>{
  assert.throws(()=>trial(b=>{if(field==='simulation')b.simulation=false;else b.policy[field]='other'}),/receipt_context_mismatch/)
 })
+import {readFileSync} from 'node:fs'
+test('publication of a product page never establishes a verified catalogue match',()=>{
+ const candidates=JSON.parse(readFileSync(new URL('../examples/catalogue-candidates.json',import.meta.url)))
+ assert.equal(candidates.length,3)
+ for(const c of candidates){
+   assert.equal(c.verified,false)
+   assert.throws(()=>trial(b=>b.catalogue.push(c)),/unverified_mapping/)
+ }
+})
+test('actual receipt needs matching actual feed mode and never claims realised savings',()=>{
+ // Synthetic inputs exercise the actual-mode branch only.
+ const result=trial((b,x)=>{
+   x.receipt=x.receipt.replace('sample','actual')
+   b.simulation=false
+   for(const feed of b.feeds)feed.simulation=false
+ })
+ assert.equal(result.simulation,false)
+ assert.equal(result.realisedSavings,null)
+})

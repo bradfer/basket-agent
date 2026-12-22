@@ -18,6 +18,8 @@ Basket keeps both requests and asks for the intended quantity. Once the househol
 
 ## Ireland pilot · 0.2.0
 
+Pinned download version: 0.2.0
+
 [Import a retailer snapshot](skills/family-shopping/references/ireland.md) · [Private audit journal](AUDIT.md) · [Change record](CHANGELOG.md)
 
 Use the host API to compare a weekly shop across supermarket quotes for the same delivery slot. The Ireland example uses fabricated prices for Tesco Ireland, Dunnes Stores and SuperValu. No retailer is connected. The host supplies verified catalogue mappings and fresh checkout evidence. The optional journal records decisions and retries without writing the shopping list.
