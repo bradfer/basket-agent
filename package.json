@@ -20,7 +20,8 @@
     ".": "./skills/family-shopping/scripts/core.mjs",
     "./ireland": "./skills/family-shopping/scripts/ireland.mjs",
     "./capture": "./skills/family-shopping/scripts/capture.mjs",
-    "./supply": "./skills/family-shopping/scripts/supply.mjs"
+    "./supply": "./skills/family-shopping/scripts/supply.mjs",
+    "./identity": "./skills/family-shopping/scripts/identity.mjs"
   },
   "scripts": {
     "test": "node --test",
