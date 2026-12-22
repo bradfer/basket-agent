@@ -13,3 +13,13 @@ Add the 0.2.0 host entry point and a synthetic three-store, two-agent end-to-end
 ### AUD-01 · Private household decision journal
 
 Add an opt-in audited coordinator and exclusive local JSON Lines example. Preserve the original in-memory coordinator. Reject missing or asynchronous acknowledgements. Quarantine on write failure. Tests cover denial, retry, revocation, attempted injection, failed persistence, re-entry, changed cart and replay. Rollback means pausing audited sessions and reconciling any uncertain journal before reverting. Never fall back silently to unaudited actions.
+
+### REL-01 · Pin public install and check the README path
+
+The README now points to 0.2.0 source commit 2ec19220d95eadd5d6292090c137ed5e225b660a. Run both installed-package scenarios against this anonymous download on same-repo pushes. The previous stable download was b639b151704d94ebff97bf5d4c44c4d17de421f2. Coordinate the README, workflow and version if reverting.
+
+| Iteration | Local tests | Installed scenarios | GitHub evidence |
+| --- | ---: | --- | --- |
+| DIST-01 | 31 | MCP | [Actions](https://github.com/bradfer/basket-agent/actions/runs/51019905604) |
+| IE-01 | 52 | MCP, household | [Actions](https://github.com/bradfer/basket-agent/actions/runs/51020273354) |
+| AUD-01 | 59 | MCP, household and journal | [Commit](https://github.com/bradfer/basket-agent/commit/2ec19220d95eadd5d6292090c137ed5e225b660a) |
