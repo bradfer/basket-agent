@@ -37,3 +37,7 @@ Add an offline host API and basket-compare CLI. Separate signed historical and c
 ### RCPT-02 · Reconciliation without a feed
 
 Version 0.3.0 introduces standalone receipt validation and three unverified product references. Candidate mappings cannot enter comparisons. Feature branches check the documented stable pin and independently test their candidate package. Main also requires the pinned version to match package.json. Roll back the CLI and version metadata as a unit.
+
+### REL-02 · 0.3.0 installation evidence
+
+[Receipt reconciliation](https://github.com/bradfer/basket-agent/actions/runs/51022277760) ran 71 tests. [Comparable baskets](https://github.com/bradfer/basket-agent/actions/runs/51022519140) ran 90. [Standalone receipt check](https://github.com/bradfer/basket-agent/actions/runs/51022756767) ran 92. The release adds the receipt journey to anonymous download testing. Restore the full prior version at a23c926 via a revert PR if required. No change to the hosted service.

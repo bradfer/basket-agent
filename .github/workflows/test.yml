@@ -41,3 +41,5 @@ jobs:
           node checks/public-install.mjs "$RUNNER_TEMP/client/node_modules/.bin/basket-agent"
           cp checks/household.mjs "$RUNNER_TEMP/client/"
           node "$RUNNER_TEMP/client/household.mjs"
+          cp checks/receipt.mjs "$RUNNER_TEMP/client/"
+          node "$RUNNER_TEMP/client/receipt.mjs"

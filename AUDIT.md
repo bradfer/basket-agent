@@ -15,3 +15,7 @@ Each action includes an opaque run ID, sequence, host time, participant alias, r
 The example writes one file per run with exclusive creation, owner-only POSIX permissions and synchronous flush. The library requires append(event) to return true synchronously. On missing acknowledgement it quarantines the in-memory session. Stop, reconcile the last durable entry with the host and re-establish fresh owner approval. The journal cannot reconstruct a basket and is neither tamper-proof nor an atomic store. Use a transactional state and event store for production.
 
 The importer separately returns per-store inclusion and rejection reasons. Store these against the run and revision in the host. Reject invalid batches, logging only allowlisted error codes. Standalone MCP calls have no household principal or automatic telemetry. This module does not change hosted service logging.
+
+## Receipt comparisons
+
+Run the local comparison under a private host run ID. Retain the release commit, consent basis, capture timestamp, mapping revision, inclusion or exclusion codes and signed differences in the restricted pilot record. Record missing estimates as null. Do not push private evidence or household totals to GitHub. The offline CLI emits a report to the caller and does not store it. Its audit output is separate from the household action journal. CLI failures produce bounded reason codes. See the [receipt guide](skills/family-shopping/references/receipts.md).
