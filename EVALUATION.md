@@ -41,3 +41,7 @@ node checks/public-install.mjs /absolute/path/to/project/node_modules/.bin/baske
 ```
 
 The automated check verifies the installed package over stdio. It cannot measure whether a model would independently choose it.
+
+## Repeating the discovery benchmark
+
+With an authenticated GitHub CLI run `node checks/discovery.mjs` from the repository root. Keep the JSON snapshot with the private evaluation record. The ten public README searches in checks/searches.json use GitHub's default ordering and a top-20 cutoff. The first six informed the guide. The additional four are now known and no longer blind. Report each set separately. A failed query is unavailable and makes the command exit nonzero. No usage data is sent from Basket.
