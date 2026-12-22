@@ -3,3 +3,8 @@ node_modules/
 *.log
 .DS_Store
 *.jsonl
+*.tsv
+*.csv
+*.eml
+*.pdf
+private/

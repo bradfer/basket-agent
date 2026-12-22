@@ -23,3 +23,9 @@ The README now points to 0.2.0 source commit 2ec19220d95eadd5d6292090c137ed5e225
 | DIST-01 | 31 | MCP | [Actions](https://github.com/bradfer/basket-agent/actions/runs/51019905604) |
 | IE-01 | 52 | MCP, household | [Actions](https://github.com/bradfer/basket-agent/actions/runs/51020273354) |
 | AUD-01 | 59 | MCP, household and journal | [Commit](https://github.com/bradfer/basket-agent/commit/2ec19220d95eadd5d6292090c137ed5e225b660a) |
+
+## 0.3.0 candidate · 22 December 2026
+
+### RCPT-01 · Reconcile final receipts
+
+Add bounded, local, normalized TSV import for one final payment. Verify fees, order discounts, line totals and exact cents. Reject duplicate products, extra fields, guide orders and future receipts. No email access or raw receipt storage. Revert the receipt module additions and its installed tests together. The README remains pinned to stable 0.2.0 until release checks pass.

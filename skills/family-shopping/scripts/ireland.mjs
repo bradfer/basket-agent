@@ -88,3 +88,37 @@ export function importIreland({policy,catalogue,feeds,simulation},now=Date.now()
   const plan=quotes.length?planShop({policy,quotes},now):{status:'blocked',next:'resolve_exclusions',may_pay:false}
   return {simulation,may_pay:false,quotes,prices,audit,plan}
 }
+
+// A deliberately narrow local exchange format. Never pass raw emails to this parser.
+export function readReceipt(tsv,now=Date.now()){
+  requireValue(typeof tsv==='string'&&tsv.length<=65536&&Number.isSafeInteger(now),'invalid_receipt')
+  const rows=tsv.replaceAll('\r\n','\n').replace(/\n$/,'').split('\n').map(row=>row.split('\t'))
+  const header=rows.shift()
+  const [kind,mode,store,date,currency,method,zone,household]=header
+  requireValue(header.length===8&&kind==='final-v1'&&['sample','actual'].includes(mode)&&
+    labels.has(store)&&currency==='EUR'&&['delivery','collection'].includes(method)&&
+    validId(zone)&&validId(household),'invalid_header')
+  const at=Date.parse(date)
+  requireValue(Number.isFinite(at)&&date===new Date(at).toISOString()&&at>0&&at<=now,'invalid_date')
+  function number(value,limit=100000000){
+    requireValue(typeof value==='string'&&/^(0|[1-9][0-9]{0,8})$/.test(value)&&Number(value)<=limit,'invalid_number')
+    return Number(value)
+  }
+  const end=rows.pop()
+  requireValue(end?.length===4&&end[0]==='paid'&&rows.length>=1&&rows.length<=200,'invalid_summary')
+  const [fees,discount,paid]=end.slice(1).map(x=>number(x))
+  const seen=new Set()
+  let goods=0
+  const lines=rows.map(row=>{
+    const [tag,native,pack,count,amount]=row
+    requireValue(row.length===5&&tag==='item'&&validId(native)&&!seen.has(native)&&
+      /^[A-Za-z0-9][A-Za-z0-9. x-]{0,31}$/.test(pack),'invalid_line')
+    seen.add(native)
+    const qty=number(count,999),lineTotal=number(amount)
+    requireValue(qty>0&&lineTotal>0,'invalid_line')
+    goods+=lineTotal
+    return {native,pack,qty,lineTotal}
+  })
+  requireValue(discount<=goods&&goods+fees-discount===paid,'unreconciled_payment')
+  return {simulation:mode==='sample',store,at,method,zone,household,lines,goods,fees,discount,paid,currency}
+}

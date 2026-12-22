@@ -11,3 +11,5 @@ export EXPECTED_VERSION=$(node -p 'require("./package.json").version')
 node checks/public-install.mjs "$scratch/client/node_modules/.bin/basket-agent"
 cp checks/household.mjs "$scratch/client/"
 node "$scratch/client/household.mjs"
+cp checks/receipt.mjs "$scratch/client/"
+node "$scratch/client/receipt.mjs"
