@@ -27,7 +27,7 @@ function rpc(line){
   id=req.id
   const ok=result=>print({jsonrpc:'2.0',id,result})
   switch(req.method){
-   case 'initialize':return ok({protocolVersion:versions.includes(req.params?.protocolVersion)?req.params.protocolVersion:versions[0],serverInfo:{name:'basket-agent',version:'0.2.0'},capabilities:{tools:{}}})
+   case 'initialize':return ok({protocolVersion:versions.includes(req.params?.protocolVersion)?req.params.protocolVersion:versions[0],serverInfo:{name:'basket-agent',version:'0.3.0'},capabilities:{tools:{}}})
    case 'ping':return ok({})
    case 'tools/list':return ok({tools})
    case 'tools/call':{

@@ -16,7 +16,9 @@ Basket keeps both requests and asks for the intended quantity. Once the househol
 | Connect live supermarket data | [Adapter contract](skills/family-shopping/references/contract.md) · bring your own authenticated quotes |
 | Evaluate discovery and safe handoff | [Independent evaluation](EVALUATION.md) · synthetic inputs only |
 
-## Ireland pilot · 0.2.0
+## Ireland pilot · 0.3.0
+
+Pinned download version: 0.3.0
 
 [Import a retailer snapshot](skills/family-shopping/references/ireland.md) · [Private audit journal](AUDIT.md) · [Change record](CHANGELOG.md)
 
@@ -24,13 +26,20 @@ Use the host API to compare a weekly shop across supermarket quotes for the same
 
 From a source checkout run `node examples/ireland.mjs` to see the synthetic comparison, or `sh checks/verify.sh` to exercise the complete installed-package scenarios. The four public tools retain their existing interface.
 
+### Check a final receipt privately
+
+[Receipt format and worked example](skills/family-shopping/references/receipts.md) · [Candidate products pending verification](examples/catalogue-candidates.json)
+
+The local host can reconcile the last payment, compare identical goods against current checkout quotes and explain the difference in fees and discounts. No inbox access or new MCP permissions. Only normalized TSV receipts are supported. The calculator reports an estimate and never claims realised savings.
+
 ## Quick start
 
-Review [the pinned source](https://github.com/bradfer/basket-agent/tree/2ec19220d95eadd5d6292090c137ed5e225b660a) before running it. In a fresh project directory, install directly from GitHub and run the demo. No npm account is needed. Installation downloads the code. Local planning works offline.
+Review [the pinned source](https://github.com/bradfer/basket-agent/tree/d86a2ad77736e7b8afc294f6c3aa9056d009e950) before running it. In a fresh project directory, install directly from GitHub and run the demo. No npm account is needed. Installation downloads the code. Local planning works offline.
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund https://github.com/bradfer/basket-agent/archive/2ec19220d95eadd5d6292090c137ed5e225b660a.tar.gz
+npm install --ignore-scripts --no-audit --no-fund https://github.com/bradfer/basket-agent/archive/d86a2ad77736e7b8afc294f6c3aa9056d009e950.tar.gz
 ./node_modules/.bin/basket-agent demo_shop
+./node_modules/.bin/basket-compare --demo
 ```
 
 For a local MCP client, use this installed entry point with the absolute path to your project. The default command starts the stdio server.
@@ -102,7 +111,7 @@ See the [adapter contract](skills/family-shopping/references/contract.md) and [t
 
 The caller must authenticate agents and humans, map real retailer products to canonical IDs, verify stock and price evidence, store shared state durably and handle payment separately. The local tools cannot verify the truth of a quote. A model can fabricate inputs or ignore results. Enforce your purchase policy in a trusted service before any funds move. This is a planning library and reference coordinator, not a production checkout service.
 
-Version 0.2 compares complete single-retailer baskets. It does not scrape stores, split orders, connect to a wallet, infer allergy safety or transmit data. Keep raw personal data out of inputs and logs.
+Version 0.3 compares complete single-retailer baskets. It does not scrape stores, split orders, connect to a wallet, infer allergy safety or transmit data. Keep raw personal data out of inputs and logs.
 
 ## Contributing and discovery
 

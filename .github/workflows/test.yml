@@ -32,7 +32,14 @@ jobs:
           tar -xzf source.tar.gz --strip-components=1
           url=$(grep -m1 -oE 'https://github.com/bradfer/basket-agent/archive/[0-9a-f]{40}\.tar\.gz' README.md)
           npm install --prefix "$RUNNER_TEMP/client" --ignore-scripts --no-audit --no-fund "$url"
-          export EXPECTED_VERSION=$(node -p 'require("./package.json").version')
+          EXPECTED_VERSION=$(awk '/^Pinned download version: /{print $4}' README.md)
+          test -n "$EXPECTED_VERSION"
+          export EXPECTED_VERSION
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            test "$EXPECTED_VERSION" = "$(node -p 'require("./package.json").version')"
+          fi
           node checks/public-install.mjs "$RUNNER_TEMP/client/node_modules/.bin/basket-agent"
           cp checks/household.mjs "$RUNNER_TEMP/client/"
           node "$RUNNER_TEMP/client/household.mjs"
+          cp checks/receipt.mjs "$RUNNER_TEMP/client/"
+          node "$RUNNER_TEMP/client/receipt.mjs"

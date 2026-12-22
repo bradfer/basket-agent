@@ -88,3 +88,91 @@ export function importIreland({policy,catalogue,feeds,simulation},now=Date.now()
   const plan=quotes.length?planShop({policy,quotes},now):{status:'blocked',next:'resolve_exclusions',may_pay:false}
   return {simulation,may_pay:false,quotes,prices,audit,plan}
 }
+
+// A deliberately narrow local exchange format. Never pass raw emails to this parser.
+export function readReceipt(tsv,now=Date.now()){
+  requireValue(typeof tsv==='string'&&tsv.length<=65536&&Number.isSafeInteger(now),'invalid_receipt')
+  const rows=tsv.replaceAll('\r\n','\n').replace(/\n$/,'').split('\n').map(row=>row.split('\t'))
+  const header=rows.shift()
+  const [kind,mode,store,date,currency,method,zone,household]=header
+  requireValue(header.length===8&&kind==='final-v1'&&['sample','actual'].includes(mode)&&
+    labels.has(store)&&currency==='EUR'&&['delivery','collection'].includes(method)&&
+    validId(zone)&&validId(household),'invalid_header')
+  const at=Date.parse(date)
+  requireValue(Number.isFinite(at)&&date===new Date(at).toISOString()&&at>0&&at<=now,'invalid_date')
+  function number(value,limit=100000000){
+    requireValue(typeof value==='string'&&/^(0|[1-9][0-9]{0,8})$/.test(value)&&Number(value)<=limit,'invalid_number')
+    return Number(value)
+  }
+  const end=rows.pop()
+  requireValue(end?.length===4&&end[0]==='paid'&&rows.length>=1&&rows.length<=200,'invalid_summary')
+  const [fees,discount,paid]=end.slice(1).map(x=>number(x))
+  const seen=new Set()
+  let goods=0
+  const lines=rows.map(row=>{
+    const [tag,native,pack,count,amount]=row
+    requireValue(row.length===5&&tag==='item'&&validId(native)&&!seen.has(native)&&
+      /^[A-Za-z0-9][A-Za-z0-9. x-]{0,31}$/.test(pack),'invalid_line')
+    seen.add(native)
+    const qty=number(count,999),lineTotal=number(amount)
+    requireValue(qty>0&&lineTotal>0,'invalid_line')
+    goods+=lineTotal
+    return {native,pack,qty,lineTotal}
+  })
+  requireValue(discount<=goods&&goods+fees-discount===paid,'unreconciled_payment')
+  return {simulation:mode==='sample',store,at,method,zone,household,lines,goods,fees,discount,paid,currency}
+}
+
+// Host-only analysis. Compare identical fulfilled goods. No alternative SKUs or guide quotes.
+export function compareReceipt(receipt,batch,now=Date.now()){
+  const r=readReceipt(receipt,now)
+  const {policy,catalogue,feeds,simulation}=batch
+  requireValue(simulation===r.simulation&&policy?.household===r.household&&
+    policy.method===r.method&&policy.destination===r.zone,'receipt_context_mismatch')
+  const index=indexCatalogue(catalogue)
+  const base={currency:'EUR',simulation,may_pay:false,realisedSavings:null,
+    receiptAt:r.at,checkedAt:now,paid:r.paid,priorStore:r.store}
+  const hold=(reason,audit=[])=>({...base,status:'withheld',reason,audit,
+    historicalDifference:null,switchingEstimate:null})
+  if(!Array.isArray(policy.items)||policy.items.length!==r.lines.length)return hold('different_basket')
+  const items=new Map(policy.items.map(i=>[i.id,i]))
+  for(const line of r.lines){
+    const mapping=index.get(key(r.store,line.native))
+    const item=items.get(mapping?.id)
+    if(!item||mapping.sku!==item.id||line.qty!==item.qty||
+      !item.requires.every(attr=>mapping.claims.includes(attr)))return hold('different_basket')
+    const expected=measure(item.pack)
+    for(const pack of [mapping.pack,line.pack]){
+      const actual=measure(pack)
+      if(expected ? actual?.base!==expected.base||actual.n!==expected.n : item.pack!==pack)return hold('different_pack')
+    }
+    items.delete(item.id)
+  }
+  if(items.size)return hold('different_basket')
+  const result=importIreland(batch,now)
+  const comparable=[]
+  const audit=result.audit.map((event,i)=>{
+    if(event.decision!=='eligible')return event
+    const feed=feeds[i]
+    const q=result.quotes.find(x=>x.quoteId===feed.quoteId)
+    const reason=feed.evidence!=='checkout'?'require_checkout':
+      feed.at<r.at?'predates_receipt':
+      q.lines.some(l=>l.sku!==l.id)?'substitution':null
+    if(reason)return {...event,decision:'excluded',reason}
+    comparable.push(q)
+    return event
+  })
+  if(!comparable.length)return hold('no_exact_checkout',audit)
+  const plan=planShop({policy,quotes:comparable},now)
+  const chosen=plan.recommendation
+  const selected=feeds.find(f=>f.quoteId===chosen.quoteId).store
+  const prior=comparable.find(q=>q.quoteId===feeds.find(f=>f.store===r.store)?.quoteId)
+  const current=plan.quotes.find(q=>q.store===chosen.store)
+  const spread=prior&&comparable.length>1 ? prior.checkout-chosen.total : null
+  return {...base,status:'estimate',selected,eligibleStores:comparable.length,
+    quoted:chosen.total,historicalDifference:r.paid-chosen.total,
+    breakdown:{goods:r.goods-current.goods,fees:r.fees-current.fees,discount:current.discount-r.discount},
+    currentPriorStoreTotal:prior?.checkout??null,switchingEstimate:spread,
+    reason:spread===null?(prior?'no_competing_checkout':'missing_current_baseline'):plan.reason,
+    validUntil:Math.min(...comparable.map(q=>q.expires)),audit}
+}

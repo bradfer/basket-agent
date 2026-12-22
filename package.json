@@ -1,6 +1,6 @@
 {
   "name": "@bradfer/basket-agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "Apache-2.0",
   "description": "Family grocery shopping guardrails and multi-agent coordination for personal assistants",
@@ -26,7 +26,8 @@
     "mcp": "node skills/family-shopping/scripts/basket.mjs mcp"
   },
   "bin": {
-    "basket-agent": "bin/basket-agent.mjs"
+    "basket-agent": "bin/basket-agent.mjs",
+    "basket-compare": "bin/basket-compare.mjs"
   },
   "files": [
     "bin",
