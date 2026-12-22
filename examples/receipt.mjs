@@ -1,6 +1,7 @@
 import {fixture} from './ireland.mjs'
 export function sample(now=Date.now()){
   const batch=fixture(now)
+  for(const feed of batch.feeds)feed.evidence="checkout"
   const source=batch.feeds[1]
   const date=new Date(now-7*86400000).toISOString()
   const rows=[

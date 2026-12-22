@@ -26,7 +26,8 @@
     "mcp": "node skills/family-shopping/scripts/basket.mjs mcp"
   },
   "bin": {
-    "basket-agent": "bin/basket-agent.mjs"
+    "basket-agent": "bin/basket-agent.mjs",
+    "basket-compare": "bin/basket-compare.mjs"
   },
   "files": [
     "bin",

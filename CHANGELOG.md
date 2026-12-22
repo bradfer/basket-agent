@@ -29,3 +29,7 @@ The README now points to 0.2.0 source commit 2ec19220d95eadd5d6292090c137ed5e225
 ### RCPT-01 · Reconcile final receipts
 
 Add bounded, local, normalized TSV import for one final payment. Verify fees, order discounts, line totals and exact cents. Reject duplicate products, extra fields, guide orders and future receipts. No email access or raw receipt storage. Revert the receipt module additions and its installed tests together. The README remains pinned to stable 0.2.0 until release checks pass.
+
+### VALUE-01 · Comparable basket analysis
+
+Add an offline host API and basket-compare CLI. Separate signed historical and current-store differences. Withhold estimates for ineligible baskets and exclude guide prices, missing evidence and substitutions. A synthetic 329-cent result is not realised savings. Local checks passed 90 tests plus the installed package scenarios. Roll back the command and module together. No changes to MCP permissions.
