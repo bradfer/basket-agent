@@ -18,7 +18,8 @@
   },
   "exports": {
     ".": "./skills/family-shopping/scripts/core.mjs",
-    "./ireland": "./skills/family-shopping/scripts/ireland.mjs"
+    "./ireland": "./skills/family-shopping/scripts/ireland.mjs",
+    "./capture": "./skills/family-shopping/scripts/capture.mjs"
   },
   "scripts": {
     "test": "node --test",
@@ -27,7 +28,8 @@
   },
   "bin": {
     "basket-agent": "bin/basket-agent.mjs",
-    "basket-compare": "bin/basket-compare.mjs"
+    "basket-compare": "bin/basket-compare.mjs",
+    "basket-capture": "bin/basket-capture.mjs"
   },
   "files": [
     "bin",
