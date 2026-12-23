@@ -21,6 +21,7 @@
     "./ireland": "./skills/family-shopping/scripts/ireland.mjs",
     "./capture": "./skills/family-shopping/scripts/capture.mjs",
     "./supply": "./skills/family-shopping/scripts/supply.mjs",
+    "./evidence": "./skills/family-shopping/scripts/evidence.mjs",
     "./identity": "./skills/family-shopping/scripts/identity.mjs"
   },
   "scripts": {
@@ -48,3 +49,4 @@
   },
   "mcpName": "io.github.bradfer/basket-agent"
 }
+

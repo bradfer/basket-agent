@@ -1,0 +1,15 @@
+# Ireland comparison and final receipt trial
+
+Use the host-only export `@bradfer/basket-agent/evidence`. Existing planning and historical receipt APIs remain unchanged. This opt-in path compares complete checkouts under a frozen list. No retailer API or permission is bundled.
+
+## Operator checklist
+
+1. Obtain permission before collection. Keep the actual source agreement, provenance, right to retain the snapshot and expiry in a private register. Use opaque references. Do not share raw captures or permit agents to self-attest. Recheck revocation before every use. This module evaluates host declarations and cannot validate external rights.
+2. Freeze policy, household alias, revision, delivery or collection context, destination alias and slot. Use the products and reviews from the supply contract with reviewed exact GTINs, packs and claims. Capture two or more distinct checkout feeds in the Ireland format with evidence set to checkout. Never upgrade guide prices. Supply the expected store list even when a request fails.
+3. Call `assessCheckout({policy,products,reviews,feeds,expected,permissions,simulation})`. Each permission has store, reference, use set to private_comparison, simulation, from and until in Unix milliseconds, and revoked set to false. Use the same mode throughout. See the [installed example](../../../test/evidence-install.test.mjs). Validation exceptions must stop the comparison.
+4. Keep the report private. Audit exclusions against expected stores. Compare only before validUntil. Rank by total including fees and verified discounts. The gap to the second shop is a quote difference, never a realised saving. If a household switching preference matters, present it separately. No selection is returned below two eligible shops.
+5. Independently check every line, fee, discount and total against both permitted source checkouts. Save only opaque evidence IDs, reviewer, date, version, result and deviations in private pilot records. Stop for any unexplained cent or eligibility error.
+6. If the household selects the lowest quote while valid, bind the returned reconcile function to that decision in the trusted host. Verify the final receipt belongs to that exact trip before calling `reconcile(redactedFinalTSV)`. The existing receipt format lacks an order ID and slot. The host must enforce this link. The receipt can arrive after quote expiry. Require exact native identifiers, pack text and quantities. Any substitution or equivalent pack spelled differently requires review. Variance equals paid minus quoted. Inspect goods, fees and discount contributions separately.
+7. This pilot keeps one result per function instance. Identical input returns the cached result. Persist the decision and deduplication record privately before relying on retries across restarts. A restart loses in-memory state. Discard the comparison if provenance or the receipt link is uncertain.
+
+Use only synthetic inputs in CI. A live acceptance record needs two authorised, contemporaneous checkouts, a redacted final receipt, independent reconciliation and a recorded reviewer. Disable the evidence import to roll back.
