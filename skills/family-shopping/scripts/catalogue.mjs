@@ -52,14 +52,14 @@ export function catalogue(){
       fixture:{input:{policy,quotes,cart},status:'matches_for_review',changedStatus:'stop_and_requote'}}
   }
   return {
-    catalogueVersion:'1.0.0',schemaDialect:'https://json-schema.org/draft/2020-12/schema',
+    catalogueVersion:'1.1.0',schemaDialect:'https://json-schema.org/draft/2020-12/schema',
     fixtureClock:{at,instructions:'Synthetic inputs only. Before replay, shift quote at, quote expires and cart expires by the same delta from at to current Unix milliseconds. Never refresh real evidence this way.'},
     tools:tools.map(tool=>{
       const {errors=[],...block}=blocks[tool.name]
       return {...tool,id:'basket.'+tool.name,version:'1.0.0',requiredScopes:[],sideEffects:[],
         may_pay:false,failureCodes:['invalid_input',...errors],...block}
     }),
-    hostOnly:['household','auditedHousehold','importIreland','readReceipt','compareReceipt'],
+    hostOnly:['household','auditedHousehold','importIreland','readReceipt','compareReceipt','reviewStock'],
     unavailable:['place_order','pay','medical_advice']
   }
 }
