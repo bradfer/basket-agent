@@ -1,20 +1,7 @@
 #!/usr/bin/env node
 import {createInterface} from 'node:readline'
-import {planShop,mergeRequests,compareCart} from './core.mjs'
 import {demo} from './demo.mjs'
-import {schemas} from './schema.mjs'
-const entries=[
- ['demo_shop','Test fictional groceries. No retailer or owner data.',{},()=>({simulation:true,...planShop(demo())})],
- ['plan_my_shop','Compare complete grocery quotes and return an owner review. Use integer minor units. See references/contract.md.',{policy:schemas.policy,quotes:schemas.quotes},planShop],
- ['merge_requests','Group household requests and flag possible duplicates without adding quantities.',{requests:schemas.requests},mergeRequests],
- ['review_my_shop','Compare a normalized cart with a fresh plan. This cannot authorize a purchase.',{policy:schemas.policy,quotes:schemas.quotes,cart:schemas.cart},compareCart]]
-const tools=entries.map(([name,description,properties])=>({name,description,inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false,destructiveHint:false,idempotentHint:true}}))
-function run(name,args={}){
- const item=entries.find(x=>x[0]===name)
- if(!item)throw Error('unknown_tool')
- if(!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(x=>!Object.hasOwn(item[2],x)))throw Error('invalid_input')
- return item[3](args)
-}
+import {tools,run} from './tools.mjs'
 const print=x=>console.log(JSON.stringify(x))
 const versions=['2025-11-25','2025-06-18','2025-03-26']
 function rpc(line){
@@ -45,9 +32,18 @@ if(command==='mcp'){
  for await(const line of createInterface({input:process.stdin}))rpc(line)
 }else{
  try{
-  if(command==='fixture')print(demo())
-  else if(command==='demo_shop')print(run(command))
+  if(command==='manifest')print((await import('./catalogue.mjs')).catalogue())
+  else if(command==='fixture')print(demo())
   else if(command==='tools')print(tools)
-  else {let body='';for await(const chunk of process.stdin.setEncoding('utf8'))body+=chunk;print(run(command,JSON.parse(body)))}
+  else {
+   let body=''
+   if(!process.stdin.isTTY||command!=='demo_shop'){
+    for await(const chunk of process.stdin.setEncoding('utf8'))body+=chunk
+   }
+   let args
+   try{args=command==='demo_shop'&&!body.trim()?{}:JSON.parse(body)}
+   catch{throw Error('invalid_input')}
+   print(run(command,args))
+  }
  }catch(e){print({error:e.message,may_pay:false});process.exitCode=1}
 }
