@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC ONLY - fictional quotes and redacted receipt. No retailer, live price, payment or savings claim.",
+  "currency": "EUR",
+  "quotes": [
+    {
+      "store": "Oak Synthetic",
+      "goodsCents": 5030,
+      "feesCents": 350,
+      "discountCents": 0,
+      "totalCents": 5380,
+      "permissionDeclared": true
+    },
+    {
+      "store": "River Synthetic",
+      "goodsCents": 5359,
+      "feesCents": 350,
+      "discountCents": 0,
+      "totalCents": 5709,
+      "permissionDeclared": true
+    }
+  ],
+  "receipt": {
+    "store": "Oak Synthetic",
+    "quotedTotalCents": 5380,
+    "paidTotalCents": 5430,
+    "deltas": [
+      { "reason": "fee increase", "cents": 50 },
+      { "reason": "bananas out of stock", "cents": -120 },
+      { "reason": "chicken price rise", "cents": 120 },
+      { "reason": "cheese brand swap, same pack", "cents": 0 }
+    ]
+  }
+}
