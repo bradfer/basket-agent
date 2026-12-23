@@ -16,3 +16,9 @@ Use the household’s approved shopping policy and fresh quote evidence. Ask for
 6. Leave checkout, payment, cancellation and refunds to the separately authorised host. Never request credentials or invoke a payment on the strength of this skill.
 
 Return a short recommendation and the single next decision. Distinguish fictional results, estimated prices and confirmed quotes. Report any missing evidence.
+
+## Capability discovery
+
+Inspect [capabilities.json](capabilities.json) before running code. For the same catalogue locally use `basket-agent manifest` or `node scripts/basket.mjs manifest`. The catalogue and tool versions describe their contracts independently of the package release. To regenerate from this directory run `node scripts/basket.mjs manifest > capabilities.json`.
+
+Only entries in `tools` are callable. They run locally with supplied inputs and need no account scopes. The host remains responsible for permissions to obtain those inputs. For fictional examples follow fixtureClock and check the expected status. A blocked plan includes per-store reasons. Ask the owner to resolve conflicts, stop on stop_and_requote and never treat matches_for_review as approval.
