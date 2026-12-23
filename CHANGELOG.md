@@ -45,3 +45,13 @@ Version 0.3.0 introduces standalone receipt validation and three unverified prod
 ### QA-03 · Deterministic comparison sweep
 
 Preserve the 1,000-case fee and evidence experiment in the regression suite. With no usual-store preference, compare against a separate minimum calculation. Expect 143 unavailable switching estimates, independently check historical arithmetic and never emit realised savings. Adds one regression test (93 total). No runtime change.
+
+## 0.4.0 candidate · 22 December 2026
+
+### CAP-01 · Local capture
+
+Support simple digital text, PDFs and PNG/JPEG. Redact raw labels from output. Require independent host review and correct totals. Synthetic document fixtures run through the installed CLI and receipt parser. Disable capture on unsupported hosts. No remote upload.
+
+### SUP-01 · Reviewed catalogue and snapshot connectors
+
+Require reviewed native mappings, identical verified pack and matching GTIN with a valid check digit. Bound review validity to 90 days in this pilot. Retrieve checkout snapshots from host-configured HTTPS gateways. Exclude unavailable stores and never infer a missing baseline. Synthetic installed journey covers 48 mappings across three stores. No retailer credential or live data added.
