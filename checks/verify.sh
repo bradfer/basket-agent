@@ -17,3 +17,6 @@ cp checks/capture.mjs "$scratch/client/"
 node "$scratch/client/capture.mjs"
 cp checks/supply.mjs "$scratch/client/"
 node "$scratch/client/supply.mjs"
+
+cp checks/identity.mjs "$scratch/client/"
+node "$scratch/client/identity.mjs"
