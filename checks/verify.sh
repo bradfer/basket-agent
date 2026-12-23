@@ -9,6 +9,8 @@ archive=$(npm pack --silent --offline --ignore-scripts --pack-destination "$scra
 npm install --prefix "$scratch/client" --ignore-scripts --offline --no-audit --no-fund "$scratch/$archive"
 export EXPECTED_VERSION=$(node -p 'require("./package.json").version')
 node checks/public-install.mjs "$scratch/client/node_modules/.bin/basket-agent"
+cp checks/stock.mjs "$scratch/client/"
+node "$scratch/client/stock.mjs"
 cp checks/household.mjs "$scratch/client/"
 node "$scratch/client/household.mjs"
 cp checks/receipt.mjs "$scratch/client/"

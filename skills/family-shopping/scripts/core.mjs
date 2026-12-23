@@ -162,3 +162,5 @@ export function auditedHousehold(initial,roles,{runId,append}={}){
     consume(cart,now=Date.now()){return record(null,'consume',now,()=>room.consume(cart,now))}
   }
 }
+
+export {reviewStock} from './stock.mjs'

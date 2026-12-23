@@ -22,3 +22,7 @@ Return a short recommendation and the single next decision. Distinguish fictiona
 Inspect [capabilities.json](capabilities.json) before running code. For the same catalogue locally use `basket-agent manifest` or `node scripts/basket.mjs manifest`. The catalogue and tool versions describe their contracts independently of the package release. To regenerate from this directory run `node scripts/basket.mjs manifest > capabilities.json`.
 
 Only entries in `tools` are callable. They run locally with supplied inputs and need no account scopes. The host remains responsible for permissions to obtain those inputs. For fictional examples follow fixtureClock and check the expected status. A blocked plan includes per-store reasons. Ask the owner to resolve conflicts, stop on stop_and_requote and never treat matches_for_review as approval.
+
+## Optional stock review
+
+A trusted host can run [reviewStock](references/stock.md) after resolving requests and before gathering quotes. Ask whether stock can meet a need. Keep requests for extra goods intact. Never convert a prediction, receipt, silence or free text into a confirmed count or an owner decision. Show each suggestion and its reason. If the owner changes the list, obtain a new revision and new quotes. An empty draft requires review and no checkout.
