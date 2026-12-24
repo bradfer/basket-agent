@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import {createInterface} from 'node:readline'
 import {demo} from './demo.mjs'
 import {tools,run} from './tools.mjs'
 const print=x=>console.log(JSON.stringify(x))
@@ -27,18 +26,44 @@ function rpc(line){
   }
  }catch{return fail(-32700,'Parse error')}
 }
+const MAX_INPUT_BYTES=1024*1024
+async function* cappedLines(){
+ let buf='',bytes=0,overflow=false
+ for await(const chunk of process.stdin.setEncoding('utf8')){
+  let rest=chunk
+  while(rest){
+   const i=rest.indexOf('\n'),part=i<0?rest:rest.slice(0,i)
+   if(!overflow){
+    bytes+=Buffer.byteLength(part)
+    if(bytes>MAX_INPUT_BYTES){overflow=true;buf=''}else buf+=part
+   }
+   if(i<0)break
+   yield overflow?null:buf.replace(/\r$/,'')
+   buf='';bytes=0;overflow=false;rest=rest.slice(i+1)
+  }
+ }
+ if(overflow)yield null
+ else if(buf)yield buf
+}
 const command=process.argv[2]
 if(command==='mcp'){
- for await(const line of createInterface({input:process.stdin}))rpc(line)
+ for await(const line of cappedLines()){
+  if(line===null)print({jsonrpc:'2.0',id:null,error:{code:-32600,message:'Input too large'}})
+  else if(line.trim())rpc(line)
+ }
 }else{
  try{
   if(command==='manifest')print((await import('./catalogue.mjs')).catalogue())
   else if(command==='fixture')print(demo())
   else if(command==='tools')print(tools)
   else {
-   let body=''
+   let body='',bodyBytes=0
    if(!process.stdin.isTTY||command!=='demo_shop'){
-    for await(const chunk of process.stdin.setEncoding('utf8'))body+=chunk
+    for await(const chunk of process.stdin.setEncoding('utf8')){
+     bodyBytes+=Buffer.byteLength(chunk)
+     if(bodyBytes>MAX_INPUT_BYTES)throw Error('input_too_large')
+     body+=chunk
+    }
    }
    let args
    try{args=command==='demo_shop'&&!body.trim()?{}:JSON.parse(body)}

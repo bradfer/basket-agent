@@ -1,7 +1,7 @@
 const string={type:'string',minLength:1,maxLength:180},boolean={type:'boolean'}
 const integer={type:'integer',minimum:0,maximum:100000000},qty={type:'integer',minimum:1,maximum:999}
 const list=items=>({type:'array',items})
-const obj=(properties,optional=[])=>({type:'object',properties,required:Object.keys(properties).filter(k=>!optional.includes(k))})
+const obj=(properties,optional=[])=>({type:'object',properties,additionalProperties:false,required:Object.keys(properties).filter(k=>!optional.includes(k))})
 const context={household:string,revision:integer,currency:{type:'string',pattern:'^[A-Z]{3}$'},method:{enum:['delivery','collection'],type:'string'},destination:string,slot:string}
 const pack={id:string,pack:string,qty}
 const item=obj({...pack,category:string,requires:list(string),alternatives:list(obj({sku:string,maxUnit:integer}))},['alternatives'])
