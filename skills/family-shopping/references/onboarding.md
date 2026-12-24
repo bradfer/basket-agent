@@ -1,6 +1,6 @@
 # Basket Agent first-run onboarding — spec + draft instructions
 24 Dec 2026 · For connected intelligence products: ChatGPT, Claude, Muse, any personal agent hosting Basket skill/MCP
-Status: DRAFT for Bradley approval. Demo limits apply: may_pay=false, no live retailer prices/stock/checkout/payment, synthetic/supplied quotes only.
+Status: Merged PR #11 (24 Dec 2026); synthetic-tested 24 Dec 2026, see below. Receipt-first/explicit-consent defaults still Bradley decisions. Demo limits apply: may_pay=false, no live retailer prices/stock/checkout/payment, synthetic/supplied quotes only.
 
 ## Principle
 Value in 60 seconds, setup later. First run must end with a useful artefact the user recognises as theirs — their staples list normalised, duplicates flagged, budget/approval rules set — not a feature tour, account form, or retailer login. Retention thesis: a generic agent can list groceries; Basket earns staying by (1) remembering household rules, (2) never silently substituting/duplicating, (3) exact-total approval that goes stale on any change, (4) evidence log. Onboarding must demonstrate 2+3 in minute one, on the user's own items.
@@ -99,3 +99,9 @@ Guardrail metrics: zero payment attempts, zero silent substitutions, zero approv
 - Receipt-first as default hero path? (recommended yes)
 - Save draft by default after confirm, or explicit consent every time? (recommended explicit first time)
 - Agensi v1.2 include onboarding section? Draft diff prepared separately, no publish without approval.
+
+## Synthetic test run — 24 Dec 2026
+Simulated host scripts (ChatGPT/Claude/Muse variants), deterministic fixtures, no live retailer/payment: 13/13 pass.
+Receipt OCR text 7/7 items, card/loyalty redacted, instruction-like receipt text ignored, gluten-free purchase did not create allergy; voice vague item kept flexible, must-brand/never-buy captured, assumed qty marked; pasted duplicate milk flagged not summed; cart missing fee = total incomplete, fee not invented; nested payment field must be rejected (code in PR #12, pending REL-04 — spec pass, code not yet merged); 1-cent change after approval = stop_and_requote; decline-save session-only; forget-my-list deletion confirmed with scope.
+Simulated median time-to-first-value ~45s (script turns only — NOT measured humans, NOT real OCR/audio, NOT live host LLMs). Validate with 5 real users/hosts before claiming 60s.
+Clarifications from tests: state "total incomplete" verbatim when fee/price missing; mark every assumed quantity in confirm message; forget confirmation must name scope deleted (draft/rules/source meta) and what host retains.
