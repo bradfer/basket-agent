@@ -58,3 +58,30 @@ try {
   clearTimeout(timeout)
   child.kill()
 }
+
+// Check the candidate from the installed client's own module resolution path.
+// Older README pins remain independently testable on release branches.
+if(process.env.EXPECTED_VERSION==='0.4.0'){
+  const {dirname,resolve}=await import('node:path')
+  const manifest=JSON.parse(execFileSync(bin,['manifest'],{encoding:'utf8'}))
+  const expected={
+    '':['reviewStock','household','auditedHousehold'],
+    '/ireland':['importIreland','readReceipt','compareReceipt'],
+    '/capture':['capture','confirmReceipt'],
+    '/supply':['certify','connect'],
+    '/evidence':['assessCheckout'],
+    '/identity':['identityHousehold']
+  }
+  assert.deepEqual(manifest.hostOnly.sort(),Object.values(expected).flat().sort())
+  assert.equal(manifest.catalogueVersion,'1.2.0')
+  assert.equal(manifest.tools.length,4)
+  assert.ok(manifest.tools.every(t=>t.may_pay===false&&!t.sideEffects.length&&!t.requiredScopes.length))
+  execFileSync(process.execPath,['--input-type=module','-e',`
+    import assert from 'node:assert/strict'
+    for(const [suffix,names] of Object.entries(${JSON.stringify(expected)})){
+      const mod=await import('@bradfer/basket-agent'+suffix)
+      for(const name of names)assert.equal(typeof mod[name],'function',name)
+    }
+  `],{cwd:resolve(dirname(bin),'../..')})
+  console.log('PASS: catalogued host exports resolve from the installed client')
+}
