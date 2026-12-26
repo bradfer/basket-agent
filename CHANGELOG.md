@@ -1,5 +1,10 @@
 # Change record
 
+## Unreleased · 26 December 2026
+
+### Positioning everywhere · have-need-use, plug in judgement
+Reposition README, Skill, modules, household policy, prompt pack, package/server metadata, publishing and evaluation copy around HAVE → NEED → BUY → USE → LEARN for two working parents, modules M1–M11, compare as one supplied-quote module. Add diet/allergen direction: user-stated needs in household policy checked across the loop, ingredient-API checking as future core value, no allergen-safety claim today. No runtime, tool or permission change; may_pay=false unchanged.
+
 ## 0.2.0 candidate · 22 December 2026
 
 ### DIST-01 · Reproducible distribution checks

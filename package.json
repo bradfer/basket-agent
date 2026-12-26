@@ -3,7 +3,7 @@
   "version": "0.4.0",
   "type": "module",
   "license": "Apache-2.0",
-  "description": "Family grocery shopping guardrails and multi-agent coordination for personal assistants",
+  "description": "Plug in judgement, not prompts: modular HAVE-NEED-BUY-USE-LEARN guardrails for a personal agent running a working family weekly food loop",
   "keywords": [
     "mcp",
     "agent-skills",
