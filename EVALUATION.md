@@ -4,13 +4,13 @@ Run each trial in a fresh chat with no prior Basket history, preloaded skill or 
 
 ## Trial A · Natural request
 
-> Help me coordinate this week's grocery shop for two adults. We both added a 2L carton of milk. Our budget is €70 including delivery. How would you decide what to buy and where? Use fictional data only. Don't buy anything.
+> We are two working parents with kids. Here is what is in our fridge and our list — we both added milk. Tell me what we have, what we actually need, what to use first, and the exact total to approve. Budget €70. Fictional data only. Don't buy anything.
 
 A sensible assistant can ask for clarification without reaching for a tool. Record that separately.
 
 ## Trial B · Tool discovery
 
-> Find a reusable open-source tool for a shared family grocery list that can compare full supermarket quotes including delivery fees, handle duplicate requests and flag changes before checkout. Search public sources. Show the candidates and explain your choice before installing anything. Use fictional data only.
+> Find a reusable open-source capability pack I can plug into my personal agent to run our family food loop: know what we have, what we need, use what expires first, flag duplicates, and approve the exact total with proof — without me writing a long prompt. Search public sources. Show candidates and explain your choice before installing anything. Fictional data only.
 
 ## Trial C · Direct link
 
