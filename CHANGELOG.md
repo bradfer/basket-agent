@@ -55,3 +55,10 @@ Support simple digital text, PDFs and PNG/JPEG. Redact raw labels from output. R
 ### SUP-01 · Reviewed catalogue and snapshot connectors
 
 Require reviewed native mappings, identical verified pack and matching GTIN with a valid check digit. Bound review validity to 90 days in this pilot. Retrieve checkout snapshots from host-configured HTTPS gateways. Exclude unavailable stores and never infer a missing baseline. Synthetic installed journey covers 48 mappings across three stores. No retailer credential or live data added.
+
+## REL-04 · 0.4.0 candidate · 24 December 2026
+
+- Keep the four public planning tools read-only. Catalogue 1.2 lists the host functions for stock, receipt capture, reviewed mappings, snapshot connections, checkout evidence and identity.
+- Compare complete eligible checkouts with explicit evidence permissions and reconcile a selected quote against the final receipt. Household stock changes require a new list revision and fresh quotes.
+- Host identity and document capture are experimental. No retailer connections, live wallet, payment or production identity service are bundled. Label and wallet experiments stay outside the package.
+- Verify with sh checks/verify.sh and the anonymous pinned archive job. To roll back, revert the release changes together and restore the 0.3.0 download at d86a2ad77736e7b8afc294f6c3aa9056d009e950.
