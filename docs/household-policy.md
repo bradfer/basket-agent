@@ -1,0 +1,15 @@
+# Household policy — your rules, your file (M10)
+
+One named, versioned, user-owned artefact holds everything a family customises, so two parents' agents share the same rules and the family can move hosts (Claude → Muse → ChatGPT) without re-teaching a prompt.
+
+Example: [`examples/household-policy.example.json`](../examples/household-policy.example.json) (`basket.household-policy.v1`).
+
+Fields: roles (owner/contributors, no per-child tracking), modules enabled, staples + pack defaults + minimums, never-buy, intent targets, budget, approval rules (owner-only, exact total, any change expires), freshness windows, meal-gap on/off, sharing scope.
+
+Rules:
+- **Intent is user-stated only.** "Always have fruit / a protein for two dinners" is a stock target the owner wrote. Basket never infers health, allergy, religion or nutrition advice from fridge contents.
+- **Changes are owner-approved, versioned and traced.** An agent may suggest a policy change as a candidate; it never silently edits policy.
+- **Presets are starting points, not profiling:** `two-working-parents-kids` (default example), `single`, `shared-house`. Edit freely.
+- **Sharing scope:** share list, stock and policy between household agents; never share payment, address or child data.
+- **Export/import:** policy + usuals + stock journal + traces (redacted option) form the portable household pack.
+- `may_pay=false` always. Policy cannot grant payment authority.

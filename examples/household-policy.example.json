@@ -1,0 +1,79 @@
+{
+  "schema": "basket.household-policy.v1",
+  "version": 1,
+  "preset": "two-working-parents-kids",
+  "roles": {
+    "owner": "parent-a",
+    "contributors": [
+      "parent-b"
+    ]
+  },
+  "modulesEnabled": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M7",
+    "M9"
+  ],
+  "staples": [
+    {
+      "item": "milk",
+      "pack": "2L",
+      "minimum": 1
+    },
+    {
+      "item": "eggs",
+      "pack": "12",
+      "minimum": 1
+    },
+    {
+      "item": "bread",
+      "pack": "loaf",
+      "minimum": 1
+    }
+  ],
+  "neverBuy": [],
+  "intentTargets": [
+    {
+      "item": "fruit",
+      "note": "always have some fruit in stock (user-stated)"
+    },
+    {
+      "item": "protein",
+      "note": "always have a protein for two dinners (user-stated)"
+    }
+  ],
+  "budget": {
+    "currency": "EUR",
+    "weeklyMax": null
+  },
+  "approval": {
+    "ownerOnly": true,
+    "exactTotalRequired": true,
+    "anyChangeExpires": true
+  },
+  "freshness": {
+    "perishables": "same-session",
+    "pantryDays": 7
+  },
+  "mealGaps": {
+    "enabled": false,
+    "max": 3,
+    "tapOnlyAdds": true
+  },
+  "sharing": {
+    "share": [
+      "list",
+      "stock",
+      "policy"
+    ],
+    "neverShare": [
+      "payment",
+      "address",
+      "child-data"
+    ]
+  },
+  "may_pay": false
+}
