@@ -62,6 +62,23 @@ export const REASON_CODES = Object.freeze({
   'BSK-ONB-EXTRACTION-PARTIAL': {group: 'onboarding', severity: 'info', message: 'Only part of the list could be read. The rest needs the person to confirm.'},
   'BSK-ONB-CONSENT-DECLINED': {group: 'onboarding', severity: 'info', message: 'Saving was declined, so this stays session-only.'},
   'BSK-ONB-FORGET-REQUESTED': {group: 'onboarding', severity: 'info', message: 'Forget-my-list was requested; the saved list scope is deleted.'},
+  // Stock candidates (F-01..F-07)
+  'BSK-STK-COVER-CANDIDATE': {group: 'stock', severity: 'info', message: 'Confirmed-looking stock may cover this item. The owner must confirm before any skip.'},
+  'BSK-STK-LOW-CONFIDENCE': {group: 'stock', severity: 'info', message: 'Stock evidence is low confidence, so Basket asks instead of suggesting a skip.'},
+  'BSK-STK-UNCONFIRMED-CANDIDATE': {group: 'stock', severity: 'info', message: 'Stock is unconfirmed, so it cannot cover a list item yet.'},
+  'BSK-STK-STALE': {group: 'stock', severity: 'info', message: 'Stock evidence is stale for its location, so Basket asks again rather than skipping.'},
+  'BSK-STK-CONFLICT': {group: 'stock', severity: 'stop', message: 'Stock observations disagree. Quantities were not added; the owner must resolve it.'},
+  'BSK-STK-PARTIAL-COVER': {group: 'stock', severity: 'info', message: 'Stock only partly covers the need. Nothing was reduced automatically; the owner chooses.'},
+  'BSK-STK-RESERVED': {group: 'stock', severity: 'info', message: 'That stock is reserved, so it does not cover this list item.'},
+  'BSK-STK-PACK-MISMATCH': {group: 'stock', severity: 'info', message: 'Stock pack differs from the list pack, so it is flagged, not substituted.'},
+  'BSK-STK-OPENED': {group: 'stock', severity: 'info', message: 'Opened stock does not cover a whole-pack need unless the owner confirms it does.'},
+  'BSK-STK-EMPTY': {group: 'stock', severity: 'info', message: 'Confirmed stock is empty, so the item stays on the list.'},
+  'BSK-STK-EXPIRY-UNKNOWN': {group: 'stock', severity: 'info', message: 'No use-by date was read or stated. Basket does not infer dates or judge food safety.'},
+  'BSK-STK-EXPIRY-SOON': {group: 'stock', severity: 'info', message: 'Use-by date is soon per label or owner. Plan to use or freeze; check the label.'},
+  'BSK-STK-EXPIRY-PASSED-LABEL': {group: 'stock', severity: 'info', message: 'Label date has passed. Your call; check the label. Basket gives no safety verdict.'},
+  'BSK-STK-NON-FOOD-EXCLUDED': {group: 'stock', severity: 'info', message: 'Non-food photo contents were excluded and not repeated or stored.'},
+  'BSK-STK-MEAL-GAP': {group: 'stock', severity: 'info', message: 'Meal-gap suggestion from confirmed stock. Added only if the owner taps it.'},
+  'BSK-STK-MEAL-GAP-OPT-IN': {group: 'stock', severity: 'info', message: 'Meal-gap suggestions are opt-in and off by default.'},
 })
 
 export const isReasonCode = code =>

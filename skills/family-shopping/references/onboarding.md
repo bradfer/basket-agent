@@ -105,3 +105,10 @@ Simulated host scripts (ChatGPT/Claude/Muse variants), deterministic fixtures, n
 Receipt OCR text 7/7 items, card/loyalty redacted, instruction-like receipt text ignored, gluten-free purchase did not create allergy; voice vague item kept flexible, must-brand/never-buy captured, assumed qty marked; pasted duplicate milk flagged not summed; cart missing fee = total incomplete, fee not invented; nested payment field must be rejected (code in PR #12, pending REL-04 — spec pass, code not yet merged); 1-cent change after approval = stop_and_requote; decline-save session-only; forget-my-list deletion confirmed with scope.
 Simulated median time-to-first-value ~45s (script turns only — NOT measured humans, NOT real OCR/audio, NOT live host LLMs). Validate with 5 real users/hosts before claiming 60s.
 Clarifications from tests: state "total incomplete" verbatim when fee/price missing; mark every assumed quantity in confirm message; forget confirmation must name scope deleted (draft/rules/source meta) and what host retains.
+
+## Path F (opt-in, after first shop): fridge / stock snapshot
+Not a first-run hero. After a first confirmed shop, host may offer: "Photo
+of your fridge/pantry, or tell me what's already in — I'll flag list items
+you may already have, you confirm, nothing is skipped without you."
+Session-only by default; save only with explicit consent; forget-my-stock
+anytime. See references/stock.md F-01..F-07.
