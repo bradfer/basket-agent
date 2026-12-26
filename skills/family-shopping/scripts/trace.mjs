@@ -24,6 +24,8 @@ export const TRACE_TYPES = Object.freeze([
   'identity.denied',
   'guardrail.triggered',
   'journal.quarantined',
+  'stock.candidate', 'stock.confirmed', 'stock.skip_suggested',
+  'stock.skip_accepted', 'stock.skip_undone', 'stock.prompt',
 ])
 
 export const TRACE_ACTORS = Object.freeze(['owner', 'contributor', 'host', 'core'])
@@ -34,11 +36,13 @@ const STRING_FIELDS = new Set([
   'schema', 'traceId', 'spanId', 'parentSpanId', 'actor', 'type', 'outcome',
   'reasonCode', 'tool', 'inputHash', 'storeAlias', 'recommendedAlias',
   'planHash', 'guardrailId', 'severity', 'approverAlias', 'confirmOwnerClass',
+  'stockConfidence', 'stockSource', 'stockLocation', 'stockQtyBasis',
 ])
 const INTEGER_FIELDS = new Set([
   'seq', 'ts', 'revision', 'durationMs', 'inputBytes',
   'goodsCents', 'feesCents', 'discountCents', 'totalCents', 'spreadCents',
   'eligibleCount', 'requestCount', 'duplicateGroups', 'expiry', 'deltaCents',
+  'stockCandidateCount', 'stockConfirmedCount', 'stockPromptCount', 'stockExcludedCount',
   'varianceCents', 'partsCount', 'revisionBefore', 'revisionAfter',
 ])
 const BOOLEAN_FIELDS = new Set(['may_pay', 'eligible', 'needsOwnerResolution', 'explained'])

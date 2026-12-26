@@ -164,3 +164,4 @@ export function auditedHousehold(initial,roles,{runId,append}={}){
 }
 
 export {reviewStock} from './stock.mjs'
+export * from './stock-candidates.mjs'

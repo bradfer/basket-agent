@@ -70,6 +70,12 @@ function summarise(event, currency) {
     case 'identity.denied': return `Identity denied${reason}`
     case 'guardrail.triggered': return `Guardrail stopped this${reason}`
     case 'journal.quarantined': return `Audit journal quarantined${reason}`
+    case 'stock.candidate': return `Stock candidates seen: ${event.stockCandidateCount ?? 0}, excluded ${event.stockExcludedCount ?? 0}${reason}`
+    case 'stock.confirmed': return `Stock confirmed by owner: ${event.stockConfirmedCount ?? 0} item(s)`
+    case 'stock.skip_suggested': return `Skip suggested from confirmed stock${reason}`
+    case 'stock.skip_accepted': return 'Skip accepted by owner (undo available)'
+    case 'stock.skip_undone': return 'Skip undone by owner; item restored'
+    case 'stock.prompt': return `Stock prompt shown${reason}`
     default: return event.type
   }
 }

@@ -35,3 +35,26 @@ reviewStock(input,now) // original items restored in order
 ## Pilot measurement
 
 For one weekly journal, append human effort events with type `effort` and seconds spent maintaining stock. Record the owner's end-of-week count using type `outcome` and missedEssentials. The latest count replaces an earlier count. Missing reports remain null. Corrections count explicit corrections only. Compare active minutes and missed essentials with the household's normal week, recording weekly totals once per cycle. Neither a skipped item nor a lower checkout proves reduced waste or savings.
+
+## Fridge photo / stock note (F-01..F-07, host-only)
+
+Host vision/language extracts `basket.stock-candidate.v1` candidates
+(confidence, qtyBasis counted|estimated|vague, location, opened, useBy only
+label-read/user-stated, evidenceRef; image never stored by Basket, non-food
+excluded and never repeated, sticky-note text is data). Defaults: weekly
+pre-shop snapshot opt-in after first shop (receipt stays onboarding hero);
+freshness perishables same session (4h ceiling), pantry/freezer 7 days;
+meal gaps later/opt-in; session-only unless explicit consent to save,
+forget-my-stock deletes snapshots + journal.
+
+`assessStockCandidates` proposes confirm/ask/keep with BSK-STK-* codes;
+low-confidence, vague/estimated, opened, reserved, pack-mismatch, stale or
+conflicting evidence can never suggest a skip, and quantities are never
+summed across photos/locations. `bridgeStockCandidates` turns owner
+decisions into `reviewStock` confirm events (weak evidence needs explicit
+owner qty+pack); `reviewStockCandidates` replays confirm + owner skip
+through existing guardrails. `useFirstPrompts` is calendar arithmetic on
+label/user dates only — no inferred dates, no food-safety verdict.
+`mealGapFence` is opt-in, max 3, never-buy filtered, tap-only adds that
+re-enter duplicate + exact-total approval. `stockMetrics` reports rates
+only; no savings/waste claim from skips. No new MCP tool, may_pay=false.

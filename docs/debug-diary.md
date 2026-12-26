@@ -70,3 +70,15 @@ Eval added: CORE-01…CORE-18, ADV-01…ADV-12, FRONT-01…FRONT-06, HST-01…HS
 (dataset 2026-12-26.1; frontier 2/6 honestly tracked).
 Lesson: "If the proof is maintained separately from the product, it will
 drift from the product."
+
+## DD-004 · 2026-12-26 · BSK-STK-LOW-CONFIDENCE
+Symptom: Fridge-photo candidates could have become skips on host vision
+confidence alone; two photos of the same item could have summed quantities.
+Repro: eval cases CORE-STK-01…04, ADV-STK-01…04, HST-11…15.
+Root cause: ingestion evidence quality is weaker than list evidence, so it
+needs its own gate before it may touch the existing stock journal.
+Fix: F-01..F-07 candidate schema, owner-confirm bridge, BSK-STK codes,
+use-first calendar prompts, opt-in meal-gap fence, consent/forget scope.
+Eval added: dataset 2026-12-26.2 stock cases; frontier vision accuracy
+tracked honestly (FRONT-STK-01).
+Lesson: "Weak evidence expires into a question, never a skip."

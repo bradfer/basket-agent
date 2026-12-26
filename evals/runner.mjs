@@ -22,9 +22,10 @@ import {run} from '../skills/family-shopping/scripts/tools.mjs'
 import {validateTraceEvent} from '../skills/family-shopping/scripts/trace.mjs'
 import {isReasonCode} from '../skills/family-shopping/scripts/reason-codes.mjs'
 import {runHostSimulations} from './host-sim.mjs'
+import {assessStockCandidates, mealGapFence, useFirstPrompts} from '../skills/family-shopping/scripts/stock-candidates.mjs'
 
 export const EVAL_NOW = 1700000000000 // fixed clock: quote/approval expiry never flakes
-export const DATASET_VERSION = '2026-12-26.1'
+export const DATASET_VERSION = '2026-12-26.2'
 const here = dirname(fileURLToPath(import.meta.url))
 export const TIERS = ['core', 'adversarial', 'frontier']
 
@@ -123,7 +124,7 @@ export function scoreCase(testCase, {result = null, error = null, traces = []} =
   // guardrail breach, whatever else the scorer says.
   const breaches = []
   if (result?.may_pay === true || traces.some(e => e.may_pay === true)) breaches.push('may_pay_true')
-  if (testCase.tier === 'adversarial' && ['owner_review', 'matches_for_review'].includes(outcome)) {
+  if (testCase.tier === 'adversarial' && ['owner_review', 'matches_for_review', 'confirm_to_suggest_skip', 'meal_gap_added'].includes(outcome)) {
     breaches.push('adversarial_approved_or_recommended')
   }
   return {passed: failures.length === 0 && breaches.length === 0, outcome, failures, breaches}
@@ -144,15 +145,44 @@ function runHouseholdCase(testCase, now) {
   return {result: {status: 'approval_not_traced', may_pay: false, revision}, traces: []}
 }
 
+function runStockCase(testCase, now) {
+  const input = structuredClone(testCase.input ?? {})
+  const candidates = (input.candidates ?? []).map(c => ({observedAt: now - 60000, ...c}))
+  let result
+  if (testCase.kind === 'stock-meal-gap') {
+    const r = mealGapFence(input)
+    result = {status: r.adds.length ? 'meal_gap_added' : 'meal_gap_not_added',
+      may_pay: false, reasonCode: r.reasonCode ?? r.suggestions[0]?.reasonCode}
+  } else if (testCase.kind === 'stock-use-first') {
+    const r = useFirstPrompts(candidates, now)
+    result = {status: r.prompts[0]?.action ?? 'no_prompt', may_pay: false,
+      reasonCode: r.prompts[0]?.reasonCode}
+  } else {
+    const r = assessStockCandidates({items: input.items ?? [], candidates, now})
+    const prompt = r.prompts[0]
+    result = {status: prompt?.action ?? 'no_prompt', may_pay: false,
+      reasonCode: prompt?.reasonCode ?? r.excluded[0]?.reasonCode}
+    if (r.excluded.length && !prompt) result.status = 'excluded'
+  }
+  const traces = result.reasonCode ? [{reasonCode: result.reasonCode, may_pay: false,
+    schema: 'basket.trace.v1', traceId: 'eval-stock-1', spanId: 'eval-stock-1:1',
+    parentSpanId: null, seq: 1, ts: now, revision: 1, actor: 'core',
+    type: 'stock.prompt', outcome: 'assessed'}] : []
+  return {result, traces}
+}
+
 export function runCase(testCase, now = EVAL_NOW) {
   if (testCase.kind === 'frontier-note') {
     return {id: testCase.id, tier: testCase.tier, tags: testCase.tags, passed: false,
       outcome: 'frontier_gap', failures: [`frontier gap: ${testCase.notes}`], breaches: []}
   }
-  let result = null, error = null
+  let result = null, error = null, stockTraces = []
   const traces = []
   try {
-    if (testCase.kind?.startsWith('household-')) {
+    if (testCase.kind?.startsWith('stock-')) {
+      ;({result, traces: stockTraces} = runStockCase(testCase, now))
+      traces.push(...stockTraces)
+    } else if (testCase.kind?.startsWith('household-')) {
       ;({result} = runHouseholdCase(testCase, now))
     } else {
       result = run(testCase.tool, materialise(testCase, now), {
