@@ -2,7 +2,7 @@
 
 [![Basket tests](https://github.com/bradfer/basket-agent/actions/workflows/test.yml/badge.svg)](https://github.com/bradfer/basket-agent/actions/workflows/test.yml)
 
-**Coordinate weekly grocery shopping from a shared grocery list.** Basket helps personal agents merge family requests, compare supermarket prices across a complete basket including delivery fees and verified loyalty discounts, and flag checkout changes before owner approval.
+**Plug in judgement, not prompts.** Basket is modular guardrails for the personal agent you already use (Muse, Claude, ChatGPT, Instinct, any host), built for two working parents with kids running the weekly loop: **HAVE → NEED → BUY → USE → LEARN**. Know what you have, don't buy what you own, use what expires first, approve the exact total — with proof. Pick the Weekly loop bundle or any module à la carte: [module menu M1–M11](docs/modules.md) · [household policy](docs/household-policy.md) · [prompt pack for non-skill agents](docs/prompt-pack.md) · [example week](docs/example-week.md).
 
 > “We both added milk. Did we mean one carton or two? Which store can deliver everything for under €70?”
 

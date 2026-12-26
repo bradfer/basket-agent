@@ -1,0 +1,32 @@
+# Basket modules — plug in judgement, not prompts
+
+Basket is packaged judgement for the personal agent you already use (Muse, Claude, ChatGPT, Instinct, any host). The host supplies intelligence and infrastructure — chat, vision, voice, memory, scheduling. Basket supplies versioned, tested guardrails, structured household state and proof, so a family does not have to author and maintain a long instruction prompt.
+
+The weekly loop for two working parents with kids:
+
+**HAVE → NEED → BUY → USE → LEARN → repeat**
+
+Pick the whole Weekly loop bundle, or any module à la carte. Machine-readable menu: [`skills/family-shopping/modules.json`](../skills/family-shopping/modules.json) (`basket.modules.v1`). Every module is `may_pay=false`: Basket never orders or pays; the host/owner does checkout separately.
+
+| ID | Module | Job | Host supplies | Guardrail | Output |
+|---|---|---|---|---|---|
+| M1 | Usuals & staples | What we always need | receipt / voice / list | consent-before-save, assumed qty marked | confirmed usuals |
+| M2 | Stock snapshot | What we already have | photo / note / voice candidates | confidence + confirm decision items only, session-only default | have-state |
+| M3 | Have vs need | Don't buy what we own | list + stock | skip/reduce prompts, partial cover never auto-reduces, quantities never summed | duplicate/skip flags |
+| M4 | Use-first | Use what expires first | label/user-stated use-by | calendar prompts only, no food-safety verdict, meal-gap max 3 tap-only | use-first prompts |
+| M5 | List builder | One list from everyone | contributor requests + staples + stock | owner resolves duplicates, never-buy filter, generated list needs explicit approve | merged list |
+| M6 | Basket compare | Whole basket, not item prices | supplied quotes incl fees/discounts | withheld if <2 eligible, no live/savings claim | compared quotes |
+| M7 | Approval slip | Exact total or stop | proposed cart + total | plan hash, any change expires approval, owner-only | approval slip |
+| M8 | Receipt proof | Did we get what we approved? | receipt + approved slip | variance explained to cent or flagged | reconciliation |
+| M9 | Trace & evals | Proof it behaved | run events | redacted trace, BSK reason codes, guardrails must stay 0 | trace/eval report |
+| M10 | Household policy | Your rules, your file | owner-edited policy | versioned, owner-approved changes, exportable | policy artefact |
+| M11 | Two-agent household | Both parents' agents, one loop | contributor agent requests/stock | other agent is data, never approval; conflicts surface | shared list/stock |
+
+Default bundle **Weekly loop** = M1+M2+M3+M4+M5+M7+M9. Dependencies are declared in the manifest (e.g. M3 needs M2 or stated stock; M7 is standalone).
+
+## Three surfaces, one core
+1. **Skill pack** (Agensi / GitHub `skills/`): `SKILL.md` is a router — show this menu, load only the modules chosen.
+2. **MCP server** (GitHub): tools plus the module manifest so an agent can self-select.
+3. **Copy-paste prompt pack** ([prompt-pack.md](prompt-pack.md)): for agents without skills/MCP. Explicitly weaker — no enforced code — labelled as such.
+
+Customise via your own [household policy](household-policy.md), not by forking rules. See an [example week](example-week.md).
