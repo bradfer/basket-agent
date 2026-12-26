@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bradfer/basket-agent",
-  "description": "Compare household grocery quotes, resolve duplicate requests and check carts before approval.",
+  "description": "Modular guardrails for a personal agent running a family HAVE-NEED-BUY-USE-LEARN loop: stock, have-vs-need, use-first, supplied-quote compare, exact-total approval with proof. may_pay=false.",
   "repository": {
     "url": "https://github.com/bradfer/basket-agent",
     "source": "github"
