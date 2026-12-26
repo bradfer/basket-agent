@@ -6,7 +6,7 @@
 
 > “We both added milk. Did we mean one carton or two? Which store can deliver everything for under €70?”
 
-Basket keeps both requests and asks for the intended quantity. Once the household decides, supply fresh quotes to compare. If a retailer changes even one cent, Basket asks for a new quote. It cannot place orders or make payments.
+Start from what you HAVE: a fridge photo or note becomes confidence-marked stock candidates, confirmed only where a decision changes. NEED is staples minus confirmed stock — duplicates flagged, never summed; covered items become skip/reduce prompts, never silent removals. BUY compares supplied quotes whole-basket (one module, M6) and the owner approves the exact total; a one-cent change expires approval. USE prompts what expires first. Basket cannot place orders or make payments.
 
 | What you need | Where to start |
 | --- | --- |
@@ -15,6 +15,18 @@ Basket keeps both requests and asks for the intended quantity. Once the househol
 | Run four local MCP tools | [Quick start](#quick-start) · Node.js 22+, no account or API keys |
 | Connect live supermarket data | [Adapter contract](skills/family-shopping/references/contract.md) · bring your own authenticated quotes |
 | Evaluate discovery and safe handoff | [Independent evaluation](EVALUATION.md) · synthetic inputs only |
+
+## Diet and allergens — direction, not a claim today
+
+Household policy can record user-stated diet and allergen needs (for example
+gluten-free) so the agent always checks have/need/buy against them and asks
+where evidence is missing. Basket does not read ingredient data from a
+retailer or aggregator API today and never infers allergy safety from a
+fridge photo, a product name or past purchases: always verify ingredients
+and labels yourself. Ingredient-level checking against a permitted retailer/
+aggregator API is a core part of the direction — packaged judgement a working
+family can trust, rather than a long prompt they must maintain — but it is
+not a current capability and no allergen-safety claim is made.
 
 ## Ireland pilot · 0.3.0
 
@@ -99,7 +111,7 @@ See the [adapter contract](skills/family-shopping/references/contract.md) and [t
 
 ## What to ask an agent
 
-> Combine our grocery requests. If we both requested milk, check whether we meant two packs in total. Compare complete delivered quotes using my budget and verified discounts. Show me any swaps and the exact total before checkout.
+> Here is a photo of our fridge and our list. Tell me what we already have, what we actually need, what to use first, and show me the exact total for approval. Flag duplicates — do not buy what we own.
 
 ## What Basket guarantees within its input model
 
@@ -111,7 +123,7 @@ See the [adapter contract](skills/family-shopping/references/contract.md) and [t
 
 The caller must authenticate agents and humans, map real retailer products to canonical IDs, verify stock and price evidence, store shared state durably and handle payment separately. The local tools cannot verify the truth of a quote. A model can fabricate inputs or ignore results. Enforce your purchase policy in a trusted service before any funds move. This is a planning library and reference coordinator, not a production checkout service.
 
-Version 0.3 compares complete single-retailer baskets. It does not scrape stores, split orders, connect to a wallet, infer allergy safety or transmit data. Keep raw personal data out of inputs and logs.
+Basket does not scrape stores, split orders, connect to a wallet, infer allergy safety or transmit data. Compare (M6) is supplied-quote, single-retailer and demo-stage. Keep raw personal data out of inputs and logs.
 
 ## Contributing and discovery
 
