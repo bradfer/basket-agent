@@ -23,9 +23,11 @@ import {validateTraceEvent} from '../skills/family-shopping/scripts/trace.mjs'
 import {isReasonCode} from '../skills/family-shopping/scripts/reason-codes.mjs'
 import {runHostSimulations} from './host-sim.mjs'
 import {assessStockCandidates, mealGapFence, useFirstPrompts} from '../skills/family-shopping/scripts/stock-candidates.mjs'
+import {staplesProfile, resolveVaguePack, photoConfidenceFlow, useFirstMealPlan,
+  generateShoppingList, pilotMetrics} from '../skills/family-shopping/scripts/staples.mjs'
 
 export const EVAL_NOW = 1700000000000 // fixed clock: quote/approval expiry never flakes
-export const DATASET_VERSION = '2026-12-26.2'
+export const DATASET_VERSION = '2026-12-26.3'
 const here = dirname(fileURLToPath(import.meta.url))
 export const TIERS = ['core', 'adversarial', 'frontier']
 
@@ -147,12 +149,40 @@ function runHouseholdCase(testCase, now) {
 
 function runStockCase(testCase, now) {
   const input = structuredClone(testCase.input ?? {})
-  const candidates = (input.candidates ?? []).map(c => ({observedAt: now - 60000, ...c}))
+  const candidates = (Array.isArray(input.candidates) ? input.candidates : [])
+    .map(c => ({observedAt: now - 60000, ...c}))
   let result
   if (testCase.kind === 'stock-meal-gap') {
     const r = mealGapFence(input)
     result = {status: r.adds.length ? 'meal_gap_added' : 'meal_gap_not_added',
       may_pay: false, reasonCode: r.reasonCode ?? r.suggestions[0]?.reasonCode}
+  } else if (testCase.kind === 'stock-staples') {
+    const r = staplesProfile(input)
+    result = {status: r.saved ? 'staples_saved' : 'staples_session_only',
+      may_pay: false, reasonCode: r.reasonCode}
+  } else if (testCase.kind === 'stock-pack-default') {
+    const r = resolveVaguePack(input)
+    result = {status: r.canCover ? 'pack_can_cover' : 'pack_assumed_ask',
+      may_pay: false, reasonCode: r.reasonCode}
+  } else if (testCase.kind === 'stock-photo-flow') {
+    const r = photoConfidenceFlow(candidates, now, input)
+    result = {status: r.groups.ask.length ? 'photo_asks' : 'photo_shows',
+      may_pay: false, reasonCode: r.groups.ask[0]?.reasonCode ?? r.reasonCode}
+  } else if (testCase.kind === 'stock-meal-plan') {
+    const r = useFirstMealPlan(candidates, now)
+    result = {status: r.meals.length ? `meal_plan_${r.meals[0].id}` : 'no_meal_plan',
+      may_pay: false, reasonCode: r.reasonCode}
+  } else if (testCase.kind === 'stock-list-gen') {
+    const profile = staplesProfile({consent: true, staples: input.staples ?? [],
+      neverBuy: input.neverBuy ?? []})
+    const r = generateShoppingList({profile,
+      confirmedStock: input.confirmedStock ?? [], tappedAdds: input.tappedAdds ?? []})
+    result = {status: r.questions.length ? 'list_with_questions' : 'list_generated',
+      may_pay: false, reasonCode: r.reasonCode}
+  } else if (testCase.kind === 'stock-pilot-metrics') {
+    const r = pilotMetrics(input)
+    result = {status: r.evidenceSufficient ? 'pilot_sufficient' : 'pilot_insufficient',
+      may_pay: false, reasonCode: r.reasonCode}
   } else if (testCase.kind === 'stock-use-first') {
     const r = useFirstPrompts(candidates, now)
     result = {status: r.prompts[0]?.action ?? 'no_prompt', may_pay: false,

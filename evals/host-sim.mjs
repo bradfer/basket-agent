@@ -9,6 +9,7 @@
 // funnel fields (path, extraction corrections, confirm edits, abandonment).
 
 import {assessStockCandidates, stockSnapshotConsent, forgetStock} from '../skills/family-shopping/scripts/stock-candidates.mjs'
+import {staplesProfile, resolveVaguePack, generateShoppingList} from '../skills/family-shopping/scripts/staples.mjs'
 
 // A minimal deterministic host following the onboarding rules. Each method
 // appends to the transcript so cases score what the person would have seen.
@@ -153,6 +154,19 @@ export const HOST_SIM_CASES = [
           qtyBasis: 'vague', location: 'fridge', confidence: 'low', source: 'note',
           evidenceRef: 'n1', observedAt: now - 1000}]}) },
     check: h => h.stock.prompts[0].action === 'ask'},
+  {id: 'HST-16', tags: ['stock', 'staples', 'consent'], notes: 'Staples decline-save stays session-only.',
+    run(h) { h.staples = staplesProfile({staples: [{id: 'milk', pack: '2L', qty: 1}]}) },
+    check: h => h.staples.saved === false && h.staples.retention === 'session-only'},
+  {id: 'HST-17', tags: ['stock', 'pack'], notes: 'Vague Tesco bag assumption cannot cover.',
+    run(h) { h.pack = resolveVaguePack({itemId: 'spinach', retailer: 'Tesco'}) },
+    check: h => h.pack.assumedPack === '200g bag' && h.pack.canCover === false},
+  {id: 'HST-18', tags: ['stock', 'list-gen'], notes: 'Generated list asks on unknown stock, adds below-minimum.',
+    run(h) { const profile = staplesProfile({consent: true, staples: [
+        {id: 'milk', pack: '2L', qty: 1}, {id: 'rice', pack: '5kg', qty: 1}]})
+      h.list = generateShoppingList({profile,
+        confirmedStock: [{id: 'milk', pack: '2L', qty: 0}]}) },
+    check: h => h.list.items.map(i => i.id).join() === 'milk' &&
+      h.list.questions.map(q => q.id).join() === 'rice'},
 ]
 
 export function runHostSimulations() {

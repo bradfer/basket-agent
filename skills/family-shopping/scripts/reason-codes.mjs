@@ -79,6 +79,16 @@ export const REASON_CODES = Object.freeze({
   'BSK-STK-NON-FOOD-EXCLUDED': {group: 'stock', severity: 'info', message: 'Non-food photo contents were excluded and not repeated or stored.'},
   'BSK-STK-MEAL-GAP': {group: 'stock', severity: 'info', message: 'Meal-gap suggestion from confirmed stock. Added only if the owner taps it.'},
   'BSK-STK-MEAL-GAP-OPT-IN': {group: 'stock', severity: 'info', message: 'Meal-gap suggestions are opt-in and off by default.'},
+  // Staples / pack defaults / photo flow / list generation (G-01..G-06)
+  'BSK-STK-STAPLES-CONSENT': {group: 'stock', severity: 'info', message: 'Staples profile stays session-only until the owner consents to save it.'},
+  'BSK-STK-STAPLES-SAVED': {group: 'stock', severity: 'info', message: 'Staples profile saved with owner consent; forget scope is named.'},
+  'BSK-STK-PACK-ASSUMED': {group: 'stock', severity: 'info', message: 'Pack size is a labelled assumption. It cannot cover a list item until the owner confirms it.'},
+  'BSK-STK-PACK-UNKNOWN': {group: 'stock', severity: 'info', message: 'No default pack size for this item, so Basket asks instead of guessing.'},
+  'BSK-STK-PHOTO-SHOW': {group: 'stock', severity: 'info', message: 'Clear photo item shown for correction; it confirms nothing by itself.'},
+  'BSK-STK-PHOTO-CONFIRM': {group: 'stock', severity: 'info', message: 'Photo item needs owner confirmation of quantity and pack before it can cover anything.'},
+  'BSK-STK-USE-FIRST-PLAN': {group: 'stock', severity: 'info', message: 'Use-first meal plan from stock in hand, earliest use-by first. No food-safety verdict.'},
+  'BSK-STK-LIST-GENERATED': {group: 'stock', severity: 'info', message: 'List generated from staples below minimum and tapped adds; unknown stock became questions, not adds.'},
+  'BSK-STK-PILOT-METRICS': {group: 'stock', severity: 'info', message: 'Pilot metrics are rates with sample size; no savings or waste claim is derived.'},
 })
 
 export const isReasonCode = code =>

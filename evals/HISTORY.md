@@ -13,3 +13,4 @@ differentiator. Simulated host results are never human time-to-first-value.
 
 Reproduce: `node evals/runner.mjs --out evals/eval-report.json`
 (report is a CI artefact, git-ignored; this table is the durable record).
+| 2026-12-26 | dataset 2026-12-26.3 stock test gaps G-01..G-06 (local, pre-release) | 27/27 | 18/18 | 18/18 | 3/8 | 0 |

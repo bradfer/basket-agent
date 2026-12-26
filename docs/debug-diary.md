@@ -82,3 +82,21 @@ use-first calendar prompts, opt-in meal-gap fence, consent/forget scope.
 Eval added: dataset 2026-12-26.2 stock cases; frontier vision accuracy
 tracked honestly (FRONT-STK-01).
 Lesson: "Weak evidence expires into a question, never a skip."
+
+## DD-005 · 2026-12-26 · BSK-STK-PACK-ASSUMED
+Symptom: Real stock-note test exposed six gaps: no staples profile, vague
+Tesco bag sizes with nowhere to land, no photo confidence grouping,
+use-first prompts without a meal plan, no list generation, thin pilot
+metrics.
+Repro: spoken stock note 26 Dec 2026; eval CORE-STK-05..09, ADV-STK-05/06,
+HST-16..18 (dataset 2026-12-26.3).
+Root cause: F-01..F-07 built the safety gate for stock evidence but not the
+household loop around it (staples, assumptions, plan, list, measurement).
+Fix: G-01..G-06 in staples.mjs — consent-gated staples, labelled pack
+assumptions that cannot cover, photo show/confirm/ask flow, template
+use-first meal plan, provenance list generation (unknown = question),
+pilot metrics with insufficient-evidence flag. Runner bug found by eval:
+metrics input `candidates` is a count, not an array; guarded.
+Eval added: dataset 2026-12-26.3; 239 tests, core 27/27, adversarial
+18/18, host-sim 18/18 simulated, frontier 3/8, guardrails 0.
+Lesson: "A safety gate without the household loop is a demo, not a product."
