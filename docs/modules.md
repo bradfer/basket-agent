@@ -16,7 +16,7 @@ Pick the whole Weekly loop bundle, or any module à la carte. Machine-readable m
 | M4 | Use-first | Use what expires first | label/user-stated use-by | calendar prompts only, no food-safety verdict, meal-gap max 3 tap-only | use-first prompts |
 | M5 | List builder | One list from everyone | contributor requests + staples + stock | owner resolves duplicates, never-buy filter, generated list needs explicit approve | merged list |
 | M6 | Basket compare | Whole basket, not item prices | supplied quotes incl fees/discounts | withheld if <2 eligible, no live/savings claim | compared quotes |
-| M7 | Approval slip | Exact total or stop | proposed cart + total | plan hash, any change expires approval, owner-only | approval slip |
+| M7 | Approval slip | Exact total or stop | proposed cart + total | plan hash, any change expires approval unless inside owner-set tolerances (allergen lines never), provenance slip, owner-only | approval slip |
 | M8 | Receipt proof | Did we get what we approved? | receipt + approved slip | variance explained to cent or flagged | reconciliation |
 | M9 | Trace & evals | Proof it behaved | run events | redacted trace, BSK reason codes, guardrails must stay 0 | trace/eval report |
 | M10 | Household policy | Your rules, your file | owner-edited policy | versioned, owner-approved changes, exportable | policy artefact |
@@ -42,3 +42,5 @@ and labels yourself. Ingredient-level checking against a permitted retailer/
 aggregator API is a core part of the direction — packaged judgement a working
 family can trust, rather than a long prompt they must maintain — but it is
 not a current capability and no allergen-safety claim is made.
+
+Approval fatigue guardrails: [approval-tolerances.md](approval-tolerances.md) — owner tolerances, provenance, stale-HAVE decay, no-login adversarial demo.

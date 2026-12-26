@@ -6,7 +6,7 @@
 
 > “We both added milk. Did we mean one carton or two? Which store can deliver everything for under €70?”
 
-Start from what you HAVE: a fridge photo or note becomes confidence-marked stock candidates, confirmed only where a decision changes. NEED is staples minus confirmed stock — duplicates flagged, never summed; covered items become skip/reduce prompts, never silent removals. BUY compares supplied quotes whole-basket (one module, M6) and the owner approves the exact total; a one-cent change expires approval. USE prompts what expires first. Basket cannot place orders or make payments.
+Start from what you HAVE: a fridge photo or note becomes confidence-marked stock candidates, confirmed only where a decision changes. NEED is staples minus confirmed stock — duplicates flagged, never summed; covered items become skip/reduce prompts, never silent removals. BUY compares supplied quotes whole-basket (one module, M6) and the owner approves the exact total; a one-cent change expires approval unless inside owner-set tolerances (allergen lines never tolerate; tolerated changes stay on the provenance proof slip; see [approval tolerances](docs/approval-tolerances.md), incl. stale-HAVE decay and a no-login adversarial demo). USE prompts what expires first. Basket cannot place orders or make payments.
 
 | What you need | Where to start |
 | --- | --- |

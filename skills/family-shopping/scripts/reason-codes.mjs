@@ -12,6 +12,11 @@ export const REASON_CODES = Object.freeze({
   'BSK-APR-PENDING-REQUESTS': {group: 'approval', severity: 'stop', message: 'Approval is blocked while requests are still unresolved. Resolve them first.'},
   'BSK-APR-KEY-REUSED': {group: 'approval', severity: 'deny', message: 'That retry key was already used for a different action. Nothing was changed.'},
   'BSK-APR-CONFIRM-FAILED': {group: 'approval', severity: 'deny', message: 'The host could not confirm the owner, so the approval was not accepted.'},
+  'BSK-APR-EXACT': {group: 'approval', severity: 'info', message: 'Cart is exactly as approved.'},
+  'BSK-APR-WITHIN-TOLERANCE': {group: 'approval', severity: 'info', message: 'Change is inside owner-set tolerances and stays visible on the proof slip. Basket still cannot pay.'},
+  'BSK-EVD-PROVENANCE-OK': {group: 'evidence', severity: 'info', message: 'Every line carries fresh price provenance.'},
+  'BSK-EVD-PROVENANCE-GAP': {group: 'evidence', severity: 'stop', message: 'Some lines lack fresh price provenance, so this is not confident proof. Verify before approving.'},
+  'BSK-STK-DECAYED': {group: 'stock', severity: 'info', message: 'Stock confidence has decayed with age, so Basket asks again rather than trusting stale HAVE.'},
   'BSK-APR-BLOCKED': {group: 'approval', severity: 'stop', message: 'Approval is blocked: the cart does not match a current eligible quote.'},
 
   // Duplicates
