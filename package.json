@@ -27,7 +27,8 @@
   "scripts": {
     "test": "node --test",
     "demo": "node skills/family-shopping/scripts/basket.mjs demo_shop",
-    "mcp": "node skills/family-shopping/scripts/basket.mjs mcp"
+    "mcp": "node skills/family-shopping/scripts/basket.mjs mcp",
+    "eval": "node evals/runner.mjs"
   },
   "bin": {
     "basket-agent": "bin/basket-agent.mjs",

@@ -55,8 +55,8 @@ export function planShop({policy:p,quotes},now=Date.now()){
  const other=sorted.find(x=>x!==pick)
  return {...base,status:'owner_review',next:'show_exact_cart',recommendation:pick.cart,reason:!other?'only_eligible_store':pick!==best?'below_switch_threshold':other.total===pick.total?'equal_lowest_total':'lowest_complete_total',remaining:p.limit-pick.total,alternative:other?{store:other.store,difference:other.total-pick.total}:null,matched:p.items.length}
 }
-export function compareCart({policy,quotes,cart}){
- const result=planShop({policy,quotes})
+export function compareCart({policy,quotes,cart},now=Date.now()){
+ const result=planShop({policy,quotes},now)
  return {status:result.recommendation&&same(result.recommendation,cart)?'matches_for_review':'stop_and_requote',may_pay:false}
 }
 export function mergeRequests({requests}){
