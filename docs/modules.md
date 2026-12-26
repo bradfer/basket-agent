@@ -30,3 +30,15 @@ Default bundle **Weekly loop** = M1+M2+M3+M4+M5+M7+M9. Dependencies are declared
 3. **Copy-paste prompt pack** ([prompt-pack.md](prompt-pack.md)): for agents without skills/MCP. Explicitly weaker — no enforced code — labelled as such.
 
 Customise via your own [household policy](household-policy.md), not by forking rules. See an [example week](example-week.md).
+
+## Diet and allergens — direction, not a claim today
+
+Household policy can record user-stated diet and allergen needs (for example
+gluten-free) so the agent always checks have/need/buy against them and asks
+where evidence is missing. Basket does not read ingredient data from a
+retailer or aggregator API today and never infers allergy safety from a
+fridge photo, a product name or past purchases: always verify ingredients
+and labels yourself. Ingredient-level checking against a permitted retailer/
+aggregator API is a core part of the direction — packaged judgement a working
+family can trust, rather than a long prompt they must maintain — but it is
+not a current capability and no allergen-safety claim is made.
