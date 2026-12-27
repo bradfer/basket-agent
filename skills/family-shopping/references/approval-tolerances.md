@@ -53,3 +53,5 @@ first in stale/contested household truth and approval fatigue, not payment.
   Keep-or-revoke in one tap, so tolerances never become invisible standing
   permission. The moment the slip just says "approved", approval means
   "roughly what I meant" — so it never does.
+
+- **Approval binds context:** store, currency, destination, household, revision, method and slot must match the approved cart exactly. Any change re-approves and is named on the slip; tolerances never cover context. A requote of the same cart (fresh quoteId/expiry) stays exact.

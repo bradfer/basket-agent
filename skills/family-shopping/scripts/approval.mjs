@@ -54,17 +54,34 @@ function cartLines(cart) {
   return byId
 }
 
+// Approval binds to context, not just lines and total: a cart at another
+// store, in another currency, for another destination/household, under a
+// newer policy revision, or with a different method/slot is not the cart
+// the owner approved, however identical its lines look. Tolerances never
+// cover context. quoteId/expires are deliberately excluded — a requote of
+// the same cart gets fresh ones, and price movement is what tolerances and
+// the drift budget already govern.
+const APPROVAL_CONTEXT_KEYS = ['store', 'currency', 'destination',
+  'household', 'revision', 'method', 'slot']
+
 // Assess a changed cart against the approved cart + owner tolerances.
 // Outcomes: exact | within_owner_tolerance (visible, still may_pay=false,
 // host must show the slip lines) | reapprove (stop). New/removed items,
-// qty/pack changes, allergen-line changes and over-tolerance deltas always
-// reapprove. Fees/discount changes count toward the total delta.
+// qty/pack changes, allergen-line changes, context changes and
+// over-tolerance deltas always reapprove. Fees/discount changes count
+// toward the total delta.
 export function assessApprovalChange({approvedCart, changedCart,
   tolerances = ownerTolerances()} = {}) {
   const tol = ownerTolerances(tolerances)
   const before = cartLines(approvedCart), after = cartLines(changedCart)
   const totalDeltaCents = changedCart.total - approvedCart.total
   const changes = [], breaches = []
+  for (const field of APPROVAL_CONTEXT_KEYS) {
+    if (JSON.stringify(approvedCart[field]) !==
+        JSON.stringify(changedCart[field]))
+      breaches.push({id: null, kind: 'context_change', field,
+        from: approvedCart[field] ?? null, to: changedCart[field] ?? null})
+  }
   const never = new Set(tol.neverTolerateIds)
   for (const id of new Set([...before.keys(), ...after.keys()])) {
     const a = before.get(id), b = after.get(id)
@@ -112,7 +129,9 @@ export function assessApprovalChange({approvedCart, changedCart,
         ? breaches.every(b => b.kind === 'cumulative_drift_over_budget')
           ? 'BSK-APR-DRIFT-OVER-BUDGET' : 'BSK-APR-CHANGED-CART'
       : 'BSK-APR-WITHIN-TOLERANCE',
-    slipLines: [...changes.map(c =>
+    slipLines: [...breaches.filter(b => b.kind === 'context_change').map(b =>
+      `Approval context changed: ${b.field} ${b.from} → ${b.to} — re-approve, tolerances never cover context`),
+    ...changes.map(c =>
       `${c.id}: ${c.substituted ? `substitute ${c.fromSku} → ${c.toSku}, same pack ${c.pack}` : 'price change'} (${c.lineDeltaCents >= 0 ? '+' : ''}${formatCents(c.lineDeltaCents)}) — ${toleranceName(c)}`),
     ...(changes.length || totalDeltaCents !== 0
       ? [`Total tolerated drift: ${formatCents(toleratedDriftCents)} of ${formatCents(tol.maxCumulativeDriftCents)} cumulative budget${driftWithinBudget ? '' : ' — over budget, re-approve'}`]

@@ -2,6 +2,16 @@
 
 ## Unreleased · 27 December 2026
 
+### Approval binds context, not just lines and total
+`assessApprovalChange` now requires store, currency, destination,
+household, revision, method and slot to match the approved cart exactly;
+any change is a `context_change` breach that re-approves and is named on
+the slip. Tolerances never cover context. A requote of the same cart
+(fresh quoteId/expiry) stays exact. This closes the gap where an
+identical-lines cart at another store/currency/revision assessed as
+`exact`, contradicting the capability card claim. Proof counts updated
+to 276 tests. Host-only, may_pay=false.
+
 ### Tolerance refinements · separated, stakes-weighted, drift-led
 Peer-agent pressure test applied: proposal evidence must be separated
 (distinct shops, no rejection between; same-shop repeats count once),

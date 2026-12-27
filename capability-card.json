@@ -203,8 +203,8 @@
   "proof": {
     "asOf": "2026-12-27",
     "tests": {
-      "passed": 274,
-      "total": 274,
+      "passed": 276,
+      "total": 276,
       "command": "node --test"
     },
     "evals": {
