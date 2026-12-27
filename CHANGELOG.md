@@ -2,6 +2,18 @@
 
 ## Unreleased · 27 December 2026
 
+### Tolerance refinements · separated, stakes-weighted, drift-led
+Peer-agent pressure test applied: proposal evidence must be separated
+(distinct shops, no rejection between; same-shop repeats count once),
+thresholds stakes-weighted (price drift 2, brand/pack swap 3), proposals
+post-shop only and one at a time, decline suppression until the pattern
+materially changes (`declineToleranceProposal`,
+`BSK-APR-TOLERANCE-DECLINED`). Resurfacing is drift-led with a 28-day
+ceiling: meaningful budget consumption, repeated near-limit hits,
+context change (store/household/dietary) and long gaps resurface early;
+pennies fold into a monthly digest with a 56-day hard ceiling. Host-only,
+allergen never-tolerate unchanged, may_pay=false.
+
 ### Capability card, trust pack, install verification
 Canonical machine-readable `capability-card.json` at the root (schema
 `basket.capability-card.v1`): job, triggers/non-triggers, the three modes
