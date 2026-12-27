@@ -130,3 +130,12 @@ already-live npm version, dispatch with `publish_npm=false`,
 
 References: https://docs.npmjs.com/trusted-publishers/ and
 https://modelcontextprotocol.io/registry/quickstart
+
+### Activation step for the workflow file (do this first)
+
+The workflow is staged at `docs/release-workflow.yml` because the GitHub App
+integration that prepared this release does not hold the `workflows`
+permission and GitHub rejects its writes under `.github/workflows/` (403).
+Move it to `.github/workflows/release.yml` (web-UI rename or local `git mv`,
+deleting the activation header) before configuring the npm trusted publisher
+or dispatching a release. Until then no release workflow exists in Actions.
