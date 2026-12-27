@@ -33,4 +33,4 @@ A local adapter passes a JSON object with receipt (TSV string) and batch (see [I
 
 ## Product evidence
 
-The [candidate list](../../../examples/catalogue-candidates.json) uses public page references for Heinz ketchup 460 g. These are leads only. Verify the barcode or manufacturer variant, packaging, label and retailer key at the relevant store before making an independent mapping. Record the reviewer, date and source privately. A public listing does not establish licence to ingest a retailer feed, availability, pricing or an exact equivalent.
+A candidate list in the full repository uses public page references for Heinz ketchup 460 g. These are leads only. Verify the barcode or manufacturer variant, packaging, label and retailer key at the relevant store before making an independent mapping. Record the reviewer, date and source privately. A public listing does not establish licence to ingest a retailer feed, availability, pricing or an exact equivalent.
