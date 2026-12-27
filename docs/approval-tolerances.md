@@ -54,4 +54,20 @@ first in stale/contested household truth and approval fatigue, not payment.
   permission. The moment the slip just says "approved", approval means
   "roughly what I meant" — so it never does.
 
-- **Approval binds context:** store, currency, destination, household, revision, method and slot must match the approved cart exactly. Any change re-approves and is named on the slip; tolerances never cover context. A requote of the same cart (fresh quoteId/expiry) stays exact.
+- **Approval binds context:** identity context — store, currency,
+  destination, household, revision, dietary constraints — and delivery
+  method must match the approved cart exactly. Any change re-approves and
+  is named on the slip; tolerances never cover identity context or
+  method (delivery to pickup changes who does the work). A requote of
+  the same cart (fresh quoteId/expiry) stays exact.
+- **Slot-window tolerance** (`slotWindow` in `ownerTolerances`, 27 Dec
+  2026): the delivery slot is the one careful parameter exception, and
+  the owner delegates a window, not a delta. A structured slot
+  (`{date, start, end}`) may move only inside an owner-declared same-day
+  window (e.g. any slot 09:00–17:00), with fee movement within the
+  cumulative drift budget and freshness dates present for every line
+  and unchanged — all three together, named on the slip. Outside the
+  window, a date change, fee over budget, changed/unknown freshness, a
+  free-text slot label, or no declared window all re-approve, with the
+  failed condition named. A tolerated slot move is
+  `within_owner_tolerance`, never `exact`.

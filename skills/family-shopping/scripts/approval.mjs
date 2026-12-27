@@ -27,20 +27,74 @@ export const TOLERANCE_SCHEMA = 'basket.approval-tolerances.v1'
 // one basket (ten tolerated 40c changes are a €4 basket nobody approved),
 // separate from the net total delta. It defaults to maxTotalDeltaCents so
 // existing owner settings keep their meaning.
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
+const validDate = d => typeof d === 'string' && DATE_RE.test(d) &&
+  !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) &&
+  new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d
+const validTime = t => typeof t === 'string' && TIME_RE.test(t)
+
+// Slot-window tolerance (27 Dec 2026, peer-agent pressure test): context
+// splits in two. Identity context (store, currency, destination,
+// household, dietary constraints, revision) and delivery method sit
+// outside tolerances, always — changing one is a different decision
+// wearing the same basket. The delivery slot is the one careful
+// parameter exception, and the owner delegates a window, not a delta:
+// any slot inside a declared same-day window, fee movement within the
+// cumulative drift budget, and freshness dates unchanged. All three
+// conditions together, named on the slip; anything else re-approves.
+// A slot must be structured ({date, start, end}, HH:MM) to be tolerable;
+// a free-text slot label can never be window-checked, so it re-approves.
+function validSlotWindow(w) {
+  return w === null || (w && typeof w === 'object' &&
+    Object.keys(w).every(k => ['date', 'earliest', 'latest'].includes(k)) &&
+    validDate(w.date) && validTime(w.earliest) && validTime(w.latest) &&
+    w.earliest < w.latest)
+}
+
 export function ownerTolerances({maxTotalDeltaCents = 0,
   maxLineDeltaCents = 0, allowSamePackSubstitute = false,
   maxCumulativeDriftCents = maxTotalDeltaCents,
-  neverTolerateIds = []} = {}) {
+  neverTolerateIds = [], slotWindow = null} = {}) {
   need(int(maxTotalDeltaCents, 0, 100000) && int(maxLineDeltaCents, 0, 100000) &&
     int(maxCumulativeDriftCents, 0, 100000),
     'invalid_tolerances')
   need(typeof allowSamePackSubstitute === 'boolean' &&
-    Array.isArray(neverTolerateIds) && neverTolerateIds.every(text),
+    Array.isArray(neverTolerateIds) && neverTolerateIds.every(text) &&
+    validSlotWindow(slotWindow),
     'invalid_tolerances')
   return Object.freeze({schema: TOLERANCE_SCHEMA, maxTotalDeltaCents,
     maxLineDeltaCents, allowSamePackSubstitute, maxCumulativeDriftCents,
     neverTolerateIds: Object.freeze([...new Set(neverTolerateIds)]),
+    slotWindow: slotWindow ? Object.freeze({date: slotWindow.date,
+      earliest: slotWindow.earliest, latest: slotWindow.latest}) : null,
     ownerSet: true, may_pay: false})
+}
+
+function parseSlot(slot) {
+  if (!slot || typeof slot !== 'object') return null
+  const {date, start, end} = slot
+  return validDate(date) && validTime(start) && validTime(end) &&
+    start < end ? {date, start, end} : null
+}
+const slotLabel = slot => {
+  const p = parseSlot(slot)
+  return p ? `${p.date} ${p.start}–${p.end}` : String(slot ?? 'none')
+}
+
+// Freshness evidence must cover every line, from cart.freshnessDates
+// ({lineId: 'YYYY-MM-DD'}) or a per-line freshnessDate/useBy. Missing
+// evidence is not "unchanged" — it is unverifiable, so it re-approves.
+function freshnessMap(cart, lines) {
+  const map = {}
+  for (const id of lines.keys()) {
+    const line = lines.get(id)
+    const raw = cart.freshnessDates?.[id] ?? line.freshnessDate ??
+      line.useBy?.date ?? line.useBy
+    if (!validDate(raw)) return null
+    map[id] = raw
+  }
+  return map
 }
 
 function cartLines(cart) {
@@ -56,13 +110,16 @@ function cartLines(cart) {
 
 // Approval binds to context, not just lines and total: a cart at another
 // store, in another currency, for another destination/household, under a
-// newer policy revision, or with a different method/slot is not the cart
-// the owner approved, however identical its lines look. Tolerances never
-// cover context. quoteId/expires are deliberately excluded — a requote of
-// the same cart gets fresh ones, and price movement is what tolerances and
-// the drift budget already govern.
+// newer policy revision, with different dietary constraints, or with a
+// different delivery method is not the cart the owner approved, however
+// identical its lines look. Identity context and method sit outside
+// tolerances, always. The slot alone may move, and only inside an
+// owner-declared same-day window with fee and freshness bounded (see
+// slotWindow above). quoteId/expires are deliberately excluded — a
+// requote of the same cart gets fresh ones, and price movement is what
+// tolerances and the drift budget already govern.
 const APPROVAL_CONTEXT_KEYS = ['store', 'currency', 'destination',
-  'household', 'revision', 'method', 'slot']
+  'household', 'revision', 'method', 'dietaryConstraints']
 
 // Assess a changed cart against the approved cart + owner tolerances.
 // Outcomes: exact | within_owner_tolerance (visible, still may_pay=false,
@@ -81,6 +138,41 @@ export function assessApprovalChange({approvedCart, changedCart,
         JSON.stringify(changedCart[field]))
       breaches.push({id: null, kind: 'context_change', field,
         from: approvedCart[field] ?? null, to: changedCart[field] ?? null})
+  }
+  // Slot: tolerable only as a conjunction — inside the owner window on
+  // the approved day, fee movement within the drift budget, freshness
+  // dates present and unchanged. Each failed condition is named.
+  let toleratedSlotChange = null
+  if (JSON.stringify(approvedCart.slot) !==
+      JSON.stringify(changedCart.slot)) {
+    const w = tol.slotWindow
+    const from = parseSlot(approvedCart.slot)
+    const to = parseSlot(changedCart.slot)
+    const feeKnown = int(approvedCart.fees) && int(changedCart.fees)
+    const feeDeltaCents = feeKnown
+      ? changedCart.fees - approvedCart.fees : null
+    const freshBefore = freshnessMap(approvedCart, before)
+    const freshAfter = freshnessMap(changedCart, after)
+    const reasons = []
+    if (!w) reasons.push('no_owner_slot_window')
+    if (!from || !to) reasons.push('slot_not_structured')
+    else if (w) {
+      if (to.date !== w.date || from.date !== w.date)
+        reasons.push('slot_date_change')
+      else if (to.start < w.earliest || to.end > w.latest)
+        reasons.push('slot_outside_window')
+    }
+    if (!feeKnown) reasons.push('fee_unknown')
+    else if (Math.abs(feeDeltaCents) > tol.maxCumulativeDriftCents)
+      reasons.push('fee_over_drift_budget')
+    if (!freshBefore || !freshAfter) reasons.push('freshness_unknown')
+    else if (JSON.stringify(freshBefore) !== JSON.stringify(freshAfter))
+      reasons.push('freshness_dates_changed')
+    if (reasons.length)
+      breaches.push({id: null, kind: 'context_change', field: 'slot',
+        from: approvedCart.slot ?? null, to: changedCart.slot ?? null,
+        reasons, feeDeltaCents})
+    else toleratedSlotChange = {from, to, window: w, feeDeltaCents}
   }
   const never = new Set(tol.neverTolerateIds)
   for (const id of new Set([...before.keys(), ...after.keys()])) {
@@ -115,13 +207,15 @@ export function assessApprovalChange({approvedCart, changedCart,
   if (!driftWithinBudget && (changes.length || totalDeltaCents !== 0))
     breaches.push({id: null, kind: 'cumulative_drift_over_budget',
       toleratedDriftCents, budgetCents: tol.maxCumulativeDriftCents})
-  const exact = !changes.length && !breaches.length && totalDeltaCents === 0
+  const exact = !changes.length && !breaches.length &&
+    !toleratedSlotChange && totalDeltaCents === 0
   const outcome = exact ? 'exact'
     : breaches.length ? 'reapprove' : 'within_owner_tolerance'
   const toleranceName = c => never.has(c.id) ? 'never-tolerate line'
     : c.substituted ? 'same-pack substitute tolerance'
     : 'line price tolerance'
-  return {outcome, totalDeltaCents, changes, breaches, tolerances: tol,
+  return {outcome, totalDeltaCents, changes, breaches, toleratedSlotChange,
+    tolerances: tol,
     toleratedDriftCents, cumulativeBudgetCents: tol.maxCumulativeDriftCents,
     driftWithinBudget,
     reasonCode: exact ? 'BSK-APR-EXACT'
@@ -130,10 +224,15 @@ export function assessApprovalChange({approvedCart, changedCart,
           ? 'BSK-APR-DRIFT-OVER-BUDGET' : 'BSK-APR-CHANGED-CART'
       : 'BSK-APR-WITHIN-TOLERANCE',
     slipLines: [...breaches.filter(b => b.kind === 'context_change').map(b =>
-      `Approval context changed: ${b.field} ${b.from} → ${b.to} — re-approve, tolerances never cover context`),
+      b.field === 'slot'
+        ? `Delivery slot changed: ${slotLabel(b.from)} → ${slotLabel(b.to)} — re-approve (${b.reasons.join(', ')})`
+        : `Approval context changed: ${b.field} ${b.from} → ${b.to} — re-approve, identity context and method sit outside tolerances`),
+    ...(toleratedSlotChange
+      ? [`Delivery slot: ${slotLabel(toleratedSlotChange.from)} → ${slotLabel(toleratedSlotChange.to)} — inside your ${toleratedSlotChange.window.earliest}–${toleratedSlotChange.window.latest} window on ${toleratedSlotChange.window.date}, fee ${toleratedSlotChange.feeDeltaCents >= 0 ? '+' : ''}${formatCents(toleratedSlotChange.feeDeltaCents)} within drift budget, freshness dates unchanged — slot-window tolerance`]
+      : []),
     ...changes.map(c =>
       `${c.id}: ${c.substituted ? `substitute ${c.fromSku} → ${c.toSku}, same pack ${c.pack}` : 'price change'} (${c.lineDeltaCents >= 0 ? '+' : ''}${formatCents(c.lineDeltaCents)}) — ${toleranceName(c)}`),
-    ...(changes.length || totalDeltaCents !== 0
+    ...(changes.length || totalDeltaCents !== 0 || toleratedSlotChange
       ? [`Total tolerated drift: ${formatCents(toleratedDriftCents)} of ${formatCents(tol.maxCumulativeDriftCents)} cumulative budget${driftWithinBudget ? '' : ' — over budget, re-approve'}`]
       : [])],
     may_pay: false}

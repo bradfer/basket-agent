@@ -19,7 +19,7 @@ test('default exact: one cent reapproves', () => {
   assert.equal(assessApprovalChange({approvedCart: c, changedCart: c}).outcome, 'exact')
 })
 
-test('approval binds context: store/currency/destination/revision/method/slot/household change reapproves, tolerances never cover it', () => {
+test('approval binds context: identity/method change reapproves; slot without owner window reapproves', () => {
   const c = cart()
   const tol = ownerTolerances({maxTotalDeltaCents: 100000,
     maxLineDeltaCents: 100000, allowSamePackSubstitute: true})
@@ -33,7 +33,7 @@ test('approval binds context: store/currency/destination/revision/method/slot/ho
     assert.equal(v.outcome, 'reapprove', field)
     assert.ok(v.breaches.some(b => b.kind === 'context_change' &&
       b.field === field), field)
-    assert.match(v.slipLines[0], /Approval context changed/)
+    assert.match(v.slipLines[0], /context changed|Delivery slot changed/)
   }
   // A requote of the same cart (fresh quoteId/expires) stays exact.
   const requoted = {...structuredClone(c), quoteId: 'fresh-quote',
@@ -244,4 +244,77 @@ test('standing tolerances resurface: legacy records keep uses/time triggers', ()
       kind: 'same_pack_substitute', now: NOW + i, driftCents: 0})
   assert.equal(standing[0].uses, 8)
   assert.equal(standingToleranceReview({standing, now: NOW}).due.length, 0)
+})
+
+test('slot-window tolerance: window not delta, fee + freshness bounded, identity/method outside', () => {
+  const lines = [{id: 'milk', sku: 'milk', pack: '2L', qty: 1, unit: 200},
+    {id: 'eggs', sku: 'eggs', pack: '12', qty: 1, unit: 300}]
+  const base = {store: 'Oak', currency: 'EUR', destination: 'zone-1',
+    household: 'h1', revision: 1, method: 'delivery',
+    dietaryConstraints: ['gluten-free'],
+    slot: {date: '2026-12-28', start: '10:00', end: '12:00'},
+    fees: 350, discount: 0, lines, total: 850,
+    freshnessDates: {milk: '2027-01-02', eggs: '2027-01-05'}}
+  const tol = ownerTolerances({maxTotalDeltaCents: 200,
+    maxCumulativeDriftCents: 200,
+    slotWindow: {date: '2026-12-28', earliest: '09:00', latest: '17:00'}})
+  // Inside window, fee +50 within budget, freshness unchanged: tolerated, named.
+  const inside = {...structuredClone(base),
+    slot: {date: '2026-12-28', start: '14:00', end: '16:00'},
+    fees: 400, total: 900}
+  const v = assessApprovalChange({approvedCart: base, changedCart: inside,
+    tolerances: tol})
+  assert.equal(v.outcome, 'within_owner_tolerance')
+  assert.equal(v.toleratedSlotChange.feeDeltaCents, 50)
+  assert.match(v.slipLines[0], /slot-window tolerance/)
+  assert.match(v.slipLines[0], /freshness dates unchanged/)
+  assert.equal(v.may_pay, false)
+  // Same slot, no fee movement: still a tolerated change, never "exact".
+  assert.equal(assessApprovalChange({approvedCart: base,
+    changedCart: {...structuredClone(inside), fees: 350, total: 850},
+    tolerances: tol}).outcome, 'within_owner_tolerance')
+  const reapprove = (changed, t = tol) => assessApprovalChange(
+    {approvedCart: base, changedCart: changed, tolerances: t})
+  // Outside window (crosses evening), date change, fee over budget,
+  // freshness changed or unknown, no window declared, free-text slot.
+  for (const [name, changed, reason] of [
+    ['outside', {...structuredClone(base),
+      slot: {date: '2026-12-28', start: '18:00', end: '20:00'}},
+      'slot_outside_window'],
+    ['date', {...structuredClone(base),
+      slot: {date: '2026-12-29', start: '10:00', end: '12:00'}},
+      'slot_date_change'],
+    ['fee', {...structuredClone(inside), fees: 600, total: 1100},
+      'fee_over_drift_budget'],
+    ['freshness', {...structuredClone(inside),
+      freshnessDates: {milk: '2027-01-01', eggs: '2027-01-05'}},
+      'freshness_dates_changed'],
+    ['freshness-unknown', (() => { const c = structuredClone(inside)
+      delete c.freshnessDates; return c })(), 'freshness_unknown'],
+    ['free-text', {...structuredClone(base), slot: 'Mon 14-16'},
+      'slot_not_structured']]) {
+    const r = reapprove(changed)
+    assert.equal(r.outcome, 'reapprove', name)
+    assert.ok(r.breaches.some(b => b.field === 'slot' &&
+      b.reasons.includes(reason)), name)
+    assert.match(r.slipLines[0], /Delivery slot changed/, name)
+  }
+  assert.equal(reapprove(inside, ownerTolerances(
+    {maxTotalDeltaCents: 200, maxCumulativeDriftCents: 200})).outcome,
+    'reapprove')
+  // Identity context and method stay outside even with a slot window.
+  for (const [field, value] of [['store', 'Other'], ['method', 'collection'],
+      ['dietaryConstraints', []], ['household', 'h2']]) {
+    const r = reapprove({...structuredClone(inside), [field]: value})
+    assert.equal(r.outcome, 'reapprove', field)
+    assert.ok(r.breaches.some(b => b.kind === 'context_change' &&
+      b.field === field), field)
+  }
+  // Invalid windows are rejected, never silently widened.
+  assert.throws(() => ownerTolerances({slotWindow:
+    {date: '2026-12-28', earliest: '17:00', latest: '09:00'}}),
+    /invalid_tolerances/)
+  assert.throws(() => ownerTolerances({slotWindow:
+    {date: '28-12-2026', earliest: '09:00', latest: '17:00'}}),
+    /invalid_tolerances/)
 })
