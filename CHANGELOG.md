@@ -67,3 +67,7 @@ Require reviewed native mappings, identical verified pack and matching GTIN with
 - Compare complete eligible checkouts with explicit evidence permissions and reconcile a selected quote against the final receipt. Household stock changes require a new list revision and fresh quotes.
 - Host identity and document capture are experimental. No retailer connections, live wallet, payment or production identity service are bundled. Label and wallet experiments stay outside the package.
 - Verify with sh checks/verify.sh and the anonymous pinned archive job. To roll back, revert the release changes together and restore the 0.3.0 download at d86a2ad77736e7b8afc294f6c3aa9056d009e950.
+
+## 27 December · Household intelligence pilot
+
+The reusable layer packages decision rules, evidence, exceptions and explicit human authority. Household intelligence is the current product. Groceries are the first application. The four public tools are unchanged. Module metadata now includes public host imports. M10 suggests versioned owner-reviewed changes. The independent trial protocol separates scripted tests, search exposure, agent choice and household outcomes. See docs/agent-trials.md. Disable learning by withholding consent. Revert the release commits together to restore the previous pin.

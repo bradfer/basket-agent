@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import {demo} from './demo.mjs'
 import {tools,run} from './tools.mjs'
+import {moduleMenu} from './access.mjs'
+const menu={uri:'basket://modules',name:'Weekly modules',mimeType:'application/json'}
 const print=x=>console.log(JSON.stringify(x))
 const versions=['2025-11-25','2025-06-18','2025-03-26']
 function rpc(line){
@@ -13,7 +15,10 @@ function rpc(line){
   id=req.id
   const ok=result=>print({jsonrpc:'2.0',id,result})
   switch(req.method){
-   case 'initialize':return ok({protocolVersion:versions.includes(req.params?.protocolVersion)?req.params.protocolVersion:versions[0],serverInfo:{name:'basket-agent',version:'0.4.0'},capabilities:{tools:{}}})
+   case 'initialize':return ok({protocolVersion:versions.includes(req.params?.protocolVersion)?req.params.protocolVersion:versions[0],serverInfo:{name:'basket-agent',version:'0.4.0'},capabilities:{tools:{},resources:{}}})
+   case 'resources/list':return ok({resources:[menu]})
+   case 'resources/read':return req.params?.uri===menu.uri?
+     ok({contents:[{uri:menu.uri,mimeType:menu.mimeType,text:JSON.stringify(moduleMenu())}]}):fail(-32002,'Resource not found')
    case 'ping':return ok({})
    case 'tools/list':return ok({tools})
    case 'tools/call':{
@@ -53,7 +58,8 @@ if(command==='mcp'){
  }
 }else{
  try{
-  if(command==='manifest')print((await import('./catalogue.mjs')).catalogue())
+  if(command==='modules')print(moduleMenu())
+  else if(command==='manifest')print((await import('./catalogue.mjs')).catalogue())
   else if(command==='fixture')print(demo())
   else if(command==='tools')print(tools)
   else {

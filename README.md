@@ -28,9 +28,15 @@ aggregator API is a core part of the direction — packaged judgement a working
 family can trust, rather than a long prompt they must maintain — but it is
 not a current capability and no allergen-safety claim is made.
 
-## Ireland pilot · 0.3.0
+## What an agent can use
 
-Pinned download version: 0.3.0
+Basket packages reusable judgement for personal agents. The current product is household intelligence, starting with the weekly grocery shop. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
+
+**LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Reviewer handoff](docs/release-handoff.md)
+
+## Ireland pilot · 0.4.0
+
+Pinned download version: 0.4.0
 
 [Import a retailer snapshot](skills/family-shopping/references/ireland.md) · [Private audit journal](AUDIT.md) · [Change record](CHANGELOG.md)
 
@@ -42,14 +48,15 @@ From a source checkout run `node examples/ireland.mjs` to see the synthetic comp
 
 [Receipt format and worked example](skills/family-shopping/references/receipts.md) · [Candidate products pending verification](examples/catalogue-candidates.json)
 
-The local host can reconcile the last payment, compare identical goods against current checkout quotes and explain the difference in fees and discounts. No inbox access or new MCP permissions. Only normalized TSV receipts are supported. The calculator reports an estimate and never claims realised savings.
+The local host can reconcile the last payment, compare identical goods against current checkout quotes and explain the difference in fees and discounts. No inbox access or new MCP permissions. The calculator takes normalized TSV. The optional local capture helper can prepare a draft from text, PDF or images for human review. PDF and image workflows require Poppler or Tesseract as applicable. The calculator reports an estimate and never claims realised savings.
 
 ## Quick start
 
-Review [the pinned source](https://github.com/bradfer/basket-agent/tree/d86a2ad77736e7b8afc294f6c3aa9056d009e950) before running it. In a fresh project directory, install directly from GitHub and run the demo. No npm account is needed. Installation downloads the code. Local planning works offline.
+Review [the pinned source](https://github.com/bradfer/basket-agent/tree/c54763ddc28ef191fd8f8c485b0dc3b9fc0520ae) before running it. In a fresh project directory, install directly from GitHub and run the demo. No npm account is needed. Installation downloads the code. Local planning works offline.
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund https://github.com/bradfer/basket-agent/archive/d86a2ad77736e7b8afc294f6c3aa9056d009e950.tar.gz
+npm install --ignore-scripts --no-audit --no-fund https://github.com/bradfer/basket-agent/archive/c54763ddc28ef191fd8f8c485b0dc3b9fc0520ae.tar.gz
+./node_modules/.bin/basket-agent modules
 ./node_modules/.bin/basket-agent demo_shop
 ./node_modules/.bin/basket-compare --demo
 ```

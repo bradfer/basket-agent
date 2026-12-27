@@ -22,3 +22,5 @@ node "$scratch/client/supply.mjs"
 
 cp checks/identity.mjs "$scratch/client/"
 node "$scratch/client/identity.mjs"
+cp checks/modules.mjs "$scratch/client/"
+(cd "$scratch/client" && node modules.mjs)
