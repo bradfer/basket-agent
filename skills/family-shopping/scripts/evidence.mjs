@@ -49,10 +49,15 @@ export function assessCheckout(input,now=Date.now()){
   const expiry=Math.min(...ranked.map(q=>q.expires),
     ...rights.filter(g=>comparable.some(f=>f.store===g.store)).map(g=>g.until),
     ...mappings.map(m=>m.validUntil))
+  // Slip evidence grade (DIST-R3): only checkout-verified quotes can win.
+  // Catalogue-indicative prices may shortlist a challenger, never crown
+  // one; they are excluded above with reason checkout_required.
   const report={...base,status:'comparison',currency:'EUR',validUntil:expiry,
-    selection:{store:source.store,total:best.checkout,fees:best.fees,discount:best.discount},
+    selection:{store:source.store,total:best.checkout,fees:best.fees,discount:best.discount,
+      evidenceGrade:'checkout-verified'},
     nextDifference:next.checkout-best.checkout,
-    totals:ranked.map(q=>({store:accepted.find(f=>f.quoteId===q.quoteId).store,total:q.checkout}))}
+    totals:ranked.map(q=>({store:accepted.find(f=>f.quoteId===q.quoteId).store,total:q.checkout,
+      evidenceGrade:'checkout-verified'}))}
 
   // One final receipt per selection. A retry returns the same result without a second write.
   let completed

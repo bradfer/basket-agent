@@ -16,7 +16,7 @@ const json = name => JSON.parse(read(name))
 // all three surfaces carry the same numbers.
 export const PROOF = {
   asOf: '2026-12-27',
-  tests: {passed: 277, total: 277, command: 'node --test'},
+  tests: {passed: 282, total: 282, command: 'node --test'},
   evals: {
     command: 'node evals/runner.mjs',
     core: '27/27',

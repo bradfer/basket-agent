@@ -128,3 +128,12 @@ prompts, receipts, addresses, tokens and family details.
 
 Handoff: dated result under VAL-01 with revision, route, environment, trial
 counts, first failure, redacted evidence and one recommended change.
+
+## DIST-R3 · How grocers get selected by agents
+
+Separate from the A–E baseline above (different denominator, never
+pooled). Retailer × country × channel × fulfilment × account state is
+one combination; a capability confirmed in one does not establish it in
+another. Registry, rights checklist, slip evidence grade and the
+pre-registered scorer rubric: [grocer-combinations.md](grocer-combinations.md).
+No feed integration, live prices or payment.

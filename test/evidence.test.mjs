@@ -19,6 +19,9 @@ test('T08 cheapest exact quote, discount reversal and budget floor',()=>{
   const s=sample()
   const {report}=assessCheckout(s,now)
   assert.deepEqual(report.totals.map(x=>x.total),[5380,5709,6020])
+  // DIST-R3 slip evidence grade: only checkout-verified quotes can win.
+  assert.ok(report.totals.every(x=>x.evidenceGrade==='checkout-verified'))
+  assert.equal(report.selection.evidenceGrade,'checkout-verified')
   assert.equal(report.nextDifference,329)
   assert.equal(report.validUntil,now+120000)
   s.feeds[0].discount=0

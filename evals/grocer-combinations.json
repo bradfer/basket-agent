@@ -1,0 +1,288 @@
+{
+  "schema": "basket.grocer-combination.v1",
+  "asOf": "2026-12-27",
+  "principle": "Retailer x country x channel x fulfilment x account state is one combination. A capability confirmed in one combination does not establish it in another.",
+  "entries": [
+    {
+      "id": "sainsburys-gb-muse",
+      "retailer": "sainsburys",
+      "country": "GB",
+      "channel": "browser",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "verified-desk",
+      "capabilities": [
+        "partner-shaped browsing",
+        "retailer checkout retained"
+      ],
+      "rights": {
+        "compare": "unknown",
+        "cache": "unknown",
+        "displaySideBySide": "unknown",
+        "retain": "unknown",
+        "redistribute": "unknown",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "partnership terms not public",
+      "evidence": [
+        "https://corporate.sainsburys.co.uk/news/press-releases/muse-from-meta-gives-customers-even-more-choice-in-how-they-shop-with-sainsbury-s/"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Negotiated UK combination. Proves nothing about Ireland or unbranded discovery."
+    },
+    {
+      "id": "carrefour-fr-dots",
+      "retailer": "carrefour",
+      "country": "FR",
+      "channel": "dots",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "verified-desk",
+      "capabilities": [
+        "store-specific search",
+        "basket preparation",
+        "payment handoff to retailer"
+      ],
+      "rights": {
+        "compare": "restricted",
+        "cache": "unknown",
+        "displaySideBySide": "restricted",
+        "retain": "unknown",
+        "redistribute": "restricted",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "Agent Connect beta terms",
+      "evidence": [
+        "https://www.carrefour.fr/services/carrefour-agent-connect"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Retailer controls exposed catalogue and recommendation logic."
+    },
+    {
+      "id": "carrefour-fr-muse",
+      "retailer": "carrefour",
+      "country": "FR",
+      "channel": "connected-app",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "verified-desk",
+      "capabilities": [
+        "store-specific search",
+        "substitutions",
+        "slot selection",
+        "through payment"
+      ],
+      "rights": {
+        "compare": "restricted",
+        "cache": "unknown",
+        "displaySideBySide": "restricted",
+        "retain": "unknown",
+        "redistribute": "restricted",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "Agent Connect beta terms",
+      "evidence": [
+        "https://www.carrefour.fr/services/carrefour-agent-connect"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Same retailer/country as dots, different channel, different checkout: combination principle."
+    },
+    {
+      "id": "instacart-us-mcp",
+      "retailer": "instacart",
+      "country": "US",
+      "channel": "mcp",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "verified-desk",
+      "capabilities": [
+        "list links",
+        "recipe links"
+      ],
+      "rights": {
+        "compare": "forbidden",
+        "cache": "unknown",
+        "displaySideBySide": "forbidden",
+        "retain": "unknown",
+        "redistribute": "forbidden",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "Developer Platform terms (re-verify clause wording before external citation)",
+      "evidence": [
+        "https://docs.instacart.com/developer_platform_api/guide/terms_and_policies/developer_terms/"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Gated provisioning. Terms restrict multi-retailer priced display and basket comparison."
+    },
+    {
+      "id": "google-ucp-in",
+      "retailer": "google-ucp-partners",
+      "country": "IN",
+      "channel": "connected-app",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "verified-desk",
+      "capabilities": [
+        "partner checkout handoff"
+      ],
+      "rights": {
+        "compare": "unknown",
+        "cache": "unknown",
+        "displaySideBySide": "unknown",
+        "retain": "unknown",
+        "redistribute": "unknown",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "partner agreements",
+      "evidence": [
+        "https://blog.google/intl/en-in/products/bringing-connected-apps-to-ai-mode-in-search-and-the-gemini-app-in-india/"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Partner-by-partner, country-by-country. No Irish adoption proven."
+    },
+    {
+      "id": "tesco-ie-browser",
+      "retailer": "tesco",
+      "country": "IE",
+      "channel": "browser",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "unverified",
+      "capabilities": [],
+      "rights": {
+        "compare": "unknown",
+        "cache": "unknown",
+        "displaySideBySide": "unknown",
+        "retain": "unknown",
+        "redistribute": "unknown",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "unknown",
+      "evidence": [
+        "https://www.tesco.ie/shop/en-IE/zone/how-to-shop-guide"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Slot-bound availability/offers; guide prices; minimum-threshold conflict between own pages, do not hard-code. Agent capability unverified; claims nothing."
+    },
+    {
+      "id": "dunnes-ie-browser",
+      "retailer": "dunnes",
+      "country": "IE",
+      "channel": "browser",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "unverified",
+      "capabilities": [],
+      "rights": {
+        "compare": "unknown",
+        "cache": "unknown",
+        "displaySideBySide": "unknown",
+        "retain": "unknown",
+        "redistribute": "unknown",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "unknown",
+      "evidence": [
+        "https://www.dunnesstoresgrocery.com/sm/delivery/rsid/257/how-to-shop"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Standard slots separate from Buymie same-day channel; Shop and Save voucher state on fulfilment day. Agent capability unverified; claims nothing."
+    },
+    {
+      "id": "supervalu-ie-browser",
+      "retailer": "supervalu",
+      "country": "IE",
+      "channel": "browser",
+      "fulfilment": "delivery",
+      "accountState": "account",
+      "status": "unverified",
+      "capabilities": [],
+      "rights": {
+        "compare": "unknown",
+        "cache": "unknown",
+        "displaySideBySide": "unknown",
+        "retain": "unknown",
+        "redistribute": "unknown",
+        "agentOutput": "unknown",
+        "marketingComparison": "unknown"
+      },
+      "rightsBasis": "unknown",
+      "evidence": [
+        "https://shop.supervalu.ie/faq-first-time-shopper"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Store-specific, delivery-day charged, actual weights; Real Rewards may not show in trolley total. Agent capability unverified; claims nothing."
+    },
+    {
+      "id": "basketwatch-ie-feed",
+      "retailer": "basketwatch",
+      "country": "IE",
+      "channel": "mcp",
+      "fulfilment": "unknown",
+      "accountState": "unknown",
+      "status": "candidate",
+      "capabilities": [
+        "catalogue shortlisting only, never checkout quote"
+      ],
+      "rights": {
+        "compare": "restricted",
+        "cache": "restricted",
+        "displaySideBySide": "unknown",
+        "retain": "unknown",
+        "redistribute": "restricted",
+        "agentOutput": "unknown",
+        "marketingComparison": "restricted"
+      },
+      "rightsBasis": "vendor terms; confirm agent-output, retention and retailer-use rights before any integration",
+      "evidence": [
+        "https://basketwatchireland.com/agent-access"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Candidate discovery source only. No feed integration, no live-price claim."
+    },
+    {
+      "id": "pepesto-ie-feed",
+      "retailer": "pepesto",
+      "country": "IE",
+      "channel": "mcp",
+      "fulfilment": "unknown",
+      "accountState": "unknown",
+      "status": "candidate",
+      "capabilities": [
+        "catalogue shortlisting only, never checkout quote"
+      ],
+      "rights": {
+        "compare": "restricted",
+        "cache": "restricted",
+        "displaySideBySide": "unknown",
+        "retain": "unknown",
+        "redistribute": "restricted",
+        "agentOutput": "unknown",
+        "marketingComparison": "restricted"
+      },
+      "rightsBasis": "vendor terms; confirm agent-output, retention and retailer-use rights before any integration",
+      "evidence": [
+        "https://www.pepesto.com/api-terms/"
+      ],
+      "verifiedOn": "2026-12-27",
+      "recheckBy": "2027-03-27",
+      "notes": "Candidate discovery source only. No feed integration, no live-price claim."
+    }
+  ]
+}
