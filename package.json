@@ -22,7 +22,8 @@
     "./capture": "./skills/family-shopping/scripts/capture.mjs",
     "./supply": "./skills/family-shopping/scripts/supply.mjs",
     "./evidence": "./skills/family-shopping/scripts/evidence.mjs",
-    "./identity": "./skills/family-shopping/scripts/identity.mjs"
+    "./identity": "./skills/family-shopping/scripts/identity.mjs",
+    "./household": "./skills/family-shopping/scripts/access.mjs"
   },
   "scripts": {
     "test": "node --test",
@@ -39,7 +40,8 @@
     "bin",
     "skills",
     "examples",
-    "server.json"
+    "server.json",
+    "docs"
   ],
   "repository": {
     "type": "git",

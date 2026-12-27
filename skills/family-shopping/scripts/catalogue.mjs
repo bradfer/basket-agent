@@ -52,7 +52,7 @@ export function catalogue(){
       fixture:{input:{policy,quotes,cart},status:'matches_for_review',changedStatus:'stop_and_requote'}}
   }
   return {
-    catalogueVersion:'1.2.0',schemaDialect:'https://json-schema.org/draft/2020-12/schema',
+    catalogueVersion:'1.3.0',moduleResource:'basket://modules',schemaDialect:'https://json-schema.org/draft/2020-12/schema',
     fixtureClock:{at,instructions:'Synthetic inputs only. Before replay, shift quote at, quote expires and cart expires by the same delta from at to current Unix milliseconds. Never refresh real evidence this way.'},
     tools:tools.map(tool=>{
       const {errors=[],...block}=blocks[tool.name]
@@ -60,7 +60,10 @@ export function catalogue(){
         may_pay:false,failureCodes:['invalid_input',...errors],...block}
     }),
     hostOnly:['household','auditedHousehold','importIreland','readReceipt','compareReceipt','reviewStock',
-      'capture','confirmReceipt','certify','connect','assessCheckout','identityHousehold'],
+      'capture','confirmReceipt','certify','connect','assessCheckout','identityHousehold',
+      'staplesProfile','validateStockCandidates','assessStockCandidates','useFirstPrompts',
+      'generateShoppingList','assessApprovalChange','provenanceSlip','createTracer','approvalTimeline',
+      'run','moduleMenu','policyStaples','proposeLearning','reviewLearning'],
     unavailable:['place_order','pay','medical_advice']
   }
 }

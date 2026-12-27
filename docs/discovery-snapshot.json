@@ -1,0 +1,62 @@
+[
+  {
+    "query": "\"weekly grocery shopping\" MCP in:readme is:public",
+    "count": 20,
+    "rank": null,
+    "restricted": null
+  },
+  {
+    "query": "\"shared grocery list\" MCP in:readme is:public",
+    "count": 20,
+    "rank": null,
+    "restricted": null
+  },
+  {
+    "query": "\"compare supermarket prices\" MCP in:readme is:public",
+    "count": 5,
+    "rank": null,
+    "restricted": null
+  },
+  {
+    "query": "\"family grocery\" MCP in:readme is:public",
+    "count": 12,
+    "rank": 7,
+    "restricted": null
+  },
+  {
+    "query": "grocery multi-agent MCP in:readme is:public",
+    "count": 20,
+    "rank": null,
+    "restricted": null
+  },
+  {
+    "query": "\"grocery shopping\" \"delivery fees\" MCP in:readme is:public",
+    "count": 20,
+    "rank": null,
+    "restricted": null
+  },
+  {
+    "query": "\"weekly shop\" supermarket MCP in:readme is:public",
+    "count": 20,
+    "rank": 8,
+    "restricted": null
+  },
+  {
+    "query": "\"family shopping\" groceries MCP in:readme is:public",
+    "count": 8,
+    "rank": null,
+    "restricted": null
+  },
+  {
+    "query": "\"grocery price comparison\" MCP in:readme is:public",
+    "count": 20,
+    "rank": null,
+    "restricted": null
+  },
+  {
+    "query": "household groceries budget MCP in:readme is:public",
+    "count": 20,
+    "rank": null,
+    "restricted": null
+  }
+]

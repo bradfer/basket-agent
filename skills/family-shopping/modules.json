@@ -23,7 +23,14 @@
       "guardrail": "consent-before-save, assumed qty marked",
       "output": "confirmed usuals",
       "dependsOn": [],
-      "standalone": true
+      "standalone": true,
+      "hostImport": "@bradfer/basket-agent",
+      "functions": [
+        "staplesProfile"
+      ],
+      "relatedTools": [],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M2",
@@ -33,7 +40,14 @@
       "guardrail": "confidence + confirm decision items only, session-only default",
       "output": "have-state",
       "dependsOn": [],
-      "standalone": true
+      "standalone": true,
+      "hostImport": "@bradfer/basket-agent",
+      "functions": [
+        "validateStockCandidates"
+      ],
+      "relatedTools": [],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M3",
@@ -45,7 +59,15 @@
       "dependsOn": [
         "M2"
       ],
-      "standalone": false
+      "standalone": false,
+      "hostImport": "@bradfer/basket-agent",
+      "functions": [
+        "assessStockCandidates",
+        "reviewStock"
+      ],
+      "relatedTools": [],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M4",
@@ -57,7 +79,14 @@
       "dependsOn": [
         "M2"
       ],
-      "standalone": false
+      "standalone": false,
+      "hostImport": "@bradfer/basket-agent",
+      "functions": [
+        "useFirstPrompts"
+      ],
+      "relatedTools": [],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M5",
@@ -70,7 +99,17 @@
         "M1",
         "M3"
       ],
-      "standalone": false
+      "standalone": false,
+      "hostImport": "@bradfer/basket-agent",
+      "functions": [
+        "generateShoppingList",
+        "mergeRequests"
+      ],
+      "relatedTools": [
+        "merge_requests"
+      ],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M6",
@@ -82,7 +121,16 @@
       "dependsOn": [
         "M5"
       ],
-      "standalone": false
+      "standalone": false,
+      "hostImport": "@bradfer/basket-agent/evidence",
+      "functions": [
+        "assessCheckout"
+      ],
+      "relatedTools": [
+        "plan_my_shop"
+      ],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M7",
@@ -92,7 +140,18 @@
       "guardrail": "plan hash, any change expires approval, owner-only",
       "output": "approval slip",
       "dependsOn": [],
-      "standalone": true
+      "standalone": true,
+      "hostImport": "@bradfer/basket-agent",
+      "functions": [
+        "compareCart",
+        "assessApprovalChange",
+        "provenanceSlip"
+      ],
+      "relatedTools": [
+        "review_my_shop"
+      ],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M8",
@@ -104,7 +163,15 @@
       "dependsOn": [
         "M7"
       ],
-      "standalone": false
+      "standalone": false,
+      "hostImport": "@bradfer/basket-agent/ireland",
+      "functions": [
+        "compareReceipt",
+        "readReceipt"
+      ],
+      "relatedTools": [],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M9",
@@ -114,7 +181,16 @@
       "guardrail": "redacted trace, BSK reason codes, guardrails must stay 0",
       "output": "trace/eval report",
       "dependsOn": [],
-      "standalone": true
+      "standalone": true,
+      "hostImport": "@bradfer/basket-agent/household",
+      "functions": [
+        "run",
+        "createTracer",
+        "approvalTimeline"
+      ],
+      "relatedTools": [],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M10",
@@ -124,7 +200,16 @@
       "guardrail": "versioned, owner-approved changes, exportable, intent = user-stated targets only",
       "output": "policy artefact",
       "dependsOn": [],
-      "standalone": true
+      "standalone": true,
+      "hostImport": "@bradfer/basket-agent/household",
+      "functions": [
+        "policyStaples",
+        "proposeLearning",
+        "reviewLearning"
+      ],
+      "relatedTools": [],
+      "may_pay": false,
+      "maturity": 3
     },
     {
       "id": "M11",
@@ -137,7 +222,28 @@
         "M5",
         "M10"
       ],
-      "standalone": false
+      "standalone": false,
+      "hostImport": "@bradfer/basket-agent",
+      "functions": [
+        "auditedHousehold"
+      ],
+      "relatedTools": [
+        "merge_requests"
+      ],
+      "may_pay": false,
+      "maturity": 3
     }
-  ]
+  ],
+  "maturityScale": [
+    "documented",
+    "implemented",
+    "callable from host",
+    "independent host validation",
+    "measured household value"
+  ],
+  "learning": {
+    "module": "M10",
+    "requires": "four consecutive confirmed weeks and consent",
+    "action": "owner-reviewed minimum draft only"
+  }
 }

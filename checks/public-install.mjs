@@ -72,8 +72,14 @@ if(process.env.EXPECTED_VERSION==='0.4.0'){
     '/evidence':['assessCheckout'],
     '/identity':['identityHousehold']
   }
+  if(manifest.catalogueVersion==='1.3.0'){
+    expected[''].push('staplesProfile','validateStockCandidates','assessStockCandidates','useFirstPrompts',
+      'generateShoppingList','assessApprovalChange','provenanceSlip')
+    expected['/household']=['run','moduleMenu','policyStaples','proposeLearning','reviewLearning','createTracer','approvalTimeline']
+    assert.equal(manifest.moduleResource,'basket://modules')
+  }
   assert.deepEqual(manifest.hostOnly.sort(),Object.values(expected).flat().sort())
-  assert.equal(manifest.catalogueVersion,'1.2.0')
+  assert.ok(['1.2.0','1.3.0'].includes(manifest.catalogueVersion))
   assert.equal(manifest.tools.length,4)
   assert.ok(manifest.tools.every(t=>t.may_pay===false&&!t.sideEffects.length&&!t.requiredScopes.length))
   execFileSync(process.execPath,['--input-type=module','-e',`
@@ -84,4 +90,16 @@ if(process.env.EXPECTED_VERSION==='0.4.0'){
     }
   `],{cwd:resolve(dirname(bin),'../..')})
   console.log('PASS: catalogued host exports resolve from the installed client')
+}
+
+// A release that advertises the module directory must also expose it on the actual archive.
+if(process.argv[2]){
+  const {readFileSync}=await import('node:fs')
+  const {dirname,resolve}=await import('node:path')
+  const {fileURLToPath}=await import('node:url')
+  const doc=readFileSync(new URL('../README.md',import.meta.url),'utf8')
+  if(doc.includes('basket://modules')){
+    const cwd=resolve(dirname(bin),'../..')
+    execFileSync(process.execPath,[fileURLToPath(new URL('modules.mjs',import.meta.url))],{cwd,stdio:'inherit'})
+  }
 }

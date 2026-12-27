@@ -44,3 +44,27 @@ family can trust, rather than a long prompt they must maintain — but it is
 not a current capability and no allergen-safety claim is made.
 
 Approval fatigue guardrails: [approval-tolerances.md](approval-tolerances.md) — owner tolerances, provenance, stale-HAVE decay, no-login adversarial demo.
+
+## Installed access and maturity
+
+Run `basket-agent modules`, read the MCP resource `basket://modules`, or import `moduleMenu` from `@bradfer/basket-agent/household`. Each entry declares hostImport, functions, dependencies, relatedTools and maturity. The host imports only reviewed code. Related tools support individual steps and do not expose private host operations. All modules have a callable host entry point. None has independent host or household outcome evidence yet. The scale is 1 documented, 2 implemented, 3 callable, 4 validated across independent hosts, 5 demonstrated household value.
+
+| Module | Host entry point | Boundary |
+| --- | --- | --- |
+| M1 | staplesProfile | Owner consents before storage |
+| M2 | validateStockCandidates | Host supplies vision or notes |
+| M3 | assessStockCandidates, reviewStock | Confirmation before skip |
+| M4 | useFirstPrompts | Label dates only |
+| M5 | generateShoppingList, mergeRequests | Duplicate resolution by owner |
+| M6 | assessCheckout | Two eligible stores for comparison |
+| M7 | compareCart, assessApprovalChange | Trusted approval stays outside the agent |
+| M8 | compareReceipt | Supplied receipts and mapped products |
+| M9 | run, createTracer, approvalTimeline | Host retains redacted events |
+| M10 | policyStaples, proposeLearning, reviewLearning | Private four-week review |
+| M11 | auditedHousehold | Host authenticates actors and records events |
+
+### LEARN within M10
+
+Use the household export with an authenticated host. See [learning tests](../test/learning.test.mjs) in source. Pass the versioned example policy, opaque household alias, explicit consent and exactly four consecutive completed weeks. Use a monotonic week index across years. Each week carries household, version, week and lines. Each line carries id, exact pack, confirmed, short and wasted in whole packs. Only confirmed counts count. Missing evidence, conflicts, exclusions and different packs suppress the proposal. Three or more weeks of shortage or waste without the opposite signal proposes a one-pack change within 0–999. This threshold is a pilot assumption.
+
+The host presents each suggestion separately. Recompute from the current journal at review time. Bind the authenticated owner, household, version, through week and exact choice. Persist only the accepted draft after an atomic version check, increment the policy version and obtain fresh quotes. Reject retries on the old version. Keep records private. On withdrawal stop processing and enforce deletion at the host. No diagnoses, individual preferences, inferred allergies or payment authority. The package holds no durable state.
