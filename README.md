@@ -28,9 +28,9 @@ aggregator API is a core part of the direction — packaged judgement a working
 family can trust, rather than a long prompt they must maintain — but it is
 not a current capability and no allergen-safety claim is made.
 
-## Ireland pilot · 0.3.0
+## Ireland pilot · 0.4.0
 
-Pinned download version: 0.3.0
+Pinned download version: 0.4.0
 
 [Import a retailer snapshot](skills/family-shopping/references/ireland.md) · [Private audit journal](AUDIT.md) · [Change record](CHANGELOG.md)
 
@@ -46,10 +46,10 @@ The local host can reconcile the last payment, compare identical goods against c
 
 ## Quick start
 
-Review [the pinned source](https://github.com/bradfer/basket-agent/tree/d86a2ad77736e7b8afc294f6c3aa9056d009e950) before running it. In a fresh project directory, install directly from GitHub and run the demo. No npm account is needed. Installation downloads the code. Local planning works offline.
+Review [the pinned source](https://github.com/bradfer/basket-agent/tree/15fb05e3e0a996352a2c3b633406bc2e592de066) before running it. In a fresh project directory, install directly from GitHub and run the demo. No npm account is needed. Installation downloads the code. Local planning works offline.
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund https://github.com/bradfer/basket-agent/archive/d86a2ad77736e7b8afc294f6c3aa9056d009e950.tar.gz
+npm install --ignore-scripts --no-audit --no-fund https://github.com/bradfer/basket-agent/archive/15fb05e3e0a996352a2c3b633406bc2e592de066.tar.gz
 ./node_modules/.bin/basket-agent demo_shop
 ./node_modules/.bin/basket-compare --demo
 ```
