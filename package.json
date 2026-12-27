@@ -41,7 +41,8 @@
     "skills",
     "examples",
     "server.json",
-    "docs"
+    "docs",
+    "capability-card.json"
   ],
   "repository": {
     "type": "git",

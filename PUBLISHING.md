@@ -21,6 +21,25 @@ Primary references
 - [MCP transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 - [MCP Registry publishing guide](https://modelcontextprotocol.io/registry/quickstart)
 
+## Trust pack — publish only what the card says
+
+[capability-card.json](capability-card.json) is the canonical machine-readable
+card (schema `basket.capability-card.v1`): job, triggers/non-triggers, modes
+(instruction-guided skill vs 4 MCP tools vs 11 host modules), prerequisites,
+permissions, data handling, aliases (`basket-agent` / `family-shopping` /
+`@bradfer/basket-agent` / `io.github.bradfer/basket-agent`), install routes,
+proof and limits. It is generated from `package.json`, `server.json`,
+`SKILL.md`, `modules.json` and `capabilities.json`; regenerate with
+`node checks/capability-card.mjs --write` and never hand-edit it — the
+consistency tests fail on drift. Catalogue copy on any surface must not claim
+more than the card.
+
+- **Pinned version:** 0.4.0 · **Licence:** Apache-2.0 · **Runtime:** Node.js 22+, no runtime dependencies, no account or API keys.
+- **Permissions:** `may_pay=false` everywhere; four read-only MCP tools, no required scopes, no side effects.
+- **Data policy:** supplied inputs only, consent before saving, no card/loyalty/address storage, no network calls or analytics in the local package.
+- **Proof (2026-12-27):** tests 274/274 (`node --test`); evals core 27/27, adversarial 18/18, host-sim 18/18 simulated, frontier 3/8 tracked, guardrail breaches 0. Clean-environment install evidence: [docs/install-verification.md](docs/install-verification.md) (skills CLI audited and pinned, telemetry disabled; MCP stdio smoke; time to first fictional result).
+- **Limits:** no live prices/stock, ordering or payment; supplied-quote compare only; allergen checking is future direction with no claim today; instruction-guided mode is not code-enforced. npm publication remains unverified — the identifier is manifest-only until a release passes clean public retrieval.
+
 ## Release commands
 
 The default targets are bradfer/basket-agent on GitHub and @bradfer/basket-agent on npm. Verify both identities first. If you change the scope, update package.json and server.json together.
