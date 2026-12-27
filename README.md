@@ -4,6 +4,14 @@
 
 **Plug in judgement, not prompts.** Basket is modular guardrails for the personal agent you already use (Muse, Claude, ChatGPT, Instinct, any host), built for two working parents with kids running the weekly loop: **HAVE → NEED → BUY → USE → LEARN**. Know what you have, don't buy what you own, use what expires first, approve the exact total — with proof. Pick the Weekly loop bundle or any module à la carte: [module menu M1–M11](docs/modules.md) · [household policy](docs/household-policy.md) · [prompt pack for non-skill agents](docs/prompt-pack.md) · [example week](docs/example-week.md).
 
+### From fridge inventory to a shared grocery list
+
+Use this **grocery shopping MCP server** with a personal assistant for weekly groceries. Start with a pantry shopping list, a fridge note or a photo interpreted by your host. Compare what you already have against family staples, flag duplicate requests, then compare supermarket prices including delivery fees when checkout quotes are available. To help reduce food waste, ask what to use first.
+
+- [Run the fictional shop](#quick-start) with a €70 budget. No account, card or retailer login needed.
+- [Connect your agent](#what-an-agent-can-use) through MCP, the command line or a Node host. The host handles vision, identity and storage.
+- [Reproduce the discovery, installation and portability checks](docs/validation.md).
+
 > “We both added milk. Did we mean one carton or two? Which store can deliver everything for under €70?”
 
 Start from what you HAVE: a fridge photo or note becomes confidence-marked stock candidates, confirmed only where a decision changes. NEED is staples minus confirmed stock — duplicates flagged, never summed; covered items become skip/reduce prompts, never silent removals. BUY compares supplied quotes whole-basket (one module, M6) and the owner approves the exact total; a one-cent change expires approval unless inside owner-set tolerances (allergen lines never tolerate; tolerated changes stay on the provenance proof slip; see [approval tolerances](docs/approval-tolerances.md), incl. stale-HAVE decay and a no-login adversarial demo). USE prompts what expires first. Basket cannot place orders or make payments.

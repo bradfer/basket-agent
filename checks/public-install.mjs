@@ -101,5 +101,9 @@ if(process.argv[2]){
   if(doc.includes('basket://modules')){
     const cwd=resolve(dirname(bin),'../..')
     execFileSync(process.execPath,[fileURLToPath(new URL('modules.mjs',import.meta.url))],{cwd,stdio:'inherit'})
+    const transfer=fileURLToPath(new URL('transfer.mjs',import.meta.url))
+    const input=execFileSync(process.execPath,[transfer,'source'],{cwd,timeout:15000})
+    const result=execFileSync(process.execPath,[transfer,'target'],{cwd,input,timeout:15000,encoding:'utf8'})
+    console.log(result.trim())
   }
 }
