@@ -2,6 +2,19 @@
 
 ## Unreleased · 27 December 2026
 
+### Slot-window tolerance · identity vs parameter context
+Context splits in two: identity context (store, currency, destination,
+household, dietary constraints, revision) and delivery method sit
+outside tolerances, always. The delivery slot is the one careful
+parameter exception — the owner delegates a window, not a delta
+(`slotWindow` in `ownerTolerances`): a structured slot may move only
+inside a declared same-day window, fee movement within the cumulative
+drift budget, freshness dates present for every line and unchanged,
+all three together and named on the slip. Outside window, date change,
+fee over budget, changed/unknown freshness, free-text slot or no
+declared window re-approve with the failed condition named. Proof
+counts updated to 277 tests. Host-only, may_pay=false.
+
 ### Approval binds context, not just lines and total
 `assessApprovalChange` now requires store, currency, destination,
 household, revision, method and slot to match the approved cart exactly;
