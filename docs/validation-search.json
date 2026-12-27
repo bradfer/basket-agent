@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-27",
+  "source": "GitHub repository search connector",
+  "head": "248499e116acb1c760208c8586fb07a15f9736f0",
+  "limit": 20,
+  "results": [
+    {
+      "group": "fixed",
+      "query": "\"weekly grocery shopping\" MCP in:readme is:public",
+      "returned": 20,
+      "status": "found",
+      "rank": 18
+    },
+    {
+      "group": "fixed",
+      "query": "\"shared grocery list\" MCP in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "fixed",
+      "query": "\"compare supermarket prices\" MCP in:readme is:public",
+      "returned": 5,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "fixed",
+      "query": "\"family grocery\" MCP in:readme is:public",
+      "returned": 12,
+      "status": "found",
+      "rank": 7
+    },
+    {
+      "group": "fixed",
+      "query": "grocery multi-agent MCP in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "fixed",
+      "query": "\"grocery shopping\" \"delivery fees\" MCP in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "fixed",
+      "query": "\"weekly shop\" supermarket MCP in:readme is:public",
+      "returned": 20,
+      "status": "found",
+      "rank": 8
+    },
+    {
+      "group": "fixed",
+      "query": "\"family shopping\" groceries MCP in:readme is:public",
+      "returned": 8,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "fixed",
+      "query": "\"grocery price comparison\" MCP in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "fixed",
+      "query": "household groceries budget MCP in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "positioning",
+      "query": "\"fridge\" \"weekly shop\" MCP in:readme is:public",
+      "returned": 9,
+      "status": "found",
+      "rank": 2
+    },
+    {
+      "group": "positioning",
+      "query": "\"household policy\" grocery MCP in:readme is:public",
+      "returned": 8,
+      "status": "found",
+      "rank": 2
+    },
+    {
+      "group": "positioning",
+      "query": "\"use first\" \"grocery\" MCP in:readme is:public",
+      "returned": 20,
+      "status": "found",
+      "rank": 10
+    },
+    {
+      "group": "positioning",
+      "query": "\"family shopping\" \"stock\" MCP in:readme is:public",
+      "returned": 18,
+      "status": "found",
+      "rank": 1
+    },
+    {
+      "group": "positioning",
+      "query": "\"shopping list\" \"two parents\" MCP in:readme is:public",
+      "returned": 3,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "control",
+      "query": "\"Basket Agent\" \"family grocery shopping\" in:readme is:public",
+      "returned": 1,
+      "status": "found",
+      "rank": 1
+    },
+    {
+      "group": "broad",
+      "query": "weekly groceries family assistant in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "grocery list budget assistant in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "MCP grocery shopping in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "supermarket comparison delivery in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "pantry shopping list MCP in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "fridge inventory MCP in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "family meal planning grocery assistant in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "reduce food waste shopping list in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "grocery shopping agent in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    },
+    {
+      "group": "broad",
+      "query": "MCP grocery price comparison in:readme is:public",
+      "returned": 20,
+      "status": "miss",
+      "rank": null
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-27",
+  "mode": "offline npm pack",
+  "pin": "c54763ddc28ef191fd8f8c485b0dc3b9fc0520ae",
+  "node": "24.24.0",
+  "sessionsIncludeRestart": true,
+  "batches": [
+    {
+      "sdk": "1.29.0",
+      "protocol": "2025-11-25",
+      "installs": 10,
+      "pairs": 5,
+      "sessions": 10,
+      "installToDemoSeconds": [
+        0.472,
+        0.457,
+        0.467,
+        0.465,
+        0.399,
+        0.416,
+        0.486,
+        0.383,
+        0.393,
+        0.431
+      ],
+      "householdTransfers": 0
+    },
+    {
+      "sdk": "1.29.0",
+      "protocol": "2025-11-25",
+      "installs": 10,
+      "pairs": 5,
+      "sessions": 10,
+      "installToDemoSeconds": [
+        0.513,
+        0.412,
+        0.435,
+        0.52,
+        0.451,
+        0.407,
+        0.432,
+        0.415,
+        0.431,
+        0.391
+      ],
+      "householdTransfers": 5
+    }
+  ]
+}
