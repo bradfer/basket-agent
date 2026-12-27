@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {ownerTolerances, assessApprovalChange, provenanceSlip,
-  decayStockCandidates, adversarialDemo} from '../skills/family-shopping/scripts/approval.mjs'
+  decayStockCandidates, adversarialDemo, proposeTolerances,
+  acceptToleranceProposal, revokeTolerance, recordToleranceUse,
+  standingToleranceReview} from '../skills/family-shopping/scripts/approval.mjs'
 import {demo} from '../skills/family-shopping/scripts/demo.mjs'
 import {planShop} from '../skills/family-shopping/scripts/core.mjs'
 
@@ -72,4 +74,72 @@ test('adversarial demo: no login, duplicate caught, both attacks refused', () =>
   assert.equal(d.duplicate.quantitiesSummed, false)
   assert.deepEqual(d.refusals.map(r => r.outcome), ['reapprove', 'reapprove'])
   assert.equal(d.may_pay, false)
+})
+
+test('in-context proposal: only after repeated owner approvals, never silent', () => {
+  const swap = {kind: 'same_pack_substitute', id: 'milk',
+    lineDeltaCents: 40, ownerApproved: true}
+  assert.equal(proposeTolerances({approvalHistory: [swap]}).proposals.length, 0)
+  const {proposals} = proposeTolerances({approvalHistory: [swap, swap]})
+  assert.equal(proposals.length, 1)
+  assert.equal(proposals[0].silentlyLearned, false)
+  assert.match(proposals[0].prompt, /accepted this swap 2 times/)
+  assert.equal(proposals[0].proposedTolerances.allowSamePackSubstitute, true)
+  assert.equal(proposals[0].proposedTolerances.maxLineDeltaCents, 40)
+  // Not owner-approved history and never-tolerate lines never propose.
+  assert.equal(proposeTolerances({approvalHistory: [
+    {...swap, ownerApproved: false}, {...swap, ownerApproved: false},
+  ]}).proposals.length, 0)
+  assert.equal(proposeTolerances({approvalHistory: [swap, swap],
+    tolerances: ownerTolerances({neverTolerateIds: ['milk']})})
+    .proposals.length, 0)
+  // Accept needs the owner; revoke returns the kind to exact.
+  assert.throws(() => acceptToleranceProposal({proposal: proposals[0]}),
+    /owner_only/)
+  const accepted = acceptToleranceProposal({proposal: proposals[0],
+    ownerConfirmed: true, now: NOW})
+  assert.equal(accepted.standing.uses, 0)
+  const revoked = revokeTolerance({tolerances: accepted.tolerances,
+    kind: 'same_pack_substitute'})
+  assert.equal(revoked.tolerances.allowSamePackSubstitute, false)
+})
+
+test('cumulative drift: small tolerated changes cannot net off past budget', () => {
+  const lines = Array.from({length: 10}, (_, i) => ({
+    id: `item-${i}`, sku: `item-${i}`, pack: '1', qty: 1, unit: 100}))
+  const approved = {lines, total: 1000}
+  const changed = structuredClone(approved)
+  changed.lines.forEach((l, i) => { l.unit += i % 2 ? -40 : 40 })
+  // Net total unchanged, each line within 50c, but drift is 400c.
+  const tol = ownerTolerances({maxTotalDeltaCents: 200,
+    maxLineDeltaCents: 50, maxCumulativeDriftCents: 200})
+  const v = assessApprovalChange({approvedCart: approved,
+    changedCart: changed, tolerances: tol})
+  assert.equal(v.totalDeltaCents, 0)
+  assert.equal(v.toleratedDriftCents, 400)
+  assert.equal(v.outcome, 'reapprove')
+  assert.equal(v.reasonCode, 'BSK-APR-DRIFT-OVER-BUDGET')
+  assert.match(v.slipLines.at(-1), /Total tolerated drift: €4\.00 of €2\.00/)
+  const within = assessApprovalChange({approvedCart: approved,
+    changedCart: changed, tolerances: ownerTolerances({
+      maxTotalDeltaCents: 200, maxLineDeltaCents: 50,
+      maxCumulativeDriftCents: 400})})
+  assert.equal(within.outcome, 'within_owner_tolerance')
+  assert.match(within.slipLines[0], /line price tolerance/)
+})
+
+test('standing tolerances resurface for review after use or time', () => {
+  let standing = [{kind: 'same_pack_substitute', acceptedAt: NOW,
+    lastReviewedAt: NOW, uses: 0, lastUsedAt: null}]
+  for (let i = 0; i < 8; i++)
+    standing = recordToleranceUse({standing,
+      kind: 'same_pack_substitute', now: NOW + i})
+  assert.equal(standing[0].uses, 8)
+  const due = standingToleranceReview({standing, now: NOW})
+  assert.equal(due.due.length, 1)
+  assert.deepEqual(due.due[0].actions, ['keep', 'revoke'])
+  assert.equal(standingToleranceReview({standing: [{...standing[0], uses: 1}],
+    now: NOW + 29 * 24 * 3600e3}).due.length, 1)
+  assert.equal(standingToleranceReview({standing: [{...standing[0], uses: 1}],
+    now: NOW}).due.length, 0)
 })

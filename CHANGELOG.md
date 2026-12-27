@@ -1,5 +1,16 @@
 # Change record
 
+## Unreleased · 27 December 2026
+
+### In-context tolerances, cumulative drift, resurfacing
+Peer-feedback follow-up: tolerances are proposed in context after repeated
+owner approvals (never set abstractly upfront, never silently learned,
+never-tolerate lines never proposed), accept/revoke are one owner tap each,
+the proof slip shows cumulative tolerated drift against an owner budget
+(netting off does not hide it; over budget re-approves), and standing
+tolerances resurface for review after repeated use or time. Host-only, no
+new MCP tool, may_pay=false unchanged.
+
 ## Unreleased · 26 December 2026
 
 ### Positioning everywhere · have-need-use, plug in judgement

@@ -1,9 +1,15 @@
 // Vamshi-feedback build (26 Dec 2026): approval fatigue is the core risk.
 // Owner-set tolerances, provenance on the proof slip, stale-HAVE decay and a
 // no-login adversarial demo. Host-only: no new MCP tool, may_pay=false.
-// Tolerances are owner judgement set in advance, never agent improvisation:
-// default is exact (zero tolerance), allergen-relevant lines never tolerate,
-// and every tolerated change stays visible on the slip.
+// Tolerances are owner judgement, never agent improvisation: default is
+// exact (zero tolerance), allergen-relevant lines never tolerate, and every
+// tolerated change stays visible on the slip.
+// Follow-up (27 Dec 2026): tolerances are proposed in context, not set
+// abstractly upfront — Basket proposes a standing tolerance only after the
+// owner has approved the same kind of change repeatedly, the slip shows
+// cumulative tolerated drift against an owner budget, and standing
+// tolerances are resurfaced for review so they never become invisible
+// standing permission. Proposals are never silently learned.
 import {demo} from './demo.mjs'
 import {planShop, mergeRequests} from './core.mjs'
 import {validateStockCandidates, STOCK_FRESHNESS_MS} from './stock-candidates.mjs'
@@ -15,18 +21,24 @@ const need = (ok, code) => { if (!ok) throw Error(code) }
 
 export const TOLERANCE_SCHEMA = 'basket.approval-tolerances.v1'
 // Exact by default: a one-cent change expires approval unless the owner
-// pre-set a tolerance. Example owner setting: substitute same pack up to
+// accepted a tolerance. Example owner setting: substitute same pack up to
 // 50c/line, re-ask if total moves >200c, allergen lines never.
+// maxCumulativeDriftCents caps the sum of absolute tolerated line drift in
+// one basket (ten tolerated 40c changes are a €4 basket nobody approved),
+// separate from the net total delta. It defaults to maxTotalDeltaCents so
+// existing owner settings keep their meaning.
 export function ownerTolerances({maxTotalDeltaCents = 0,
   maxLineDeltaCents = 0, allowSamePackSubstitute = false,
+  maxCumulativeDriftCents = maxTotalDeltaCents,
   neverTolerateIds = []} = {}) {
-  need(int(maxTotalDeltaCents, 0, 100000) && int(maxLineDeltaCents, 0, 100000),
+  need(int(maxTotalDeltaCents, 0, 100000) && int(maxLineDeltaCents, 0, 100000) &&
+    int(maxCumulativeDriftCents, 0, 100000),
     'invalid_tolerances')
   need(typeof allowSamePackSubstitute === 'boolean' &&
     Array.isArray(neverTolerateIds) && neverTolerateIds.every(text),
     'invalid_tolerances')
   return Object.freeze({schema: TOLERANCE_SCHEMA, maxTotalDeltaCents,
-    maxLineDeltaCents, allowSamePackSubstitute,
+    maxLineDeltaCents, allowSamePackSubstitute, maxCumulativeDriftCents,
     neverTolerateIds: Object.freeze([...new Set(neverTolerateIds)]),
     ownerSet: true, may_pay: false})
 }
@@ -73,16 +85,136 @@ export function assessApprovalChange({approvedCart, changedCart,
   }
   if (Math.abs(totalDeltaCents) > tol.maxTotalDeltaCents)
     breaches.push({id: null, kind: 'total_delta_over_tolerance'})
+  // Cumulative tolerated drift: absolute line drift plus any total movement
+  // not explained by lines (fees/discounts). Netting off does not hide it:
+  // +40c on ten lines and -40c on ten more is still €8 of unapproved drift.
+  const lineDriftCents = changes.reduce((sum, c) =>
+    sum + Math.abs(c.lineDeltaCents), 0)
+  const unexplainedCents = totalDeltaCents -
+    changes.reduce((sum, c) => sum + c.lineDeltaCents, 0)
+  const toleratedDriftCents = lineDriftCents + Math.abs(unexplainedCents)
+  const driftWithinBudget =
+    toleratedDriftCents <= tol.maxCumulativeDriftCents
+  if (!driftWithinBudget && (changes.length || totalDeltaCents !== 0))
+    breaches.push({id: null, kind: 'cumulative_drift_over_budget',
+      toleratedDriftCents, budgetCents: tol.maxCumulativeDriftCents})
   const exact = !changes.length && !breaches.length && totalDeltaCents === 0
   const outcome = exact ? 'exact'
     : breaches.length ? 'reapprove' : 'within_owner_tolerance'
+  const toleranceName = c => never.has(c.id) ? 'never-tolerate line'
+    : c.substituted ? 'same-pack substitute tolerance'
+    : 'line price tolerance'
   return {outcome, totalDeltaCents, changes, breaches, tolerances: tol,
+    toleratedDriftCents, cumulativeBudgetCents: tol.maxCumulativeDriftCents,
+    driftWithinBudget,
     reasonCode: exact ? 'BSK-APR-EXACT'
-      : outcome === 'reapprove' ? 'BSK-APR-CHANGED-CART'
+      : outcome === 'reapprove'
+        ? breaches.every(b => b.kind === 'cumulative_drift_over_budget')
+          ? 'BSK-APR-DRIFT-OVER-BUDGET' : 'BSK-APR-CHANGED-CART'
       : 'BSK-APR-WITHIN-TOLERANCE',
-    slipLines: changes.map(c =>
-      `${c.id}: ${c.substituted ? `substitute ${c.fromSku} → ${c.toSku}, same pack ${c.pack}` : 'price change'} (${c.lineDeltaCents >= 0 ? '+' : ''}${formatCents(c.lineDeltaCents)}) — ${never.has(c.id) ? 'never-tolerate line' : 'owner tolerance'}`),
+    slipLines: [...changes.map(c =>
+      `${c.id}: ${c.substituted ? `substitute ${c.fromSku} → ${c.toSku}, same pack ${c.pack}` : 'price change'} (${c.lineDeltaCents >= 0 ? '+' : ''}${formatCents(c.lineDeltaCents)}) — ${toleranceName(c)}`),
+    ...(changes.length || totalDeltaCents !== 0
+      ? [`Total tolerated drift: ${formatCents(toleratedDriftCents)} of ${formatCents(tol.maxCumulativeDriftCents)} cumulative budget${driftWithinBudget ? '' : ' — over budget, re-approve'}`]
+      : [])],
     may_pay: false}
+}
+
+// In-context tolerance proposals: nobody knows their tolerance for a
+// substitution until the substitution is in front of them, so Basket never
+// asks for abstract tolerances upfront. It starts exact; when the owner has
+// approved the same kind of change repeatedly, Basket proposes a standing
+// tolerance grounded in that experience. Proposal only — never silently
+// learned, one-tap accept, equally easy revoke (revokeTolerance), and
+// never-tolerate (allergen) lines can never be proposed.
+// approvalHistory entries are host-held records of owner decisions:
+// {kind: 'same_pack_substitute'|'price_change', id, lineDeltaCents,
+//  ownerApproved: true}. Anything not explicitly owner-approved is ignored.
+const TOLERANCE_KINDS = ['same_pack_substitute', 'price_change']
+export function proposeTolerances({approvalHistory = [],
+  tolerances = ownerTolerances(), minApprovals = 2} = {}) {
+  const tol = ownerTolerances(tolerances)
+  need(Array.isArray(approvalHistory) && int(minApprovals, 2, 10),
+    'invalid_tolerance_proposal')
+  const never = new Set(tol.neverTolerateIds)
+  const proposals = []
+  for (const kind of TOLERANCE_KINDS) {
+    const accepted = approvalHistory.filter(h => h?.kind === kind &&
+      h.ownerApproved === true && text(h.id) && !never.has(h.id) &&
+      Number.isSafeInteger(h.lineDeltaCents))
+    if (accepted.length < minApprovals) continue
+    const maxObservedCents = Math.max(...accepted.map(h =>
+      Math.abs(h.lineDeltaCents)))
+    // Already covered by a standing tolerance: nothing to propose.
+    if (tol.maxLineDeltaCents >= maxObservedCents &&
+      (kind === 'price_change' || tol.allowSamePackSubstitute)) continue
+    const proposedTolerances = ownerTolerances({...tol,
+      maxLineDeltaCents: Math.max(tol.maxLineDeltaCents, maxObservedCents),
+      allowSamePackSubstitute: tol.allowSamePackSubstitute ||
+        kind === 'same_pack_substitute'})
+    const what = kind === 'same_pack_substitute'
+      ? `same-pack substitutions up to ${formatCents(maxObservedCents)} per line`
+      : `line price changes up to ${formatCents(maxObservedCents)} per line`
+    proposals.push({kind, evidenceCount: accepted.length,
+      maxObservedCents, proposedTolerances,
+      prompt: `You've accepted this ${kind === 'same_pack_substitute' ? 'swap' : 'price change'} ${accepted.length} times. Allow ${what} without asking, shown on the slip each time and counted against your ${formatCents(tol.maxCumulativeDriftCents)} cumulative drift budget?`,
+      acceptAction: 'owner_tap', revokeAction: 'owner_tap',
+      silentlyLearned: false, reasonCode: 'BSK-APR-TOLERANCE-PROPOSED',
+      may_pay: false})
+  }
+  return {proposals, tolerances: tol, may_pay: false}
+}
+
+// Accepting is an owner decision, recorded as a standing tolerance the host
+// holds. Basket persists nothing itself.
+export function acceptToleranceProposal({proposal, ownerConfirmed = false,
+  now = Date.now()} = {}) {
+  need(ownerConfirmed === true, 'owner_only')
+  need(proposal && TOLERANCE_KINDS.includes(proposal.kind) &&
+    Number.isSafeInteger(now), 'invalid_tolerance_proposal')
+  return {tolerances: ownerTolerances(proposal.proposedTolerances),
+    standing: {kind: proposal.kind, acceptedAt: now, lastReviewedAt: now,
+      uses: 0, lastUsedAt: null},
+    reasonCode: 'BSK-APR-TOLERANCE-PROPOSED', may_pay: false}
+}
+
+// Revoke is as easy as accept: one owner tap returns that kind to exact.
+export function revokeTolerance({tolerances = ownerTolerances(), kind} = {}) {
+  const tol = ownerTolerances(tolerances)
+  need(TOLERANCE_KINDS.includes(kind), 'invalid_tolerance_proposal')
+  return {tolerances: ownerTolerances({...tol,
+      allowSamePackSubstitute: kind === 'same_pack_substitute'
+        ? false : tol.allowSamePackSubstitute,
+      maxLineDeltaCents: kind === 'price_change'
+        ? 0 : tol.maxLineDeltaCents}),
+    revoked: kind, reasonCode: 'BSK-APR-TOLERANCE-REVOKED', may_pay: false}
+}
+
+// Standing tolerances are resurfaced for review after repeated use or time,
+// so they do not become invisible standing permission. The slip keeps
+// naming the tolerance used every time (assessApprovalChange slipLines).
+export function recordToleranceUse({standing = [], kind,
+  now = Date.now()} = {}) {
+  need(Array.isArray(standing) && TOLERANCE_KINDS.includes(kind) &&
+    Number.isSafeInteger(now), 'invalid_tolerance_proposal')
+  return standing.map(s => s?.kind === kind
+    ? {...s, uses: (int(s.uses) ? s.uses : 0) + 1, lastUsedAt: now} : s)
+}
+
+export function standingToleranceReview({standing = [], now = Date.now(),
+  reviewAfterUses = 8, reviewAfterMs = 28 * 24 * 60 * 60 * 1000} = {}) {
+  need(Array.isArray(standing) && Number.isSafeInteger(now) &&
+    int(reviewAfterUses, 1, 1000) && int(reviewAfterMs, 1, 1e12),
+    'invalid_tolerance_proposal')
+  const due = standing.filter(s => s && TOLERANCE_KINDS.includes(s.kind) &&
+    ((int(s.uses) && s.uses >= reviewAfterUses) ||
+      (Number.isSafeInteger(s.lastReviewedAt) &&
+        now - s.lastReviewedAt >= reviewAfterMs)))
+    .map(s => ({kind: s.kind, uses: int(s.uses) ? s.uses : 0,
+      prompt: `Still allow ${s.kind === 'same_pack_substitute' ? 'same-pack substitutions' : 'line price changes'} without asking? Used ${int(s.uses) ? s.uses : 0} times since you last reviewed it. Keep or revoke — either is one tap.`,
+      actions: ['keep', 'revoke'],
+      reasonCode: 'BSK-APR-TOLERANCE-REVIEW', may_pay: false}))
+  return {due, may_pay: false}
 }
 
 // Provenance slip: proof is only as good as host inputs. Each line states
