@@ -2,6 +2,20 @@
 
 ## Unreleased · 27 December 2026
 
+### Language stack · plug in the rules, keep the judgement
+"Plug in judgement, not prompts" demoted to brand thesis (it never said who
+does what at step one, and risked implying judgement is outsourced). Product
+headline everywhere: "Add tested weekly-shop rules to the agent you already
+use"; primary action Add Basket (default Weekly shop: on, M1–M11 under
+Customise), secondary Try the fictional shop; trust line "Plug in the rules.
+Keep the judgement." README gains step-one Add Basket onboarding (compatibility/
+mode honesty, agent-led setup + fictional self-test, conversational household
+setup, first result, natural repeat activation; manual setup labelled honestly
+where no one-tap route exists). Skill catalogue description is now intent-led
+with near-miss boundaries. Package/server/publishing/distribution copy aligned.
+Agensi baseline freeze unchanged: no submission until best_for/rank/payload
+captured. No runtime, tool or permission change; may_pay=false unchanged.
+
 ### In-context tolerances, cumulative drift, resurfacing
 Peer-feedback follow-up: tolerances are proposed in context after repeated
 owner approvals (never set abstractly upfront, never silently learned,

@@ -7,6 +7,16 @@ activation after installation, and unaided quality are measured separately.
 No metadata change, release, marketplace edit or paid inference is implied
 by this baseline.
 
+## Language stack — thesis is not step one
+
+- Product headline: **Add tested weekly-shop rules to the agent you already use.**
+- Plain explanation: Basket checks fridge/pantry, flags duplicates and food to use first, compares supplied totals, stops for exact approval; no live prices, ordering or payment.
+- Primary action **Add Basket** (default Weekly shop: on; M1–M11 under Customise), secondary **Try the fictional shop**.
+- Trust line: **Plug in the rules. Keep the judgement.**
+- Brand thesis only: *plug in judgement, not prompts* — never the onboarding instruction or catalogue lead. Catalogue copy is intent-led with near-miss boundaries.
+- "Plugged in" means enabled in the household's agent, mode confirmed (code-enforced vs instruction-guided), household policy set, one guardrail demonstrated, and natural repeat activation next week — not a download, ZIP or pasted prompt. Where no one-tap route exists, say setup is manual/about two minutes.
+- Agensi baseline freeze: capture current `best_for`/rank/payload before changing metadata; no Agensi submission until baseline captured.
+
 ## Modes — what each surface actually delivers
 
 | Mode | Prerequisites | Data access | Proof | Limits |
