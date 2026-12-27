@@ -1,6 +1,6 @@
-# Basket modules — plug in judgement, not prompts
+# Basket modules — plug in the rules, keep the judgement
 
-Basket is packaged judgement for the personal agent you already use (Muse, Claude, ChatGPT, Instinct, any host). The host supplies intelligence and infrastructure — chat, vision, voice, memory, scheduling. Basket supplies versioned, tested guardrails, structured household state and proof, so a family does not have to author and maintain a long instruction prompt.
+**Add tested weekly-shop rules to the agent you already use** (Muse, Claude, ChatGPT, Instinct, any host). Default: **Weekly shop: on** — the modules below are internal/customise options, not eleven choices at step one. The host supplies intelligence and infrastructure — chat, vision, voice, memory, scheduling. Basket supplies versioned, tested rules, structured household state and proof, so a family does not have to author and maintain a long instruction prompt. The family keeps the judgement and final approval. (Thesis: plug in judgement, not prompts.)
 
 The weekly loop for two working parents with kids:
 
@@ -39,7 +39,7 @@ where evidence is missing. Basket does not read ingredient data from a
 retailer or aggregator API today and never infers allergy safety from a
 fridge photo, a product name or past purchases: always verify ingredients
 and labels yourself. Ingredient-level checking against a permitted retailer/
-aggregator API is a core part of the direction — packaged judgement a working
+aggregator API is a core part of the direction — tested rules a working
 family can trust, rather than a long prompt they must maintain — but it is
 not a current capability and no allergen-safety claim is made.
 

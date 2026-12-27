@@ -2,7 +2,28 @@
 
 [![Basket tests](https://github.com/bradfer/basket-agent/actions/workflows/test.yml/badge.svg)](https://github.com/bradfer/basket-agent/actions/workflows/test.yml)
 
-**Plug in judgement, not prompts.** Basket is modular guardrails for the personal agent you already use (Muse, Claude, ChatGPT, Instinct, any host), built for two working parents with kids running the weekly loop: **HAVE → NEED → BUY → USE → LEARN**. Know what you have, don't buy what you own, use what expires first, approve the exact total — with proof. Pick the Weekly loop bundle or any module à la carte: [module menu M1–M11](docs/modules.md) · [household policy](docs/household-policy.md) · [prompt pack for non-skill agents](docs/prompt-pack.md) · [example week](docs/example-week.md).
+## Add tested weekly-shop rules to the agent you already use
+
+Basket checks your fridge and pantry, flags duplicates and food to use first, compares supplied totals and stops for your exact approval. It cannot see live supermarket prices, order or pay (`may_pay=false`).
+
+**[Add Basket](#add-basket)** · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents)
+
+> **Plug in the rules. Keep the judgement.** Basket supplies tested household rules and proof; your family keeps the final say. Built for two working parents with kids running the weekly loop: **HAVE → NEED → BUY → USE → LEARN** — know what you have, don't buy what you own, use what expires first, approve the exact total, with proof.
+
+*Brand thesis: plug in judgement, not prompts. That is the idea, not the instruction — step one below is how you actually add it. Modules M1–M11 are internal/customise options ([module menu](docs/modules.md) · [household policy](docs/household-policy.md) · [example week](docs/example-week.md)); you do not choose between eleven modules to start.*
+
+## Add Basket
+
+One default: **Weekly shop: on.** Your agent should do the setup; your only work is approving installation and making household decisions.
+
+1. **Add Basket** to the agent you already use — install the [family-shopping skill directory](skills/family-shopping/SKILL.md) whole, or use the [local MCP quick start](#quick-start) (Node.js 22+). Other routes (prompt pack, Node host) are compatibility/builder options under [Integrations](#integrations-from-a-source-checkout), not equal-weight choices.
+2. **Compatibility and trust check, in plain English:** which mode will run — rules enforced by Basket code (MCP tools / host modules) or rules your agent is instructed to follow (skill / prompt pack only)? Never claim a deterministic check happened when only instructions ran. No retailer login, payment details or address are needed.
+3. **Agent-led setup and self-test:** your agent enables the package, checks the version/capabilities, and demonstrates one guardrail on fictional data — a duplicate flagged, or a total changed by one cent refused until you re-approve.
+4. **Household setup by conversation, only what is yours to decide:** who gives final approval? Send a receipt, fridge photo or shopping list — or try the fictional shop. Anything never to buy? May Basket save your usuals for next week (consent before saving)?
+5. **First useful result in about 60 seconds:** Have / Need / Use first / proposed list and supplied total / your decision on the exact total.
+6. **Next week, no special command:** say "weekly shop" naturally; Basket surfaces only exceptions — duplicates, expiring food, substitutions, changed totals, approval.
+
+Honest limit: where a host has no one-tap Add route yet, setup is manual (copying the skill directory or MCP configuration, about two minutes) — that is installation, not yet "plugged in". Basket is plugged in only when it is enabled in your agent, its mode is confirmed, your household policy is set, a guardrail has been demonstrated, and it triggers again next week without a special command.
 
 > “We both added milk. Did we mean one carton or two? Which store can deliver everything for under €70?”
 
@@ -24,13 +45,13 @@ where evidence is missing. Basket does not read ingredient data from a
 retailer or aggregator API today and never infers allergy safety from a
 fridge photo, a product name or past purchases: always verify ingredients
 and labels yourself. Ingredient-level checking against a permitted retailer/
-aggregator API is a core part of the direction — packaged judgement a working
+aggregator API is a core part of the direction — tested rules a working
 family can trust, rather than a long prompt they must maintain — but it is
 not a current capability and no allergen-safety claim is made.
 
 ## What an agent can use
 
-Basket packages reusable judgement for personal agents. The current product is household intelligence, starting with the weekly grocery shop. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
+Basket packages tested weekly-shop rules for personal agents — plug in the rules, keep the judgement. The current product is household intelligence, starting with the weekly grocery shop. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
 
 **LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Distribution baseline](docs/distribution.md) · [Reviewer handoff](docs/release-handoff.md)
 

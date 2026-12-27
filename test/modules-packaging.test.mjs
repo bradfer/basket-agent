@@ -24,3 +24,22 @@ test('packaging docs reposition have-need-use and label prompt pack weaker',()=>
  assert.match(read('skills/family-shopping/SKILL.md'),/Module router/)
  assert.match(read('docs/example-week.md'),/Synthetic only/)
 })
+test('language stack: product headline leads, thesis never step one, Agensi freeze',()=>{
+ const headline='Add tested weekly-shop rules to the agent you already use'
+ for(const p of ['README.md','skills/family-shopping/SKILL.md','docs/modules.md','skills/family-shopping/references/modules.md','PUBLISHING.md','docs/distribution.md'])
+  assert.ok(read(p).includes(headline),p)
+ for(const p of ['README.md','skills/family-shopping/SKILL.md','docs/distribution.md'])
+  assert.match(read(p),/Plug in the rules\. Keep the judgement\./,p)
+ assert.match(read('README.md'),/\[Add Basket\]\(#add-basket\)/)
+ assert.match(read('README.md'),/Try the fictional shop/)
+ assert.match(read('README.md'),/Weekly shop: on/)
+ // catalogue description is intent-led, not thesis-led
+ const desc=read('skills/family-shopping/SKILL.md').match(/^description: (.+)$/m)[1]
+ assert.match(desc,/^Use when planning a weekly family grocery shop/)
+ assert.doesNotMatch(desc,/^Plug in judgement/)
+ assert.match(desc,/Not for restaurant booking/)
+ assert.ok(JSON.parse(read('package.json')).description.startsWith(headline))
+ assert.ok(JSON.parse(read('server.json')).description.startsWith(headline))
+ assert.match(read('PUBLISHING.md'),/Agensi: baseline freeze/)
+ assert.match(read('docs/distribution.md'),/Agensi baseline freeze/)
+})
