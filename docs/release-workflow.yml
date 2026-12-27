@@ -1,0 +1,213 @@
+# ACTIVATION REQUIRED: this file must live at .github/workflows/release.yml
+# to run. It is staged here because the Muse GitHub App integration used to
+# open the release PR does not hold the `workflows` permission (GitHub returns
+# 403 "Resource not accessible by integration" for .github/workflows/* writes).
+# Activate by moving it (GitHub web UI rename, or `git mv` locally) to
+# .github/workflows/release.yml and deleting this header. The npm trusted
+# publisher must be configured with workflow filename `release.yml`, which
+# only matches once the file is in .github/workflows/.
+#
+name: Release (npm + MCP Registry)
+
+# Manual only. Nothing publishes on push, tag, or merge.
+# First-ever npm publish cannot use trusted publishing (the package must
+# exist before a trusted publisher can be configured on it) — see the
+# bootstrap section in PUBLISHING.md. This workflow is for that bootstrap's
+# verification dry-run and for every release after trusted publishing is set up.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact version to release (must match package.json and server.json)"
+        required: true
+        type: string
+      publish_npm:
+        description: "Publish to npm via OIDC trusted publishing (requires prior bootstrap + trusted-publisher config)"
+        required: true
+        default: false
+        type: boolean
+      publish_mcp:
+        description: "Publish server.json to the MCP Registry via GitHub OIDC (npm version must already be live)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify release metadata and tarball
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Check Node and npm meet trusted-publishing minimums
+        run: |
+          node --version
+          npm --version
+          node -e "const [maj,min]=process.versions.node.split('.').map(Number); if (maj<22 || (maj===22 && min<14)) { console.error('Node >= 22.14.0 required'); process.exit(1); }"
+          node -e "const v=require('child_process').execSync('npm --version').toString().trim().split('.').map(Number); if (v[0]<11 || (v[0]===11 && v[1]<5) || (v[0]===11 && v[1]===5 && v[2]<1)) { console.error('npm >= 11.5.1 required for trusted publishing'); process.exit(1); }"
+      - name: Assert version, names, mcpName binding and registry limits
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          const server = JSON.parse(readFileSync('server.json', 'utf8'));
+          const fail = (m) => { console.error(m); process.exit(1); };
+          if (pkg.name !== '@bradfer/basket-agent') fail(`package name drift: ${pkg.name}`);
+          if (server.name !== 'io.github.bradfer/basket-agent') fail(`server name drift: ${server.name}`);
+          if (pkg.mcpName !== server.name) fail('package.json mcpName must exactly equal server.json name');
+          const v = process.env.EXPECTED_VERSION;
+          if (pkg.version !== v) fail(`package.json version ${pkg.version} != input ${v}`);
+          if (server.version !== v) fail(`server.json version ${server.version} != input ${v}`);
+          const p = server.packages?.[0];
+          if (!p || p.registryType !== 'npm' || p.identifier !== pkg.name || p.version !== v || p.transport?.type !== 'stdio')
+            fail('server.json packages[0] must be the npm package at the same version, stdio transport');
+          if (!server.description || server.description.length > 100)
+            fail(`server.json description is ${server.description?.length} chars; MCP Registry limit is 100`);
+          if (pkg.publishConfig?.access !== 'public') fail('publishConfig.access must be public');
+          if (pkg.publishConfig?.provenance === false) fail('provenance must not be disabled');
+          const deps = { ...(pkg.dependencies || {}), ...(pkg.optionalDependencies || {}) };
+          if (Object.keys(deps).length) fail(`expected zero runtime dependencies, found: ${Object.keys(deps)}`);
+          for (const f of ['bin', 'skills', 'examples', 'server.json', 'docs'])
+            if (!pkg.files?.includes(f)) fail(`files allowlist missing ${f}`);
+          console.log(`metadata OK: ${pkg.name}@${v} <-> ${server.name}@${v}, description ${server.description.length}/100 chars, zero runtime deps`);
+          JS
+      - name: Run tests (zero dependencies, no install step)
+        run: node --test
+      - name: Inspect the exact tarball that would publish
+        run: |
+          npm pack --dry-run --json > pack.json
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          const [pack] = JSON.parse(readFileSync('pack.json', 'utf8'));
+          const paths = pack.files.map((f) => f.path);
+          console.log(`${pack.name}@${pack.version}: ${paths.length} files, ${pack.size} bytes packed`);
+          for (const p of paths) console.log('  ' + p);
+          const banned = paths.filter((p) =>
+            /(^|\/)(\.env[^/]*|[^/]*\.(pem|key|p12|pfx)|id_rsa[^/]*|credentials[^/]*|[^/]*secret[^/]*)$/i.test(p) ||
+            p.startsWith('test/') || p.startsWith('checks/') || p.startsWith('evals/') ||
+            p.startsWith('.github/') || p.startsWith('research/'));
+          if (banned.length) { console.error('banned paths in tarball: ' + banned.join(', ')); process.exit(1); }
+          for (const required of ['package.json', 'README.md', 'LICENSE', 'server.json', 'bin/basket-agent.mjs'])
+            if (!paths.includes(required)) { console.error('missing from tarball: ' + required); process.exit(1); }
+          console.log('tarball contents OK: allowlist only, no secret-like or test/check/eval paths');
+          JS
+
+  publish-npm:
+    name: Publish to npm (OIDC trusted publishing + provenance)
+    needs: verify
+    if: ${{ inputs.publish_npm }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Configure this environment in GitHub settings with a required reviewer.
+    # The npm trusted-publisher entry must name environment "npm" exactly.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # OIDC for npm trusted publishing and provenance; no NPM_TOKEN secret
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Publish (short-lived OIDC credential, provenance attestation)
+        run: npm publish --access public --provenance
+      - name: Verify the published version resolves on npm
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          for i in $(seq 1 20); do
+            if npm view "@bradfer/basket-agent@${EXPECTED_VERSION}" version; then exit 0; fi
+            echo "not visible yet, retrying in 15s ($i/20)"; sleep 15
+          done
+          echo "published version did not become visible on npm" >&2; exit 1
+
+  publish-mcp:
+    name: Publish to MCP Registry (GitHub OIDC)
+    needs: [verify, publish-npm]
+    # Runs when npm was just published in this run, or was already live from
+    # the manual bootstrap (publish_npm=false leaves that job skipped).
+    if: ${{ always() && inputs.publish_mcp && needs.verify.result == 'success' && (needs.publish-npm.result == 'success' || needs.publish-npm.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: mcp-registry
+    permissions:
+      contents: read
+      id-token: write # OIDC for mcp-publisher login github-oidc; proves io.github.bradfer namespace
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher (pinned, Sigstore-checked)
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      - name: Validate server.json before touching the registry
+        run: ./mcp-publisher validate
+      - name: Wait for the npm version in server.json to be live
+        timeout-minutes: 10
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { setTimeout as sleep } from 'node:timers/promises';
+          const { packages = [] } = JSON.parse(readFileSync('server.json', 'utf8'));
+          for (const { registryType, identifier, version } of packages) {
+            if (registryType !== 'npm') continue;
+            const url = 'https://registry.npmjs.org/' + encodeURIComponent(identifier) + '/' + encodeURIComponent(version);
+            console.log('Checking', url);
+            while (true) {
+              const res = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(10000) });
+              if (res.status === 404) { await res.body.cancel(); await sleep(15000); continue; }
+              if (!res.ok) throw Error('npm returned HTTP ' + res.status);
+              const meta = await res.json();
+              if (meta.name !== identifier || meta.version !== version) throw Error('Expected an exact npm release');
+              if (meta.mcpName !== 'io.github.bradfer/basket-agent') throw Error('Published package mcpName mismatch: ' + meta.mcpName);
+              break;
+            }
+          }
+          JS
+      - name: Authenticate to MCP Registry (GitHub OIDC, no stored token)
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server to MCP Registry
+        run: ./mcp-publisher publish
+      - name: Verify the registry entry via its public API
+        run: |
+          curl --fail --silent --show-error \
+            "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.bradfer/basket-agent"
+          echo
