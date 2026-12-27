@@ -2,6 +2,23 @@
 
 ## Unreleased · 27 December 2026
 
+### Capability card, trust pack, install verification
+Canonical machine-readable `capability-card.json` at the root (schema
+`basket.capability-card.v1`): job, triggers/non-triggers, the three modes
+(instruction-guided skill, 4 MCP tools, 11 host modules), prerequisites,
+permissions, data handling, aliases, install routes, dated proof and limits.
+Generated from `package.json`/`server.json`/`SKILL.md`/`modules.json`/
+`capabilities.json` by `checks/capability-card.mjs`; consistency tests fail
+on drift between card, manifests, skill description and the README/PUBLISHING
+trust blocks. Compact trust blocks added to README and PUBLISHING (pinned
+0.4.0, Apache-2.0, no dependencies, permissions, data policy, dated
+test/eval counts, limits). `docs/install-verification.md` records the
+clean-environment evidence: skills CLI audited and pinned
+(`skills@1.12.2`, telemetry disabled) installing `family-shopping` identical
+to the repository copy, MCP stdio smoke test, and time-to-first-fictional-
+result steps. No runtime, tool, permission or public-metadata change;
+may_pay=false unchanged.
+
 ### Language stack · plug in the rules, keep the judgement
 "Plug in judgement, not prompts" demoted to brand thesis (it never said who
 does what at step one, and risked implying judgement is outsourced). Product
