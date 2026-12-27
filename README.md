@@ -32,7 +32,7 @@ not a current capability and no allergen-safety claim is made.
 
 Basket packages reusable judgement for personal agents. The current product is household intelligence, starting with the weekly grocery shop. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
 
-**LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Reviewer handoff](docs/release-handoff.md)
+**LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Distribution baseline](docs/distribution.md) · [Reviewer handoff](docs/release-handoff.md)
 
 ## Ireland pilot · 0.4.0
 
