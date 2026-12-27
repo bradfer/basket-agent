@@ -19,6 +19,29 @@ test('default exact: one cent reapproves', () => {
   assert.equal(assessApprovalChange({approvedCart: c, changedCart: c}).outcome, 'exact')
 })
 
+test('approval binds context: store/currency/destination/revision/method/slot/household change reapproves, tolerances never cover it', () => {
+  const c = cart()
+  const tol = ownerTolerances({maxTotalDeltaCents: 100000,
+    maxLineDeltaCents: 100000, allowSamePackSubstitute: true})
+  for (const [field, value] of [['store', 'Other Store'],
+      ['currency', 'GBP'], ['destination', 'zone-9'], ['revision', 99],
+      ['method', 'collection'], ['slot', 'Sat 10-12'],
+      ['household', 'other-household']]) {
+    const changed = {...structuredClone(c), [field]: value}
+    const v = assessApprovalChange({approvedCart: c, changedCart: changed,
+      tolerances: tol})
+    assert.equal(v.outcome, 'reapprove', field)
+    assert.ok(v.breaches.some(b => b.kind === 'context_change' &&
+      b.field === field), field)
+    assert.match(v.slipLines[0], /Approval context changed/)
+  }
+  // A requote of the same cart (fresh quoteId/expires) stays exact.
+  const requoted = {...structuredClone(c), quoteId: 'fresh-quote',
+    expires: c.expires + 900000}
+  assert.equal(assessApprovalChange({approvedCart: c,
+    changedCart: requoted}).outcome, 'exact')
+})
+
 test('owner tolerance: same-pack substitute within caps, visible on slip', () => {
   const c = cart(), changed = structuredClone(c)
   changed.lines[0].sku = 'swap'; changed.lines[0].unit += 10
