@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {ownerTolerances, assessApprovalChange, provenanceSlip,
   decayStockCandidates, adversarialDemo, proposeTolerances,
-  acceptToleranceProposal, revokeTolerance, recordToleranceUse,
+  acceptToleranceProposal, declineToleranceProposal, revokeTolerance,
+  recordToleranceUse,
   standingToleranceReview} from '../skills/family-shopping/scripts/approval.mjs'
 import {demo} from '../skills/family-shopping/scripts/demo.mjs'
 import {planShop} from '../skills/family-shopping/scripts/core.mjs'
@@ -76,32 +77,104 @@ test('adversarial demo: no login, duplicate caught, both attacks refused', () =>
   assert.equal(d.may_pay, false)
 })
 
-test('in-context proposal: only after repeated owner approvals, never silent', () => {
-  const swap = {kind: 'same_pack_substitute', id: 'milk',
-    lineDeltaCents: 40, ownerApproved: true}
-  assert.equal(proposeTolerances({approvalHistory: [swap]}).proposals.length, 0)
-  const {proposals} = proposeTolerances({approvalHistory: [swap, swap]})
+test('in-context proposal: separated, stakes-weighted, post-shop only', () => {
+  const swap = shopId => ({kind: 'same_pack_substitute', id: 'milk',
+    lineDeltaCents: 40, ownerApproved: true, shopId})
+  const price = shopId => ({kind: 'price_change', id: 'eggs',
+    lineDeltaCents: 15, ownerApproved: true, shopId})
+  // Same shop twice is one piece of evidence, not a pattern.
+  assert.equal(proposeTolerances({approvalHistory: [price('a'), price('a')]})
+    .proposals.length, 0)
+  // Price drift: 2 separated shops propose. Swap: needs 3.
+  assert.equal(proposeTolerances({approvalHistory: [swap('a'), swap('b')]})
+    .proposals.length, 0)
+  const {proposals} = proposeTolerances(
+    {approvalHistory: [swap('a'), swap('b'), swap('c')]})
   assert.equal(proposals.length, 1)
   assert.equal(proposals[0].silentlyLearned, false)
-  assert.match(proposals[0].prompt, /accepted this swap 2 times/)
+  assert.equal(proposals[0].separatedShops, 3)
+  assert.match(proposals[0].prompt, /accepted this swap on 3 separate shops/)
   assert.equal(proposals[0].proposedTolerances.allowSamePackSubstitute, true)
   assert.equal(proposals[0].proposedTolerances.maxLineDeltaCents, 40)
+  // A rejection resets the streak.
+  assert.equal(proposeTolerances({approvalHistory: [price('a'),
+    {...price('b'), ownerApproved: false, ownerDecision: 'rejected'},
+    price('c')]}).proposals.length, 0)
+  // Never during checkout; one proposal at a time, rest deferred.
+  assert.equal(proposeTolerances({approvalHistory: [price('a'), price('b')],
+    phase: 'checkout'}).proposals.length, 0)
+  const both = proposeTolerances({approvalHistory:
+    [price('a'), price('b'), swap('a'), swap('b'), swap('c')]})
+  assert.equal(both.proposals.length, 1)
+  assert.equal(both.deferred.length, 1)
   // Not owner-approved history and never-tolerate lines never propose.
   assert.equal(proposeTolerances({approvalHistory: [
-    {...swap, ownerApproved: false}, {...swap, ownerApproved: false},
-  ]}).proposals.length, 0)
-  assert.equal(proposeTolerances({approvalHistory: [swap, swap],
-    tolerances: ownerTolerances({neverTolerateIds: ['milk']})})
+    {...price('a'), ownerApproved: false},
+    {...price('b'), ownerApproved: false}]}).proposals.length, 0)
+  assert.equal(proposeTolerances({approvalHistory: [price('a'), price('b')],
+    tolerances: ownerTolerances({neverTolerateIds: ['eggs']})})
     .proposals.length, 0)
+  // Decline suppresses until pattern materially changes.
+  const priceProposal = proposeTolerances(
+    {approvalHistory: [price('a'), price('b')]}).proposals[0]
+  const {declined} = declineToleranceProposal(
+    {proposal: priceProposal, ownerConfirmed: true, now: NOW})
+  assert.equal(proposeTolerances({approvalHistory:
+    [price('a'), price('b'), price('c')],
+    declinedProposals: [declined]}).proposals.length, 0)
+  assert.equal(proposeTolerances({approvalHistory:
+    [price('a'), price('b'), price('c'), price('d')],
+    declinedProposals: [declined]}).proposals.length, 1)
   // Accept needs the owner; revoke returns the kind to exact.
   assert.throws(() => acceptToleranceProposal({proposal: proposals[0]}),
     /owner_only/)
   const accepted = acceptToleranceProposal({proposal: proposals[0],
-    ownerConfirmed: true, now: NOW})
+    ownerConfirmed: true, now: NOW, context: {store: 'tesco'}})
   assert.equal(accepted.standing.uses, 0)
+  assert.equal(accepted.standing.context.store, 'tesco')
   const revoked = revokeTolerance({tolerances: accepted.tolerances,
     kind: 'same_pack_substitute'})
   assert.equal(revoked.tolerances.allowSamePackSubstitute, false)
+})
+
+test('drift-led resurfacing: drift clock, pennies digest, context change', () => {
+  const base = {kind: 'price_change', acceptedAt: NOW, lastReviewedAt: NOW,
+    uses: 0, lastUsedAt: null, driftSinceReviewCents: 0,
+    nearLimitCount: 0, driftBudgetCents: 200, context: {store: 'tesco',
+      householdMembers: 4, dietaryConstraints: []}}
+  // Meaningful drift (>= half budget) resurfaces early, before 28 days.
+  let standing = recordToleranceUse({standing: [base], kind: 'price_change',
+    now: NOW, driftCents: 120})
+  let review = standingToleranceReview({standing, now: NOW})
+  assert.equal(review.due.length, 1)
+  assert.ok(review.due[0].reasons.includes('meaningful_drift'))
+  // Near-limit twice resurfaces even under half budget in total.
+  standing = recordToleranceUse({standing: [{...base,
+    driftBudgetCents: 1000}], kind: 'price_change', now: NOW,
+    driftCents: 850})
+  standing = recordToleranceUse({standing, kind: 'price_change',
+    now: NOW, driftCents: 850})
+  // (drift also meaningful here; near-limit counted)
+  assert.equal(standing[0].nearLimitCount, 2)
+  // Pennies at 28 days fold into digest, not a prompt; hard ceiling prompts.
+  const pennies = [{...base, uses: 4, driftSinceReviewCents: 6,
+    lastUsedAt: NOW}]
+  review = standingToleranceReview({standing: pennies,
+    now: NOW + 29 * 24 * 3600e3})
+  assert.equal(review.due.length, 0)
+  assert.equal(review.digest.length, 1)
+  assert.equal(standingToleranceReview({standing: pennies,
+    now: NOW + 57 * 24 * 3600e3}).due.length, 1)
+  // Context change resurfaces immediately.
+  review = standingToleranceReview({standing: [base], now: NOW,
+    currentContext: {store: 'aldi'}})
+  assert.equal(review.due.length, 1)
+  assert.match(review.due[0].reasons[0], /context_change:store/)
+  // Long gap since last fired resurfaces.
+  review = standingToleranceReview({standing: [{...base,
+    lastReviewedAt: NOW - 57 * 24 * 3600e3, lastUsedAt: NOW - 57 * 24 * 3600e3,
+    driftSinceReviewCents: 50}], now: NOW})
+  assert.ok(review.due[0].reasons.includes('long_gap'))
 })
 
 test('cumulative drift: small tolerated changes cannot net off past budget', () => {
@@ -128,18 +201,24 @@ test('cumulative drift: small tolerated changes cannot net off past budget', () 
   assert.match(within.slipLines[0], /line price tolerance/)
 })
 
-test('standing tolerances resurface for review after use or time', () => {
-  let standing = [{kind: 'same_pack_substitute', acceptedAt: NOW,
-    lastReviewedAt: NOW, uses: 0, lastUsedAt: null}]
-  for (let i = 0; i < 8; i++)
-    standing = recordToleranceUse({standing,
-      kind: 'same_pack_substitute', now: NOW + i})
-  assert.equal(standing[0].uses, 8)
-  const due = standingToleranceReview({standing, now: NOW})
+test('standing tolerances resurface: legacy records keep uses/time triggers', () => {
+  // Legacy standing record (no drift fields): 8 uses resurfaces.
+  const legacy = {kind: 'same_pack_substitute', acceptedAt: NOW,
+    lastReviewedAt: NOW, uses: 8, lastUsedAt: NOW}
+  const due = standingToleranceReview({standing: [legacy], now: NOW})
   assert.equal(due.due.length, 1)
   assert.deepEqual(due.due[0].actions, ['keep', 'revoke'])
-  assert.equal(standingToleranceReview({standing: [{...standing[0], uses: 1}],
+  assert.equal(standingToleranceReview({standing: [{...legacy, uses: 1}],
     now: NOW + 29 * 24 * 3600e3}).due.length, 1)
-  assert.equal(standingToleranceReview({standing: [{...standing[0], uses: 1}],
+  assert.equal(standingToleranceReview({standing: [{...legacy, uses: 1}],
     now: NOW}).due.length, 0)
+  // Drift-tracked record: uses alone with zero drift do not prompt.
+  let standing = [{kind: 'same_pack_substitute', acceptedAt: NOW,
+    lastReviewedAt: NOW, uses: 0, lastUsedAt: null,
+    driftSinceReviewCents: 0, nearLimitCount: 0, driftBudgetCents: 200}]
+  for (let i = 0; i < 8; i++)
+    standing = recordToleranceUse({standing,
+      kind: 'same_pack_substitute', now: NOW + i, driftCents: 0})
+  assert.equal(standing[0].uses, 8)
+  assert.equal(standingToleranceReview({standing, now: NOW}).due.length, 0)
 })

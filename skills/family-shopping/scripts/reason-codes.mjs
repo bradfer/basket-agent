@@ -16,6 +16,7 @@ export const REASON_CODES = Object.freeze({
   'BSK-APR-WITHIN-TOLERANCE': {group: 'approval', severity: 'info', message: 'Change is inside owner-set tolerances and stays visible on the proof slip. Basket still cannot pay.'},
   'BSK-APR-TOLERANCE-PROPOSED': {group: 'approval', severity: 'info', message: 'Basket proposed a standing tolerance from repeated owner approvals. Nothing changes unless the owner accepts; it is never silently learned.'},
   'BSK-APR-TOLERANCE-REVOKED': {group: 'approval', severity: 'info', message: 'The owner revoked a standing tolerance. That kind of change is exact again and will re-ask.'},
+  'BSK-APR-TOLERANCE-DECLINED': {group: 'approval', severity: 'info', message: 'The owner declined a proposed standing tolerance. Basket will not propose it again until the pattern materially changes.'},
   'BSK-APR-TOLERANCE-REVIEW': {group: 'approval', severity: 'info', message: 'A standing tolerance is due for owner review so it does not become invisible standing permission. Keep or revoke.'},
   'BSK-APR-DRIFT-OVER-BUDGET': {group: 'approval', severity: 'stop', message: 'Cumulative tolerated drift in this basket is over the owner budget, even if each change was small. Re-approve the basket.'},
   'BSK-EVD-PROVENANCE-OK': {group: 'evidence', severity: 'info', message: 'Every line carries fresh price provenance.'},
