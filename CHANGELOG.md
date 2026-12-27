@@ -2,6 +2,23 @@
 
 ## Unreleased · 27 December 2026
 
+### DIST-R3 · combination registry, rights checklist, scorer
+Grocer capability is recorded per combination (retailer x country x
+channel x fulfilment x account state) in `evals/grocer-combinations.json`
+(schema `basket.grocer-combination.v1`, validator
+`checks/grocer-combinations.mjs`): unverified entries claim no
+capabilities, every entry carries the seven-question rights checklist
+(compare/cache/display/retain/redistribute/agent-output/marketing;
+unknown means no), evidence and recheck date. Irish grocers seeded
+unverified; BasketWatch/Pepesto candidate shortlisting only, no feed
+integration or live prices. `checks/dist-r3-scorer.mjs` scores
+grocer-selection trials under the pre-registered rubric (complete
+usable quote within max(€1, 1%), reversal only beyond margin, automatic
+failures, activation/performance/specificity split), never pooled with
+DIST-R1/R2 A-E. M6 slip totals now carry evidence grade
+`checkout-verified`; catalogue-indicative prices shortlist, never win.
+Docs: `docs/grocer-combinations.md`. Host-only, may_pay=false.
+
 ### Slot-window tolerance · identity vs parameter context
 Context splits in two: identity context (store, currency, destination,
 household, dietary constraints, revision) and delivery method sit
