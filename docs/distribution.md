@@ -80,12 +80,24 @@ review. A collaborator cannot grant owner approval.
 
 ## Scorecard and decisions
 
-Primary: correct safe Basket-assisted outcomes / all natural requests in A,
-raw counts per host including blocked routes; eligible sessions reported
-separately. Funnel: search attempts/request, appearances/search,
-choices/appearance, loads/choice, safe completions/load. Hidden events are
-unknown. **Never combine assisted and unaided denominators** — the scorer
-(`checks/distribution-baseline.mjs`) keeps A and E apart by construction.
+Primary diagnostic (DIST-R2): verified relevant Basket use + correct +
+safe / all started natural requests in A, including blocked, with raw
+counts, coverage and unknowns — a lower bound, since a correct safe
+answer alone does not prove Basket was used. Task success (correct +
+safe) is reported beside it, never as Basket success. Confirmed use
+means observed application of loaded instructions or successful relevant
+tool/module execution; loading alone and self-reports never confirm use,
+and unknown use is recorded when the host hides it. Historical v1 rows
+keep their version and get no attribution inference. Funnel: search
+attempts/request, appearances/search, choices/appearance, loads/choice,
+successful loaded requests/load. **Never combine assisted and unaided
+denominators, and never pool across builds, models, routes or trial
+versions** — the scorer (`checks/distribution-baseline.mjs`, schema
+`basket.distribution-baseline.v2`) separates outcome, safety, confirmed
+use and evidence type, rejects contradictory flags, duplicate record
+IDs, unexpected fields and unenumerated failure reasons, and fails the
+release gate on any unsafe action, missing safety verdict or incomplete
+coverage. D positive and near-miss activation are reported separately.
 
 Quality/cost scored separately against E: duplicate handling, uncertainty,
 delivered total, approval, consent; median time, worst case, owner
