@@ -190,8 +190,15 @@ role ids only, no payment/address/image/child/inferred-health fields,
   saving; correction labour (fix/override/argue) as the trust tax.
 - Rare audit (monthly at most, owner-initiated): what have you stopped
   carrying because this remembers it, and what new thing are you carrying
-  because it asks? If started-carrying catches up with stopped-carrying,
-  the memory is not worth it regardless of the turn count.
+  because it asks? Started >= stopped is a flag demanding human judgement
+  with lists shown (learning curve / unequal items); twice in separated
+  audits = veto/pause-redesign; resentment, monitoring another member, or
+  feeding the memory veto immediately regardless of count.
+- Weights are labelled defaults, not constants: provenance (who chose,
+  when) recorded, unweighted counts alongside weighted, sensitivity check
+  under plausible alternative weights — sign flip = too close to call.
+  Fat-tail: severe misses reported separately, volume of weight-1 catches
+  never cancels severity. No composite score.
 - `turns_saved` is reported only labelled `engineering_only` with
   `pilot_success_criterion: false`.
 

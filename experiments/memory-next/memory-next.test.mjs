@@ -223,7 +223,9 @@ test('MEM-07 ledger: started carrying beats turns; rejections', () => {
     started_carrying: ['checking prompts', 'fixing stock']}],
     {turnsSaved: 999})
   assert.equal(s.carrying.verdict,
-    'started_carrying_not_worth_it_regardless_of_turns')
+    'flag_human_judgement_required_lists_shown')
+  assert.deepEqual(s.carrying.started_list,
+    ['checking prompts', 'fixing stock'])
   for (const e of [
     {type: 'capture_labour', person: 'a', mode: 'per_item', items: 1,
      turns: 1, payment: 'x'},
@@ -239,4 +241,34 @@ test('MEM-07 ledger: started carrying beats turns; rejections', () => {
   l.record({type: 'interruption', timing: 'evening', bearer: 'parent_a'})
   assert.equal(l.summarise().weighted_interruptions, 2)
   assert.equal(l.may_pay, false)
+})
+
+test('MEM-08 ledger fixes: provenance, sensitivity, fat-tail, vetoes', () => {
+  const base = syntheticLedgerExample()
+  assert.equal(base.weights.provenance.chosen_by, 'basket_default')
+  assert.equal(base.unweighted.catches, 2)
+  assert.equal(base.unweighted.interruptions, 2)
+  // Sensitivity flip -> too close
+  const flip = summariseLedger([
+    {type:'consequential_catch',kind:'other',weight:2,prevented:'x',person:'a'},
+    {type:'interruption',timing:'cooking',bearer:'a'}])
+  assert.equal(flip.sensitivity.verdict,'too_close_to_call_on_these_weights')
+  // Fat tail: severe miss not offset by many weight-1
+  const fat = summariseLedger([
+    ...Array.from({length:10},()=>({type:'consequential_catch',kind:'wasted_duplicate',weight:1,prevented:'dup',person:'a'})),
+    {type:'omission_sample',sampled_at:'x',missed:['severe derailed dinner'],should_have_surfaced:['dinner'],owner_confirmed:true}])
+  assert.equal(fat.fat_tail.verdict,'severe_miss_present_not_offset_by_volume')
+  assert.equal(fat.fat_tail.volume_cancels_severity,false)
+  // Immediate veto + twice flag
+  const imm = summariseLedger([{type:'carrying_audit',at:'x',stopped_carrying:['a','b','c'],started_carrying:['resentment at prompts']}])
+  assert.match(imm.carrying.verdict,/immediate_veto/)
+  const twice = summariseLedger([
+    {type:'carrying_audit',at:'1',stopped_carrying:['a'],started_carrying:['x']},
+    {type:'carrying_audit',at:'2',stopped_carrying:['a'],started_carrying:['y']}])
+  assert.equal(twice.carrying.verdict,'veto_flagged_twice_pause_and_redesign')
+  // Custom weights provenance
+  const custom = summariseLedger([{type:'interruption',timing:'weekend_morning',bearer:'a'}],
+    {weights:{timing:{weekend_morning:3},provenance:{chosen_by:'owner',chosen_at:'2027-01-01'}}})
+  assert.equal(custom.weighted_interruptions,3)
+  assert.equal(custom.weights.provenance.chosen_by,'owner')
 })
