@@ -6,6 +6,14 @@ export const LEDGER_SCHEMA = 'basket.memory-ledger.v1'
 export const TIMING_WEIGHTS = Object.freeze({
   cooking: 3, work: 2, evening: 2, weekend_morning: 1, other: 1,
 })
+// Weights are labelled defaults, not constants. Provenance names who
+// chose them and when; unweighted counts always ride alongside.
+export const DEFAULT_WEIGHTS = Object.freeze({
+  timing: TIMING_WEIGHTS,
+  provenance: Object.freeze({chosen_by: 'basket_default',
+    chosen_at: '2026-12-28', label: 'labelled_default_not_constant'}),
+})
+const IMMEDIATE_VETO = /resentment|monitoring|feed(ing)? (the )?memory/i
 const KINDS = {
   consequential_catch: ['kind', 'weight', 'prevented', 'evidence', 'person'],
   omission_sample: ['sampled_at', 'missed', 'should_have_surfaced',
@@ -81,7 +89,13 @@ export function createLedger() {
     summarise: (opts = {}) => summariseLedger(events, opts),
   }
 }
-export function summariseLedger(events, {turnsSaved = null} = {}) {
+export function summariseLedger(events, {turnsSaved = null,
+  weights = DEFAULT_WEIGHTS} = {}) {
+  const timingW = {...TIMING_WEIGHTS, ...(weights.timing || {})}
+  for (const [k, v] of Object.entries(timingW)) num(v, 0.5, 5, `weight_${k}`)
+  const provenance = weights.provenance ||
+    {chosen_by: 'unspecified', chosen_at: null,
+     label: 'labelled_default_not_constant'}
   const ev = events.map(validateLedgerEvent)
   const by = t => ev.filter(e => e.type === t)
   const catches = by('consequential_catch')
@@ -92,7 +106,7 @@ export function summariseLedger(events, {turnsSaved = null} = {}) {
     (s, e) => s + e.should_have_surfaced.length, 0)
   const interruptions = by('interruption')
   const weightedInterruptions = interruptions.reduce(
-    (s, e) => s + TIMING_WEIGHTS[e.timing], 0)
+    (s, e) => s + timingW[e.timing], 0)
   const capture = {}, benefit = {}, correction = {}
   for (const e of by('capture_labour'))
     capture[e.person] = (capture[e.person] || 0) + e.turns
@@ -115,19 +129,65 @@ export function summariseLedger(events, {turnsSaved = null} = {}) {
   const transferFlag = people.some(p =>
     totalCapture > 0 && (capture[p] || 0) / totalCapture > 0.6 &&
     totalBenefit > 0 && (benefit[p] || 0) / totalBenefit < 0.4)
+  // Fat tail: severity cannot be volume-cancelled. A weight-3 failure
+  // (missed consequential item in omission sample, owner-confirmed)
+  // or weight-3 catch asymmetry is reported separately; many weight-1
+  // catches never offset a severe miss.
+  const severeMisses = omissions.reduce((n, e) =>
+    n + e.missed.filter(m => /severe|derailed|stockout/i.test(String(m))).length, 0)
+  const fatTail = {
+    severe_misses: severeMisses,
+    weight3_catches: catches.filter(e => e.weight === 3).length,
+    weight1_catches: catches.filter(e => e.weight === 1).length,
+    volume_cancels_severity: false,
+    verdict: severeMisses > 0
+      ? 'severe_miss_present_not_offset_by_volume' : 'no_severe_miss',
+  }
+  // Sensitivity: if weighted benefit-vs-interruption sign flips under
+  // plausible alternative timing weights, too close to call.
+  const altSets = [
+    {cooking: 2, work: 1, evening: 1, weekend_morning: 1, other: 1},
+    {cooking: 5, work: 3, evening: 3, weekend_morning: 0.5, other: 1},
+    {cooking: 1, work: 1, evening: 1, weekend_morning: 2, other: 1},
+  ]
+  const net = w => weightedCatches -
+    interruptions.reduce((sum, e) => sum + w[e.timing], 0)
+  const nets = [net(timingW), ...altSets.map(net)]
+  const sensitivity = {
+    nets_under_plausible_weights: nets,
+    verdict: nets.some(n => n > 0) && nets.some(n => n < 0)
+      ? 'too_close_to_call_on_these_weights' : 'stable_under_plausible_weights',
+  }
   const audits = by('carrying_audit')
   const last = audits[audits.length - 1] || null
+  const flag = a => a && a.started_carrying.length >= a.stopped_carrying.length
+    && a.started_carrying.length > 0
+  const immediate = last ? last.started_carrying.filter(
+    x => IMMEDIATE_VETO.test(String(x))) : []
+  const consecutiveFlags = audits.length >= 2 &&
+    flag(audits[audits.length - 1]) && flag(audits[audits.length - 2])
   const carrying = last ? {
     stopped: last.stopped_carrying.length,
     started: last.started_carrying.length,
-    verdict: last.started_carrying.length >= last.stopped_carrying.length
-      && last.started_carrying.length > 0
-      ? 'started_carrying_not_worth_it_regardless_of_turns'
-      : 'stopped_carrying_ahead',
+    stopped_list: [...last.stopped_carrying],
+    started_list: [...last.started_carrying],
+    immediate_veto_items: immediate,
+    verdict: immediate.length
+      ? 'immediate_veto_resentment_monitoring_or_feeding_memory'
+      : consecutiveFlags
+        ? 'veto_flagged_twice_pause_and_redesign'
+        : flag(last)
+          ? 'flag_human_judgement_required_lists_shown'
+          : 'stopped_carrying_ahead',
   } : null
   return {
     schema: LEDGER_SCHEMA, may_pay: false,
     weighted_catches: weightedCatches, catches: catches.length,
+    unweighted: {catches: catches.length,
+      interruptions: interruptions.length,
+      correction_turns: Object.values(correction).reduce((a, v) => a + v, 0)},
+    weights: {timing: timingW, provenance},
+    fat_tail: fatTail, sensitivity,
     omission: {samples: omissions.length, missed,
       should_have_surfaced: should,
       rate: should ? missed / should : null},
