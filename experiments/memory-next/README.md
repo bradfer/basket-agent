@@ -1,4 +1,4 @@
-# Household memory next · MEM-02–06 · 28 December 2026
+# Household memory next · MEM-02–07 · 28 December 2026
 
 Lab prototype only, outside the distributed package (`package.json` files
 unchanged). Synthetic data only. No merge, release, marketplace edit,
@@ -167,3 +167,35 @@ exist, or one bundled capture per shop, with the grouped review as the
 only question. Do not promote history prompts yet. Next decision: approve
 this direction for a design-partner pilot design, or revise capture UX
 first. No production promotion from this lab result.
+
+## MEM-07 · Memory ledger (`ledger.mjs`)
+
+Turns saved is demoted to an engineering metric for comparing capture
+designs — never the objective or a pilot success criterion. Turns are
+unequal (timing, bearer, content) and the valuable outcome, stopping
+carrying something in your head, is uncounted by turns.
+
+`basket.memory-ledger.v1`, append-only synthetic/trial events, owner-supplied
+role ids only, no payment/address/image/child/inferred-health fields,
+`may_pay=false`, and deliberately **no single composite score**:
+
+- Benefit: consequential catches (owner-rated weight 1–3: derailed dinner,
+  wasted duplicate, stockout that mattered) and an occasional owner-confirmed
+  omission sample — what the memory did not bring back that it should have.
+- Cost: interruptions weighted by timing (cooking 3, work/evening 2,
+  weekend morning/other 1) and bearer; capture labour by person and mode
+  (free existing / bundled / per-item) set against benefit by person, with a
+  transfer flag when one person bears most capture while benefit lands
+  elsewhere — a household saving bought by one person is a transfer, not a
+  saving; correction labour (fix/override/argue) as the trust tax.
+- Rare audit (monthly at most, owner-initiated): what have you stopped
+  carrying because this remembers it, and what new thing are you carrying
+  because it asks? If started-carrying catches up with stopped-carrying,
+  the memory is not worth it regardless of the turn count.
+- `turns_saved` is reported only labelled `engineering_only` with
+  `pilot_success_criterion: false`.
+
+Pilot gate: no design-partner pilot success claim on turns alone; the
+ledger is reviewed with the owner, transfer and started-carrying checked.
+Synthetic example in `syntheticLedgerExample()` (tested): weighted catches
+4, weighted interruptions 4, omission rate 0.5, transfer flag true.

@@ -197,3 +197,46 @@ test('grouped review: stale evidence alone cannot skip; owner confirm now can, c
   assert.equal(excl.excluded[0].reason, 'excluded_never_buy')
   assert.ok(!existsSync(join(dir(), 'pack.json')))
 })
+
+import {createLedger, summariseLedger, validateLedgerEvent,
+  syntheticLedgerExample} from './ledger.mjs'
+
+test('MEM-07 ledger: weighted catches, timing, transfer, carrying', () => {
+  const s = syntheticLedgerExample()
+  assert.equal(s.schema, 'basket.memory-ledger.v1')
+  assert.equal(s.may_pay, false)
+  assert.equal(s.weighted_catches, 4)
+  assert.equal(s.weighted_interruptions, 4) // cooking 3 + weekend 1
+  assert.equal(s.omission.rate, 0.5)
+  assert.equal(s.transfer_flag, true) // parent_a captures, parent_b benefits
+  assert.equal(s.correction_turns, 2)
+  assert.equal(s.carrying.verdict, 'stopped_carrying_ahead')
+  assert.deepEqual(s.turns_saved,
+    {value: 170, label: 'engineering_only', pilot_success_criterion: false})
+  assert.equal('score' in s, false)
+  assert.equal('composite' in s, false)
+})
+
+test('MEM-07 ledger: started carrying beats turns; rejections', () => {
+  const s = summariseLedger([{type: 'carrying_audit', at: 'x',
+    stopped_carrying: ['olive oil'],
+    started_carrying: ['checking prompts', 'fixing stock']}],
+    {turnsSaved: 999})
+  assert.equal(s.carrying.verdict,
+    'started_carrying_not_worth_it_regardless_of_turns')
+  for (const e of [
+    {type: 'capture_labour', person: 'a', mode: 'per_item', items: 1,
+     turns: 1, payment: 'x'},
+    {type: 'interruption', timing: 'cooking', bearer: 'a',
+     inferred_health: true},
+    {type: 'consequential_catch', kind: 'other', weight: 9,
+     prevented: 'x', person: 'a'},
+    {type: 'unknown'},
+    {type: 'capture_labour', person: 'a b', mode: 'bundled', items: 1,
+     turns: 1},
+  ]) assert.throws(() => validateLedgerEvent(e), /invalid_ledger_event/)
+  const l = createLedger()
+  l.record({type: 'interruption', timing: 'evening', bearer: 'parent_a'})
+  assert.equal(l.summarise().weighted_interruptions, 2)
+  assert.equal(l.may_pay, false)
+})
