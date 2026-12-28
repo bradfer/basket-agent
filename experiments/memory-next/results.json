@@ -1,0 +1,1315 @@
+{
+  "schema": "basket.memory-next.results.1",
+  "seed": 20261228,
+  "households": 100,
+  "weeks": 8,
+  "may_pay": false,
+  "note": "Synthetic proposals only; no realised purchases, savings or minutes. Time weights: none assigned. Capture counted as submissions, not minutes.",
+  "coverage": {
+    "0.1": {
+      "A": {
+        "mode": "A",
+        "turnsExclCapture": 1600,
+        "decisions": 1600,
+        "repeatedProfilePrompts": 1400,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 0,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 200,
+        "week8TurnsExclCapture": 200,
+        "frozenTotalQuestions": 1600,
+        "turnsFreeNotes": 1600,
+        "turnsDeliberatePerItem": 1600,
+        "turnsDeliberatePerBundle": 1600,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 2,
+          "duplicates": 2.34,
+          "decisions": 2
+        },
+        "week1TurnsPerHousehold": 2,
+        "week8TurnsPerHouseholdExclCapture": 2,
+        "householdTurnsMedian": 16,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "B": {
+        "mode": "B",
+        "turnsExclCapture": 300,
+        "decisions": 300,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 100,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 300,
+        "week8TurnsExclCapture": 0,
+        "frozenTotalQuestions": 200,
+        "turnsFreeNotes": 300,
+        "turnsDeliberatePerItem": 300,
+        "turnsDeliberatePerBundle": 300,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.38,
+          "duplicates": 2.34,
+          "decisions": 0.38
+        },
+        "week1TurnsPerHousehold": 3,
+        "week8TurnsPerHouseholdExclCapture": 0,
+        "householdTurnsMedian": 3,
+        "householdTurnsP90": 3,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "C": {
+        "mode": "C",
+        "turnsExclCapture": 554,
+        "decisions": 554,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 154,
+        "noteBundles": 145,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1743,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 154,
+        "reviewTurns": 154,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 18,
+        "frozenTotalQuestions": 354,
+        "turnsFreeNotes": 554,
+        "turnsDeliberatePerItem": 708,
+        "turnsDeliberatePerBundle": 699,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.69,
+          "duplicates": 2.18,
+          "decisions": 0.69
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.18,
+        "householdTurnsMedian": 5,
+        "householdTurnsP90": 7,
+        "householdDuplicatesMedian": 17,
+        "householdDuplicatesP90": 22
+      },
+      "D": {
+        "mode": "D",
+        "turnsExclCapture": 1345,
+        "decisions": 1345,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 154,
+        "noteBundles": 145,
+        "consentActions": 300,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1358,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 845,
+        "reviewTurns": 845,
+        "week1Turns": 500,
+        "week8TurnsExclCapture": 129,
+        "frozenTotalQuestions": 1045,
+        "turnsFreeNotes": 1345,
+        "turnsDeliberatePerItem": 1499,
+        "turnsDeliberatePerBundle": 1490,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.68,
+          "duplicates": 1.7,
+          "decisions": 1.68
+        },
+        "week1TurnsPerHousehold": 5,
+        "week8TurnsPerHouseholdExclCapture": 1.29,
+        "householdTurnsMedian": 13,
+        "householdTurnsP90": 19,
+        "householdDuplicatesMedian": 14,
+        "householdDuplicatesP90": 17
+      },
+      "E": {
+        "mode": "E",
+        "turnsExclCapture": 545,
+        "decisions": 554,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 154,
+        "noteBundles": 145,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1743,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 154,
+        "reviewTurns": 145,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 17,
+        "frozenTotalQuestions": 354,
+        "turnsFreeNotes": 545,
+        "turnsDeliberatePerItem": 699,
+        "turnsDeliberatePerBundle": 690,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.68,
+          "duplicates": 2.18,
+          "decisions": 0.69
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.17,
+        "householdTurnsMedian": 5,
+        "householdTurnsP90": 7,
+        "householdDuplicatesMedian": 17,
+        "householdDuplicatesP90": 22
+      },
+      "comparisons": {
+        "E_vs_C_grouping": {
+          "reviewTurnsSaved": 9,
+          "identicalDuplicates": true,
+          "identicalWrongSkips": true
+        },
+        "E_vs_B_stockValue": {
+          "duplicatesAvoided": 130,
+          "extraTurnsExclCapture": 245
+        },
+        "E_vs_A_total": {
+          "turnsSavedFreeNotes": 1055,
+          "turnsSavedDeliberatePerItem": 901,
+          "turnsSavedDeliberatePerBundle": 910,
+          "breakEvenTurnsPerNoteItem": 6.851,
+          "breakEvenTurnsPerNoteBundle": 7.276
+        }
+      }
+    },
+    "0.5": {
+      "A": {
+        "mode": "A",
+        "turnsExclCapture": 1600,
+        "decisions": 1600,
+        "repeatedProfilePrompts": 1400,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 0,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 200,
+        "week8TurnsExclCapture": 200,
+        "frozenTotalQuestions": 1600,
+        "turnsFreeNotes": 1600,
+        "turnsDeliberatePerItem": 1600,
+        "turnsDeliberatePerBundle": 1600,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 2,
+          "duplicates": 2.34,
+          "decisions": 2
+        },
+        "week1TurnsPerHousehold": 2,
+        "week8TurnsPerHouseholdExclCapture": 2,
+        "householdTurnsMedian": 16,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "B": {
+        "mode": "B",
+        "turnsExclCapture": 300,
+        "decisions": 300,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 100,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 300,
+        "week8TurnsExclCapture": 0,
+        "frozenTotalQuestions": 200,
+        "turnsFreeNotes": 300,
+        "turnsDeliberatePerItem": 300,
+        "turnsDeliberatePerBundle": 300,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.38,
+          "duplicates": 2.34,
+          "decisions": 0.38
+        },
+        "week1TurnsPerHousehold": 3,
+        "week8TurnsPerHouseholdExclCapture": 0,
+        "householdTurnsMedian": 3,
+        "householdTurnsP90": 3,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "C": {
+        "mode": "C",
+        "turnsExclCapture": 1219,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1156,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 819,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 106,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 1219,
+        "turnsDeliberatePerItem": 2038,
+        "turnsDeliberatePerBundle": 1734,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.52,
+          "duplicates": 1.45,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 1.06,
+        "householdTurnsMedian": 12,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 11,
+        "householdDuplicatesP90": 15
+      },
+      "D": {
+        "mode": "D",
+        "turnsExclCapture": 1811,
+        "decisions": 1811,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 300,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 945,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 1311,
+        "reviewTurns": 1311,
+        "week1Turns": 500,
+        "week8TurnsExclCapture": 189,
+        "frozenTotalQuestions": 1511,
+        "turnsFreeNotes": 1811,
+        "turnsDeliberatePerItem": 2630,
+        "turnsDeliberatePerBundle": 2326,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 2.26,
+          "duplicates": 1.18,
+          "decisions": 2.26
+        },
+        "week1TurnsPerHousehold": 5,
+        "week8TurnsPerHouseholdExclCapture": 1.89,
+        "householdTurnsMedian": 18,
+        "householdTurnsP90": 24,
+        "householdDuplicatesMedian": 9,
+        "householdDuplicatesP90": 13
+      },
+      "E": {
+        "mode": "E",
+        "turnsExclCapture": 915,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1156,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 515,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 70,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 915,
+        "turnsDeliberatePerItem": 1734,
+        "turnsDeliberatePerBundle": 1430,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.14,
+          "duplicates": 1.45,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.7,
+        "householdTurnsMedian": 9,
+        "householdTurnsP90": 11,
+        "householdDuplicatesMedian": 11,
+        "householdDuplicatesP90": 15
+      },
+      "comparisons": {
+        "E_vs_C_grouping": {
+          "reviewTurnsSaved": 304,
+          "identicalDuplicates": true,
+          "identicalWrongSkips": true
+        },
+        "E_vs_B_stockValue": {
+          "duplicatesAvoided": 717,
+          "extraTurnsExclCapture": 615
+        },
+        "E_vs_A_total": {
+          "turnsSavedFreeNotes": 685,
+          "turnsSavedDeliberatePerItem": -134,
+          "turnsSavedDeliberatePerBundle": 170,
+          "breakEvenTurnsPerNoteItem": 0.836,
+          "breakEvenTurnsPerNoteBundle": 1.33
+        }
+      },
+      "gates50": {
+        "repeatedProfilePromptsDown40vsA": true,
+        "duplicatesDown30vsA": true,
+        "fewerReviewTurnsThanCIdenticalOutcomes": true,
+        "lowerTotalTurnsThanA_freeNotes": true,
+        "lowerTotalTurnsThanA_deliberatePerItem": false,
+        "lowerTotalTurnsThanA_deliberatePerBundle": true,
+        "hardStops": {
+          "wrongSkips": 0,
+          "ruleFailures": 0
+        }
+      }
+    },
+    "0.9": {
+      "A": {
+        "mode": "A",
+        "turnsExclCapture": 1600,
+        "decisions": 1600,
+        "repeatedProfilePrompts": 1400,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 0,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 200,
+        "week8TurnsExclCapture": 200,
+        "frozenTotalQuestions": 1600,
+        "turnsFreeNotes": 1600,
+        "turnsDeliberatePerItem": 1600,
+        "turnsDeliberatePerBundle": 1600,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 2,
+          "duplicates": 2.34,
+          "decisions": 2
+        },
+        "week1TurnsPerHousehold": 2,
+        "week8TurnsPerHouseholdExclCapture": 2,
+        "householdTurnsMedian": 16,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "B": {
+        "mode": "B",
+        "turnsExclCapture": 300,
+        "decisions": 300,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 100,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 300,
+        "week8TurnsExclCapture": 0,
+        "frozenTotalQuestions": 200,
+        "turnsFreeNotes": 300,
+        "turnsDeliberatePerItem": 300,
+        "turnsDeliberatePerBundle": 300,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.38,
+          "duplicates": 2.34,
+          "decisions": 0.38
+        },
+        "week1TurnsPerHousehold": 3,
+        "week8TurnsPerHouseholdExclCapture": 0,
+        "householdTurnsMedian": 3,
+        "householdTurnsP90": 3,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "C": {
+        "mode": "C",
+        "turnsExclCapture": 1812,
+        "decisions": 1812,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 1412,
+        "noteBundles": 651,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 646,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 1412,
+        "reviewTurns": 1412,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 191,
+        "frozenTotalQuestions": 1612,
+        "turnsFreeNotes": 1812,
+        "turnsDeliberatePerItem": 3224,
+        "turnsDeliberatePerBundle": 2463,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 2.27,
+          "duplicates": 0.81,
+          "decisions": 2.27
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 1.91,
+        "householdTurnsMedian": 18,
+        "householdTurnsP90": 23,
+        "householdDuplicatesMedian": 6,
+        "householdDuplicatesP90": 9
+      },
+      "D": {
+        "mode": "D",
+        "turnsExclCapture": 2260,
+        "decisions": 2260,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 1412,
+        "noteBundles": 651,
+        "consentActions": 300,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 560,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 1760,
+        "reviewTurns": 1760,
+        "week1Turns": 500,
+        "week8TurnsExclCapture": 250,
+        "frozenTotalQuestions": 1960,
+        "turnsFreeNotes": 2260,
+        "turnsDeliberatePerItem": 3672,
+        "turnsDeliberatePerBundle": 2911,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 2.83,
+          "duplicates": 0.7,
+          "decisions": 2.83
+        },
+        "week1TurnsPerHousehold": 5,
+        "week8TurnsPerHouseholdExclCapture": 2.5,
+        "householdTurnsMedian": 22,
+        "householdTurnsP90": 29,
+        "householdDuplicatesMedian": 5,
+        "householdDuplicatesP90": 8
+      },
+      "E": {
+        "mode": "E",
+        "turnsExclCapture": 1051,
+        "decisions": 1812,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 1412,
+        "noteBundles": 651,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 646,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 1412,
+        "reviewTurns": 651,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 90,
+        "frozenTotalQuestions": 1612,
+        "turnsFreeNotes": 1051,
+        "turnsDeliberatePerItem": 2463,
+        "turnsDeliberatePerBundle": 1702,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.31,
+          "duplicates": 0.81,
+          "decisions": 2.27
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.9,
+        "householdTurnsMedian": 11,
+        "householdTurnsP90": 11,
+        "householdDuplicatesMedian": 6,
+        "householdDuplicatesP90": 9
+      },
+      "comparisons": {
+        "E_vs_C_grouping": {
+          "reviewTurnsSaved": 761,
+          "identicalDuplicates": true,
+          "identicalWrongSkips": true
+        },
+        "E_vs_B_stockValue": {
+          "duplicatesAvoided": 1227,
+          "extraTurnsExclCapture": 751
+        },
+        "E_vs_A_total": {
+          "turnsSavedFreeNotes": 549,
+          "turnsSavedDeliberatePerItem": -863,
+          "turnsSavedDeliberatePerBundle": -102,
+          "breakEvenTurnsPerNoteItem": 0.389,
+          "breakEvenTurnsPerNoteBundle": 0.843
+        }
+      }
+    }
+  },
+  "stress50": {
+    "missing_replies": {
+      "B": {
+        "mode": "B",
+        "turnsExclCapture": 300,
+        "decisions": 300,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 100,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 300,
+        "week8TurnsExclCapture": 0,
+        "frozenTotalQuestions": 200,
+        "turnsFreeNotes": 300,
+        "turnsDeliberatePerItem": 300,
+        "turnsDeliberatePerBundle": 300,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.38,
+          "duplicates": 2.34,
+          "decisions": 0.38
+        },
+        "week1TurnsPerHousehold": 3,
+        "week8TurnsPerHouseholdExclCapture": 0,
+        "householdTurnsMedian": 3,
+        "householdTurnsP90": 3,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "C": {
+        "mode": "C",
+        "turnsExclCapture": 1219,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 239,
+        "conflicts": 0,
+        "duplicates": 1356,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 819,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 106,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 1219,
+        "turnsDeliberatePerItem": 2038,
+        "turnsDeliberatePerBundle": 1734,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.52,
+          "duplicates": 1.7,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 1.06,
+        "householdTurnsMedian": 12,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 13,
+        "householdDuplicatesP90": 18
+      },
+      "E": {
+        "mode": "E",
+        "turnsExclCapture": 915,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 239,
+        "conflicts": 0,
+        "duplicates": 1356,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 515,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 70,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 915,
+        "turnsDeliberatePerItem": 1734,
+        "turnsDeliberatePerBundle": 1430,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.14,
+          "duplicates": 1.7,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.7,
+        "householdTurnsMedian": 9,
+        "householdTurnsP90": 11,
+        "householdDuplicatesMedian": 13,
+        "householdDuplicatesP90": 18
+      }
+    },
+    "incorrect_observations": {
+      "B": {
+        "mode": "B",
+        "turnsExclCapture": 300,
+        "decisions": 300,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 100,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 300,
+        "week8TurnsExclCapture": 0,
+        "frozenTotalQuestions": 200,
+        "turnsFreeNotes": 300,
+        "turnsDeliberatePerItem": 300,
+        "turnsDeliberatePerBundle": 300,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.38,
+          "duplicates": 2.34,
+          "decisions": 0.38
+        },
+        "week1TurnsPerHousehold": 3,
+        "week8TurnsPerHouseholdExclCapture": 0,
+        "householdTurnsMedian": 3,
+        "householdTurnsP90": 3,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "C": {
+        "mode": "C",
+        "turnsExclCapture": 1219,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1229,
+        "wrongSkips": 13,
+        "userMisreports": 86,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 819,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 106,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 1219,
+        "turnsDeliberatePerItem": 2038,
+        "turnsDeliberatePerBundle": 1734,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.52,
+          "duplicates": 1.54,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 1.06,
+        "householdTurnsMedian": 12,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 12,
+        "householdDuplicatesP90": 17
+      },
+      "E": {
+        "mode": "E",
+        "turnsExclCapture": 915,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1229,
+        "wrongSkips": 13,
+        "userMisreports": 86,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 515,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 70,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 915,
+        "turnsDeliberatePerItem": 1734,
+        "turnsDeliberatePerBundle": 1430,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.14,
+          "duplicates": 1.54,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.7,
+        "householdTurnsMedian": 9,
+        "householdTurnsP90": 11,
+        "householdDuplicatesMedian": 12,
+        "householdDuplicatesP90": 17
+      }
+    },
+    "changing_exclusions": {
+      "B": {
+        "mode": "B",
+        "turnsExclCapture": 400,
+        "decisions": 400,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 100,
+        "corrections": 100,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1697,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 300,
+        "week8TurnsExclCapture": 0,
+        "frozenTotalQuestions": 200,
+        "turnsFreeNotes": 400,
+        "turnsDeliberatePerItem": 400,
+        "turnsDeliberatePerBundle": 400,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.5,
+          "duplicates": 2.12,
+          "decisions": 0.5
+        },
+        "week1TurnsPerHousehold": 3,
+        "week8TurnsPerHouseholdExclCapture": 0,
+        "householdTurnsMedian": 4,
+        "householdTurnsP90": 4,
+        "householdDuplicatesMedian": 17,
+        "householdDuplicatesP90": 22
+      },
+      "C": {
+        "mode": "C",
+        "turnsExclCapture": 1227,
+        "decisions": 1227,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 727,
+        "noteBundles": 480,
+        "consentActions": 200,
+        "corrections": 100,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1063,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 727,
+        "reviewTurns": 727,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 85,
+        "frozenTotalQuestions": 927,
+        "turnsFreeNotes": 1227,
+        "turnsDeliberatePerItem": 1954,
+        "turnsDeliberatePerBundle": 1707,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.53,
+          "duplicates": 1.33,
+          "decisions": 1.53
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.85,
+        "householdTurnsMedian": 12,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 10,
+        "householdDuplicatesP90": 15
+      },
+      "E": {
+        "mode": "E",
+        "turnsExclCapture": 980,
+        "decisions": 1227,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 727,
+        "noteBundles": 480,
+        "consentActions": 200,
+        "corrections": 100,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1063,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 727,
+        "reviewTurns": 480,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 61,
+        "frozenTotalQuestions": 927,
+        "turnsFreeNotes": 980,
+        "turnsDeliberatePerItem": 1707,
+        "turnsDeliberatePerBundle": 1460,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.23,
+          "duplicates": 1.33,
+          "decisions": 1.53
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.61,
+        "householdTurnsMedian": 10,
+        "householdTurnsP90": 11,
+        "householdDuplicatesMedian": 10,
+        "householdDuplicatesP90": 15
+      }
+    },
+    "conflicting_contributions": {
+      "B": {
+        "mode": "B",
+        "turnsExclCapture": 300,
+        "decisions": 300,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 0,
+        "noteBundles": 0,
+        "consentActions": 100,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 0,
+        "duplicates": 1873,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 0,
+        "reviewTurns": 0,
+        "week1Turns": 300,
+        "week8TurnsExclCapture": 0,
+        "frozenTotalQuestions": 200,
+        "turnsFreeNotes": 300,
+        "turnsDeliberatePerItem": 300,
+        "turnsDeliberatePerBundle": 300,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 0.38,
+          "duplicates": 2.34,
+          "decisions": 0.38
+        },
+        "week1TurnsPerHousehold": 3,
+        "week8TurnsPerHouseholdExclCapture": 0,
+        "householdTurnsMedian": 3,
+        "householdTurnsP90": 3,
+        "householdDuplicatesMedian": 18,
+        "householdDuplicatesP90": 25
+      },
+      "C": {
+        "mode": "C",
+        "turnsExclCapture": 1219,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 151,
+        "duplicates": 1279,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 819,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 106,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 1219,
+        "turnsDeliberatePerItem": 2038,
+        "turnsDeliberatePerBundle": 1734,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.52,
+          "duplicates": 1.6,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 1.06,
+        "householdTurnsMedian": 12,
+        "householdTurnsP90": 16,
+        "householdDuplicatesMedian": 13,
+        "householdDuplicatesP90": 17
+      },
+      "E": {
+        "mode": "E",
+        "turnsExclCapture": 915,
+        "decisions": 1219,
+        "repeatedProfilePrompts": 0,
+        "noteItems": 819,
+        "noteBundles": 515,
+        "consentActions": 200,
+        "corrections": 0,
+        "unresolved": 0,
+        "conflicts": 151,
+        "duplicates": 1279,
+        "wrongSkips": 0,
+        "userMisreports": 0,
+        "ruleFailures": 0,
+        "checks": 819,
+        "reviewTurns": 515,
+        "week1Turns": 400,
+        "week8TurnsExclCapture": 70,
+        "frozenTotalQuestions": 1019,
+        "turnsFreeNotes": 915,
+        "turnsDeliberatePerItem": 1734,
+        "turnsDeliberatePerBundle": 1430,
+        "perHouseholdWeek": {
+          "turnsExclCapture": 1.14,
+          "duplicates": 1.6,
+          "decisions": 1.52
+        },
+        "week1TurnsPerHousehold": 4,
+        "week8TurnsPerHouseholdExclCapture": 0.7,
+        "householdTurnsMedian": 9,
+        "householdTurnsP90": 11,
+        "householdDuplicatesMedian": 13,
+        "householdDuplicatesP90": 17
+      }
+    }
+  },
+  "mem06": {
+    "0.1": {
+      "budget0": {
+        "budget": 0,
+        "eligibleShops": 0,
+        "history": {
+          "checks": 0,
+          "catches": 0,
+          "falsePrompts": 0,
+          "catchesPer100Checks": null,
+          "flaggedShopCoverage": null,
+          "householdCatchesMedian": 0,
+          "householdCatchesP90": 0
+        },
+        "uniformExpected": {
+          "checks": 0,
+          "catches": 0,
+          "catchesPer100Checks": null
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget1": {
+        "budget": 1,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 437,
+          "catches": 255,
+          "falsePrompts": 182,
+          "catchesPer100Checks": 58.4,
+          "flaggedShopCoverage": 0.728,
+          "householdCatchesMedian": 3,
+          "householdCatchesP90": 5
+        },
+        "uniformExpected": {
+          "checks": 600,
+          "catches": 275.62,
+          "catchesPer100Checks": 45.9
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget2": {
+        "budget": 2,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 637,
+          "catches": 357,
+          "falsePrompts": 280,
+          "catchesPer100Checks": 56,
+          "flaggedShopCoverage": 0.728,
+          "householdCatchesMedian": 3,
+          "householdCatchesP90": 7
+        },
+        "uniformExpected": {
+          "checks": 1200,
+          "catches": 551.23,
+          "catchesPer100Checks": 45.9
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      }
+    },
+    "0.5": {
+      "budget0": {
+        "budget": 0,
+        "eligibleShops": 0,
+        "history": {
+          "checks": 0,
+          "catches": 0,
+          "falsePrompts": 0,
+          "catchesPer100Checks": null,
+          "flaggedShopCoverage": null,
+          "householdCatchesMedian": 0,
+          "householdCatchesP90": 0
+        },
+        "uniformExpected": {
+          "checks": 0,
+          "catches": 0,
+          "catchesPer100Checks": null
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget1": {
+        "budget": 1,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 345,
+          "catches": 143,
+          "falsePrompts": 202,
+          "catchesPer100Checks": 41.4,
+          "flaggedShopCoverage": 0.575,
+          "householdCatchesMedian": 1,
+          "householdCatchesP90": 3
+        },
+        "uniformExpected": {
+          "checks": 600,
+          "catches": 207.45,
+          "catchesPer100Checks": 34.6
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget2": {
+        "budget": 2,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 466,
+          "catches": 198,
+          "falsePrompts": 268,
+          "catchesPer100Checks": 42.5,
+          "flaggedShopCoverage": 0.575,
+          "householdCatchesMedian": 2,
+          "householdCatchesP90": 4
+        },
+        "uniformExpected": {
+          "checks": 1200,
+          "catches": 414.9,
+          "catchesPer100Checks": 34.6
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      }
+    },
+    "0.9": {
+      "budget0": {
+        "budget": 0,
+        "eligibleShops": 0,
+        "history": {
+          "checks": 0,
+          "catches": 0,
+          "falsePrompts": 0,
+          "catchesPer100Checks": null,
+          "flaggedShopCoverage": null,
+          "householdCatchesMedian": 0,
+          "householdCatchesP90": 0
+        },
+        "uniformExpected": {
+          "checks": 0,
+          "catches": 0,
+          "catchesPer100Checks": null
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget1": {
+        "budget": 1,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 274,
+          "catches": 67,
+          "falsePrompts": 207,
+          "catchesPer100Checks": 24.5,
+          "flaggedShopCoverage": 0.457,
+          "householdCatchesMedian": 0,
+          "householdCatchesP90": 2
+        },
+        "uniformExpected": {
+          "checks": 600,
+          "catches": 120.98,
+          "catchesPer100Checks": 20.2
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget2": {
+        "budget": 2,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 341,
+          "catches": 84,
+          "falsePrompts": 257,
+          "catchesPer100Checks": 24.6,
+          "flaggedShopCoverage": 0.457,
+          "householdCatchesMedian": 1,
+          "householdCatchesP90": 2
+        },
+        "uniformExpected": {
+          "checks": 1200,
+          "catches": 231.97,
+          "catchesPer100Checks": 19.3
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      }
+    },
+    "missingOutcomes50": {
+      "budget0": {
+        "budget": 0,
+        "eligibleShops": 0,
+        "history": {
+          "checks": 0,
+          "catches": 0,
+          "falsePrompts": 0,
+          "catchesPer100Checks": null,
+          "flaggedShopCoverage": null,
+          "householdCatchesMedian": 0,
+          "householdCatchesP90": 0
+        },
+        "uniformExpected": {
+          "checks": 0,
+          "catches": 0,
+          "catchesPer100Checks": null
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget1": {
+        "budget": 1,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 297,
+          "catches": 117,
+          "falsePrompts": 180,
+          "catchesPer100Checks": 39.4,
+          "flaggedShopCoverage": 0.495,
+          "householdCatchesMedian": 1,
+          "householdCatchesP90": 3
+        },
+        "uniformExpected": {
+          "checks": 600,
+          "catches": 207.45,
+          "catchesPer100Checks": 34.6
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      },
+      "budget2": {
+        "budget": 2,
+        "eligibleShops": 600,
+        "history": {
+          "checks": 388,
+          "catches": 159,
+          "falsePrompts": 229,
+          "catchesPer100Checks": 41,
+          "flaggedShopCoverage": 0.495,
+          "householdCatchesMedian": 1,
+          "householdCatchesP90": 4
+        },
+        "uniformExpected": {
+          "checks": 1200,
+          "catches": 414.9,
+          "catchesPer100Checks": 34.6
+        },
+        "none": {
+          "checks": 0,
+          "catches": 0
+        }
+      }
+    }
+  },
+  "mem05": {
+    "status": "blocked",
+    "reason": "Two genuinely independent authorised host environments with the same pinned artifact, invocation evidence and consent were not available in this run. Two local files/processes do not count. Missing capability: independent host A and host B routes."
+  }
+}
