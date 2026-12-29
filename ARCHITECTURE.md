@@ -2,6 +2,12 @@
 
 One page: what is canonical, what is experiment, what is research.
 If two surfaces disagree, the higher tier wins and the lower is a bug.
+Full handover, expected outcomes and graduation criteria:
+[docs/handover-core-vs-experiments.md](docs/handover-core-vs-experiments.md)
+
+Outcome: Basket helps families delegate the weekly shop to an AI
+agent without giving up control — less mental load, fewer duplicates
+and wasted trips, important decisions stay with you.
 
 ## Product (canonical, shipped in the npm package)
 
@@ -23,21 +29,45 @@ If two surfaces disagree, the higher tier wins and the lower is a bug.
   generated public card (from `checks/capability-card.mjs`);
   `checks/proof.json` = generated proof counts
   (`checks/update-proof.mjs`, never hand-typed).
+- Maturity, honestly: implemented, callable, tested on synthetic data.
+  Not yet validated across independent hosts or demonstrated
+  household value. That evidence gap is the next product work.
 
-## Experiment (on main, excluded from the package, review-dated)
+Core non-negotiables: never orders or pays; no live prices/stock;
+no allergen-safety claim; silence never authorises; unknown stays
+unknown; consent before save; authority never imports.
 
-- `experiments/first-run/` — 60-second first run + holds. Review: 31 Jan 2027.
-- `experiments/memory-next/` — memory ledger/meta-weights. Review: 31 Jan 2027.
-- `experiments/memory/` — earlier synthetic memory study. Review: 31 Jan 2027;
-  archive if memory-next supersedes it.
-Experiments are synthetic-only, `may_pay=false`, and must be promoted
-into Product with tests or archived at review — not accumulated.
+## Experiment (excluded from package, review-dated, synthetic only)
+
+Each experiment answers one question. Graduation into Product needs
+all of: real-household or independent-host evidence for its stated
+outcome (who carried the work counted), core entry point with types/
+errors/tests/docs/card, consent/privacy/security review for any
+persistence, and Bradley's explicit promote decision at review date
+— promote, extend once with reason, or archive. No accumulation.
+
+- `experiments/first-run/` — 60-second first run + holds. Outcome:
+  value without login, protected choices honoured, missed staples not
+  increased. Review: 31 Jan 2027.
+- `experiments/memory-next/` — household memory + ledger/meta-weights.
+  Outcome: profile-only default, opportunistic grouped stock, no
+  deliberate per-item capture, no transfer of labour. Two-host
+  transfer still unproven. Review: 31 Jan 2027.
+- `experiments/memory/` — earlier synthetic memory study. Review:
+  31 Jan 2027; archive if memory-next supersedes it.
+- Failure/unsuccessful-outcomes simulation — outcome: one grouped
+  exception when a shop goes wrong, correction without carrying
+  labour, no live retailer/refund claim until pilot evidence.
+- Discovery DISC-03–05 — not built; holds proven first, permitted
+  data only. Validation PR #22 — rebase/rerun or close, do not rot.
 
 ## Research (not product, no claims)
 
 - `research/wallet.mjs`, `distribution.mjs`, `evals/` datasets and
   scorers, `docs/distribution.md`, `docs/grocer-combinations.md`.
   Findings inform decisions; nothing here is a shipped capability.
+  Discovery is not activation; unverified retailer combination means
+  no capability claim; rights unknown means no.
 
 ## Decisions
 
