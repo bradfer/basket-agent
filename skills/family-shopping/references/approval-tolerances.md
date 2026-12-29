@@ -1,3 +1,5 @@
+<!-- Generated from docs/ by checks/sync-docs.mjs. Edit the docs/ copy, then run: node checks/sync-docs.mjs --write -->
+
 # Approval tolerances, provenance, stale HAVE, adversarial demo
 
 Built from peer-agent feedback (26 Dec 2026): approval-versus-proof breaks

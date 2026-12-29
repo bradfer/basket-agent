@@ -1,3 +1,5 @@
+<!-- Generated from docs/ by checks/sync-docs.mjs. Edit the docs/ copy, then run: node checks/sync-docs.mjs --write -->
+
 # Basket modules — plug in the rules, keep the judgement
 
 **Add tested weekly-shop rules to the agent you already use** (Muse, Claude, ChatGPT, Instinct, any host). Default: **Weekly shop: on** — the modules below are internal/customise options, not eleven choices at step one. The host supplies intelligence and infrastructure — chat, vision, voice, memory, scheduling. Basket supplies versioned, tested rules, structured household state and proof, so a family does not have to author and maintain a long instruction prompt. The family keeps the judgement and final approval. (Thesis: plug in judgement, not prompts.)
@@ -16,7 +18,7 @@ Pick the whole Weekly loop bundle, or any module à la carte. Machine-readable m
 | M4 | Use-first | Use what expires first | label/user-stated use-by | calendar prompts only, no food-safety verdict, meal-gap max 3 tap-only | use-first prompts |
 | M5 | List builder | One list from everyone | contributor requests + staples + stock | owner resolves duplicates, never-buy filter, generated list needs explicit approve | merged list |
 | M6 | Basket compare | Whole basket, not item prices | supplied quotes incl fees/discounts | withheld if <2 eligible, no live/savings claim | compared quotes |
-| M7 | Approval slip | Exact total or stop | proposed cart + total | plan hash, any change expires approval unless inside owner-set tolerances (allergen lines never), provenance slip, owner-only | approval slip |
+| M7 | Approval slip | Exact total or stop | proposed cart + total | plan hash, any change expires approval unless inside owner tolerances proposed in context (allergen lines never; cumulative drift budget; standing tolerances resurfaced), provenance slip, owner-only | approval slip |
 | M8 | Receipt proof | Did we get what we approved? | receipt + approved slip | variance explained to cent or flagged | reconciliation |
 | M9 | Trace & evals | Proof it behaved | run events | redacted trace, BSK reason codes, guardrails must stay 0 | trace/eval report |
 | M10 | Household policy | Your rules, your file | owner-edited policy | versioned, owner-approved changes, exportable | policy artefact |
@@ -43,7 +45,7 @@ aggregator API is a core part of the direction — tested rules a working
 family can trust, rather than a long prompt they must maintain — but it is
 not a current capability and no allergen-safety claim is made.
 
-Approval fatigue guardrails: [approval-tolerances.md](approval-tolerances.md) — owner tolerances, provenance, stale-HAVE decay, no-login adversarial demo.
+Approval fatigue guardrails: [approval-tolerances.md](approval-tolerances.md) — in-context tolerance proposals, cumulative drift, resurfacing, provenance, stale-HAVE decay, no-login adversarial demo.
 
 ## Installed access and maturity
 
