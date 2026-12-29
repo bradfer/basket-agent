@@ -36,17 +36,31 @@ export function compareShop({ approved, shopSays = null, arrived = null } = {}) 
       uncovered.push({ key: a.key, label: a.label, reason: 'unavailable' })
       continue
     }
-    if (s?.substitutedFor || (s && (s.label !== a.label || s.size !== a.size))) {
+    const gotLine = arrived ? arr.get(a.key) : null
+    // Identity is checked on what arrived as well as what the shop says:
+    // a correct shop record does not clear a substituted arrival. A
+    // missing label/size on a line is unknown, not a substitution.
+    const identityDiffers = (line) =>
+      !!line &&
+      (!!line.substitutedFor ||
+        (line.label !== undefined && line.label !== a.label) ||
+        (line.size !== undefined && line.size !== a.size))
+    const subLine = identityDiffers(s) ? s : identityDiffers(gotLine) ? gotLine : null
+    if (subLine) {
       const diet = !!a.dietLinked
       issues.push({ kind: diet ? 'diet_substitution' : 'substitution', key: a.key,
         severity: diet ? 'critical' : 'medium',
         say: diet
           ? `Don't use the substituted ${a.label} — it differs from the usual. Check the label.`
-          : `${a.label} was substituted${s.size !== a.size ? ` (${a.size} -> ${s.size})` : ''}.`,
+          : `${a.label} was substituted${subLine.size !== undefined && subLine.size !== a.size ? ` (${a.size} -> ${subLine.size})` : ''}.`,
         // Tolerance covers price, not identity. Diet always asks.
         action: 'ask_owner', autoAccept: false })
       if (diet) uncovered.push({ key: a.key, label: a.label, reason: 'diet substitution quarantined' })
     }
+    if (s && s.qty !== undefined && s.qty !== a.qty)
+      issues.push({ kind: 'short_quantity', key: a.key, severity: 'medium',
+        say: `${a.label}: approved qty ${a.qty}, shop says qty ${s.qty}.`,
+        action: 'ask_owner' })
     if (arrived && s && !arr.has(a.key)) {
       issues.push({ kind: 'missing', key: a.key, severity: 'medium',
         say: `${a.label} didn't arrive.${shopSays.chargedCents == null ? ' Whether you were charged is unknown.' : ''}`,

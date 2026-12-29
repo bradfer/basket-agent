@@ -29,6 +29,8 @@ export function planHash(plan) {
     currency: plan.currency ?? null,
     method: plan.method ?? null,
     destination: plan.destination ?? null,
+    household: plan.household ?? null,
+    dietaryConstraints: plan.dietaryConstraints ?? null,
     slot: plan.slot ?? null,
     lines,
     fees: plan.fees ?? null,
@@ -59,6 +61,14 @@ function summarise(event, currency) {
         ? `Quote ${event.storeAlias ?? ''} eligible, total${cents}`.replace('  ', ' ')
         : `Quote ${event.storeAlias ?? ''} excluded${reason}`.replace('  ', ' ')
     case 'comparison.decided':
+      if (event.outcome === 'matches_for_review')
+        return (
+          `Comparison matches for review: ${event.eligibleCount ?? 0} eligible` +
+          `${event.recommendedAlias ? `, recommended ${event.recommendedAlias}` : ''}${cents}` +
+          (Number.isSafeInteger(event.spreadCents)
+            ? `, next is ${formatCents(event.spreadCents, currency)} more`
+            : '')
+        )
       return event.recommendedAlias
         ? `Comparison decided: ${event.eligibleCount ?? 0} eligible, recommended ${event.recommendedAlias}${cents}` +
             (Number.isSafeInteger(event.spreadCents)

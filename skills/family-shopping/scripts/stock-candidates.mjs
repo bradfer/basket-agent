@@ -170,22 +170,26 @@ export function assessStockCandidates({
       continue
     }
     const c = rows[0]
-    if (c.reserved) {
+    if (rows.some((r) => r.reserved)) {
       push('keep', 'BSK-STK-RESERVED')
       continue
     }
-    if (c.pack !== undefined && c.pack !== item.pack) {
+    if (rows.some((r) => r.pack !== undefined && r.pack !== item.pack)) {
       push('ask', 'BSK-STK-PACK-MISMATCH')
       continue
     }
-    if (c.confidence === 'low' || c.qtyBasis !== 'counted' || c.pack === undefined) {
+    if (
+      rows.some((r) => r.confidence === 'low' || r.qtyBasis !== 'counted' || r.pack === undefined)
+    ) {
       push(
         'ask',
-        c.confidence === 'low' ? 'BSK-STK-LOW-CONFIDENCE' : 'BSK-STK-UNCONFIRMED-CANDIDATE',
+        rows.some((r) => r.confidence === 'low')
+          ? 'BSK-STK-LOW-CONFIDENCE'
+          : 'BSK-STK-UNCONFIRMED-CANDIDATE',
       )
       continue
     }
-    if (c.opened === true) {
+    if (rows.some((r) => r.opened === true)) {
       push('ask', 'BSK-STK-OPENED')
       continue
     }
@@ -276,15 +280,25 @@ export function bridgeStockCandidates({
     const qty = explicit ? d.qty : c.qtyEstimate
     const pack = explicit ? d.pack : c.pack
     const prior = decidedItems.get(c.itemId)
+    if (prior?.conflict) {
+      refused.push({ candidateId: c.candidateId, reasonCode: 'BSK-STK-CONFLICT' })
+      continue
+    }
     if (prior && (prior.qty !== qty || prior.pack !== pack)) {
+      // Disagreement poisons the item: withdraw the earlier event too,
+      // mark the conflict, and refuse every later decision for it.
+      const earlier = events.findIndex((e) => e.id === c.itemId)
+      if (earlier >= 0) events.splice(earlier, 1)
+      decidedItems.set(c.itemId, { ...prior, conflict: true })
+      refused.push({ candidateId: prior.candidateId, reasonCode: 'BSK-STK-CONFLICT' })
       refused.push({ candidateId: c.candidateId, reasonCode: 'BSK-STK-CONFLICT' })
       continue
     }
     if (prior) continue // same item confirmed twice: never summed, one event
-    decidedItems.set(c.itemId, { qty, pack })
+    decidedItems.set(c.itemId, { qty, pack, candidateId: c.candidateId })
     events.push({
       key: `${keyPrefix}-${c.candidateId}`,
-      type: 'confirm',
+      type: d.decision === 'correct' ? 'correct' : 'confirm',
       at,
       actor,
       household: policy.household,

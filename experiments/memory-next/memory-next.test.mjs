@@ -356,7 +356,7 @@ test('MEM-08 ledger fixes: provenance, sensitivity, fat-tail, vetoes', () => {
     {
       type: 'omission_sample',
       sampled_at: 'x',
-      missed: ['severe derailed dinner'],
+      missed: [{ label: 'derailed dinner', severity: 'severe' }],
       should_have_surfaced: ['dinner'],
       owner_confirmed: true,
     },

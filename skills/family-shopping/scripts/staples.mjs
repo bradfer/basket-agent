@@ -38,7 +38,10 @@ export function staplesProfile({ consent, staples = [], neverBuy = [] } = {}) {
     )
     need(Object.keys(s).every((k) => ['id', 'pack', 'qty', 'minQty'].includes(k)))
     const prior = seen.get(s.id)
-    if (prior && (prior.pack !== s.pack || prior.qty !== s.qty)) {
+    if (
+      prior &&
+      (prior.pack !== s.pack || prior.qty !== s.qty || prior.minQty !== (s.minQty ?? s.qty))
+    ) {
       throw Error('staple_conflict') // duplicates disagree: never summed/merged
     }
     if (!prior)
@@ -238,7 +241,9 @@ export function useFirstMealPlan(
   { withinDays = 7, maxMeals = 3 } = {},
 ) {
   const { candidates: valid } = validateStockCandidates(candidates, now)
-  const have = new Map(valid.filter((c) => c.itemId).map((c) => [c.itemId, c]))
+  const have = new Map(
+    valid.filter((c) => c.itemId && c.qtyEstimate !== 0).map((c) => [c.itemId, c]),
+  )
   const useByOf = (id) => have.get(id)?.useBy?.date ?? null
   const meals = MEAL_TEMPLATES.filter((t) => t.core.every((id) => have.has(id)))
     .map((t) => {

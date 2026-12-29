@@ -175,7 +175,8 @@ test('in-context proposal: separated, stakes-weighted, post-shop only', () => {
   assert.equal(proposals[0].separatedShops, 3)
   assert.match(proposals[0].prompt, /accepted this swap on 3 separate shops/)
   assert.equal(proposals[0].proposedTolerances.allowSamePackSubstitute, true)
-  assert.equal(proposals[0].proposedTolerances.maxLineDeltaCents, 40)
+  assert.equal(proposals[0].proposedTolerances.maxSubstituteLineDeltaCents, 40)
+  assert.equal(proposals[0].proposedTolerances.maxPriceChangeLineDeltaCents, 0)
   // A rejection resets the streak.
   assert.equal(
     proposeTolerances({

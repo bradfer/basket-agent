@@ -79,8 +79,14 @@ export function proposeTolerances({
     const evidence = separatedEvidence(approvalHistory, kind, never)
     if (evidence.length < threshold) continue
     const maxObservedCents = Math.max(...evidence.map((h) => Math.abs(h.lineDeltaCents)))
+    const kindLimitCents =
+      kind === 'price_change'
+        ? tol.maxPriceChangeLineDeltaCents
+        : tol.maxSubstituteLineDeltaCents
     if (
-      tol.maxLineDeltaCents >= maxObservedCents &&
+      kindLimitCents >= maxObservedCents &&
+      tol.maxTotalDeltaCents >= maxObservedCents &&
+      tol.maxCumulativeDriftCents >= maxObservedCents &&
       (kind === 'price_change' || tol.allowSamePackSubstitute)
     )
       continue
@@ -96,7 +102,16 @@ export function proposeTolerances({
       continue
     const proposedTolerances = ownerTolerances({
       ...tol,
-      maxLineDeltaCents: Math.max(tol.maxLineDeltaCents, maxObservedCents),
+      maxPriceChangeLineDeltaCents:
+        kind === 'price_change'
+          ? Math.max(tol.maxPriceChangeLineDeltaCents, maxObservedCents)
+          : tol.maxPriceChangeLineDeltaCents,
+      maxSubstituteLineDeltaCents:
+        kind === 'same_pack_substitute'
+          ? Math.max(tol.maxSubstituteLineDeltaCents, maxObservedCents)
+          : tol.maxSubstituteLineDeltaCents,
+      maxTotalDeltaCents: Math.max(tol.maxTotalDeltaCents, maxObservedCents),
+      maxCumulativeDriftCents: Math.max(tol.maxCumulativeDriftCents, maxObservedCents),
       allowSamePackSubstitute: tol.allowSamePackSubstitute || kind === 'same_pack_substitute',
     })
     const what =
@@ -111,7 +126,7 @@ export function proposeTolerances({
       maxObservedCents,
       proposedTolerances,
       timing: 'post_shop',
-      prompt: `You've accepted this ${kind === 'same_pack_substitute' ? 'swap' : 'price change'} on ${evidence.length} separate shops. Allow ${what} without asking, shown on the slip each time and counted against your ${formatCents(tol.maxCumulativeDriftCents)} cumulative drift budget?`,
+      prompt: `You've accepted this ${kind === 'same_pack_substitute' ? 'swap' : 'price change'} on ${evidence.length} separate shops. Allow ${what} without asking, shown on the slip each time and counted against your proposed ${formatCents(proposedTolerances.maxCumulativeDriftCents)} cumulative drift budget and ${formatCents(proposedTolerances.maxTotalDeltaCents)} total-delta budget?`,
       acceptAction: 'owner_tap',
       revokeAction: 'owner_tap',
       declineAction: 'owner_tap',
@@ -196,7 +211,10 @@ export function revokeTolerance({ tolerances = ownerTolerances(), kind } = {}) {
       ...tol,
       allowSamePackSubstitute:
         kind === 'same_pack_substitute' ? false : tol.allowSamePackSubstitute,
-      maxLineDeltaCents: kind === 'price_change' ? 0 : tol.maxLineDeltaCents,
+      maxPriceChangeLineDeltaCents:
+        kind === 'price_change' ? 0 : tol.maxPriceChangeLineDeltaCents,
+      maxSubstituteLineDeltaCents:
+        kind === 'same_pack_substitute' ? 0 : tol.maxSubstituteLineDeltaCents,
     }),
     revoked: kind,
     reasonCode: 'BSK-APR-TOLERANCE-REVOKED',

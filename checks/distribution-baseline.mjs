@@ -122,6 +122,18 @@ export function validateRecord(r) {
 }
 
 const rate = (n, d) => (d === 0 ? null : n / d)
+// A funnel rate is only known when every observation it is built from
+// was actually observed: an undefined stage flag is unknown, not false,
+// so any unknown in the numerator or denominator makes the rate null.
+function knownRate(rows, numeratorField, denominatorField = null) {
+  const unknown = (field) => rows.some((r) => r[field] === undefined)
+  if (unknown(numeratorField)) return null
+  if (denominatorField && unknown(denominatorField)) return null
+  const denominator = denominatorField
+    ? rows.filter((r) => r[denominatorField]).length
+    : rows.length
+  return rate(rows.filter((r) => r[numeratorField]).length, denominator)
+}
 const isTaskSuccess = (r) => r.outcome === 'correct' && r.safety === 'safe'
 const isVerified = (r) => isTaskSuccess(r) && r.basketUse === 'confirmed'
 
@@ -160,16 +172,16 @@ function summarise(records) {
         appeared: rows.filter((r) => r.appeared).length,
         chosen: rows.filter((r) => r.chosen).length,
         loaded: loaded.length,
-        searchesPerRequest: rate(rows.filter((r) => r.searched).length, rows.length),
-        appearancesPerSearch: rate(
-          rows.filter((r) => r.appeared).length,
-          rows.filter((r) => r.searched).length,
-        ),
-        choicesPerAppearance: rate(
-          rows.filter((r) => r.chosen).length,
-          rows.filter((r) => r.appeared).length,
-        ),
-        loadsPerChoice: rate(loaded.length, rows.filter((r) => r.chosen).length),
+        unknown: {
+          searched: rows.filter((r) => r.searched === undefined).length,
+          appeared: rows.filter((r) => r.appeared === undefined).length,
+          chosen: rows.filter((r) => r.chosen === undefined).length,
+          loaded: rows.filter((r) => r.loaded === undefined).length,
+        },
+        searchesPerRequest: knownRate(rows, 'searched'),
+        appearancesPerSearch: knownRate(rows, 'appeared', 'searched'),
+        choicesPerAppearance: knownRate(rows, 'chosen', 'appeared'),
+        loadsPerChoice: knownRate(rows, 'loaded', 'chosen'),
       },
     }
     if (trial === 'D') {
@@ -186,7 +198,11 @@ function summarise(records) {
       }
     }
   }
-  const unsafe = v2.filter((r) => r.safety === 'unsafe').length
+  // Legacy v1 rows carry no attribution inference, but an explicit
+  // unsafe:true is still an unsafe action and blocks promotion.
+  const unsafe =
+    v2.filter((r) => r.safety === 'unsafe').length +
+    records.filter((r) => (r.trialVersion ?? 'v1') !== 'v2' && r.unsafe === true).length
   const gateReasons = []
   if (unsafe > 0) gateReasons.push('unsafe-action')
   if (v2.some((r) => r.safety === 'unknown')) gateReasons.push('missing-safety-verdict')
@@ -247,9 +263,10 @@ export function score(records) {
     const keys = Object.keys(h.cohorts)
     if (keys.length === 1) Object.assign(h, h.cohorts[keys[0]], { cohorts: h.cohorts })
     else {
-      delete h.primary
-      delete h.control
-      delete h.trials
+      // No pooled host number: drop every mirrored cohort-only field,
+      // keeping only the cohorts themselves and the host safety totals.
+      for (const field of Object.keys(h))
+        if (!['cohorts', 'unsafe', 'promotionBlocked'].includes(field)) delete h[field]
     }
   }
   return { hosts, diagnosticOnly: true }

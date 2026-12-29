@@ -233,7 +233,7 @@ export function readReceipt(tsv, now = Date.now()) {
     seen.add(native)
     const qty = number(count, 999),
       lineTotal = number(amount)
-    requireValue(qty > 0 && lineTotal > 0, 'invalid_line')
+    requireValue(qty > 0 && lineTotal >= 0, 'invalid_line')
     goods += lineTotal
     return { native, pack, qty, lineTotal }
   })

@@ -224,7 +224,7 @@ export function createTracer({ onTrace, now, runId, revision = null } = {}) {
       ? runId
       : `run_${randomUUID().replaceAll('-', '').slice(0, 24)}`
   let seq = 0
-  const rootSpanId = `${traceId}:root`
+  const rootSpanId = `${traceId}:1`
   function emit(type, details = {}) {
     if (!enabled) return null
     const clean = redactTraceDetails(details)
