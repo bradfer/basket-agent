@@ -1,5 +1,20 @@
 # Change record
 
+## Unreleased · 29 December 2026
+
+### Repository audit fixes
+Proof counts single-sourced in `checks/proof.json` and regenerated from
+a real run (`checks/update-proof.mjs`, CI drift check); shared docs
+single-sourced in `docs/` with generated skill references
+(`checks/sync-docs.mjs`); Prettier formatting + zero-dependency lint;
+`.d.ts` declarations for public exports and an error-code contract
+(`docs/errors.md`); `ARCHITECTURE.md` tier map (Product / Experiment /
+Research), ADRs, CONTRIBUTING/SECURITY/CODEOWNERS/PR template;
+standing-tolerance proposals split into `tolerance-proposals.mjs`
+(behaviour unchanged); `time.mjs` home for date helpers; `.gitignore`
+no longer blanket-ignores data fixtures. No framework, no database,
+zero runtime dependencies preserved.
+
 ## Unreleased · 27 December 2026
 
 ### DIST-R3 · combination registry, rights checklist, scorer

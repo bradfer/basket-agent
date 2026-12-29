@@ -17,19 +17,47 @@
     "node": ">=22"
   },
   "exports": {
-    ".": "./skills/family-shopping/scripts/core.mjs",
-    "./ireland": "./skills/family-shopping/scripts/ireland.mjs",
-    "./capture": "./skills/family-shopping/scripts/capture.mjs",
-    "./supply": "./skills/family-shopping/scripts/supply.mjs",
-    "./evidence": "./skills/family-shopping/scripts/evidence.mjs",
-    "./identity": "./skills/family-shopping/scripts/identity.mjs",
-    "./household": "./skills/family-shopping/scripts/access.mjs"
+    ".": {
+      "types": "./skills/family-shopping/scripts/core.d.ts",
+      "default": "./skills/family-shopping/scripts/core.mjs"
+    },
+    "./ireland": {
+      "types": "./skills/family-shopping/scripts/ireland.d.ts",
+      "default": "./skills/family-shopping/scripts/ireland.mjs"
+    },
+    "./capture": {
+      "types": "./skills/family-shopping/scripts/capture.d.ts",
+      "default": "./skills/family-shopping/scripts/capture.mjs"
+    },
+    "./supply": {
+      "types": "./skills/family-shopping/scripts/supply.d.ts",
+      "default": "./skills/family-shopping/scripts/supply.mjs"
+    },
+    "./evidence": {
+      "types": "./skills/family-shopping/scripts/evidence.d.ts",
+      "default": "./skills/family-shopping/scripts/evidence.mjs"
+    },
+    "./identity": {
+      "types": "./skills/family-shopping/scripts/identity.d.ts",
+      "default": "./skills/family-shopping/scripts/identity.mjs"
+    },
+    "./household": {
+      "types": "./skills/family-shopping/scripts/access.d.ts",
+      "default": "./skills/family-shopping/scripts/access.mjs"
+    }
   },
   "scripts": {
     "test": "node --test",
     "demo": "node skills/family-shopping/scripts/basket.mjs demo_shop",
     "mcp": "node skills/family-shopping/scripts/basket.mjs mcp",
-    "eval": "node evals/runner.mjs"
+    "eval": "node evals/runner.mjs",
+    "lint": "node checks/lint.mjs",
+    "format": "prettier --write \"**/*.mjs\"",
+    "format:check": "prettier --check \"**/*.mjs\"",
+    "proof": "node checks/update-proof.mjs --write",
+    "proof:check": "node checks/update-proof.mjs --check",
+    "docs:sync": "node checks/sync-docs.mjs --write",
+    "docs:check": "node checks/sync-docs.mjs --check"
   },
   "bin": {
     "basket-agent": "bin/basket-agent.mjs",
@@ -51,5 +79,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "mcpName": "io.github.bradfer/basket-agent"
+  "mcpName": "io.github.bradfer/basket-agent",
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
 }

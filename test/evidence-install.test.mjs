@@ -1,15 +1,33 @@
 import test from 'node:test'
-import {execFileSync} from 'node:child_process'
-import {mkdtempSync,rmSync} from 'node:fs'
-import {tmpdir} from 'node:os'
-import {join} from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
-test('I02 offline installed package compares two stores and withholds a lone quote',t=>{
-  const dir=mkdtempSync(join(tmpdir(),'basket-evidence-'))
-  t.after(()=>rmSync(dir,{recursive:true,force:true}))
-  const pack=execFileSync('npm',['pack','--silent','--offline','--ignore-scripts','--pack-destination',dir],{encoding:'utf8'}).trim()
-  execFileSync('npm',['install','--prefix',dir,'--offline','--no-audit','--no-fund','--ignore-scripts',join(dir,pack)])
-  execFileSync(process.execPath,['--input-type=module','-e',`
+test('I02 offline installed package compares two stores and withholds a lone quote', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'basket-evidence-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const pack = execFileSync(
+    'npm',
+    ['pack', '--silent', '--offline', '--ignore-scripts', '--pack-destination', dir],
+    { encoding: 'utf8' },
+  ).trim()
+  execFileSync('npm', [
+    'install',
+    '--prefix',
+    dir,
+    '--offline',
+    '--no-audit',
+    '--no-fund',
+    '--ignore-scripts',
+    join(dir, pack),
+  ])
+  execFileSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '-e',
+      `
     import assert from 'node:assert/strict'
     import {assessCheckout} from '@bradfer/basket-agent/evidence'
     import {pilot} from './node_modules/@bradfer/basket-agent/examples/supply.mjs'
@@ -26,5 +44,8 @@ test('I02 offline installed package compares two stores and withholds a lone quo
     assert.equal(reconcile(request.receipt).status,'withheld')
     feeds.pop()
     assert.equal(assessCheckout(input,now).report.selection,null)
-  `],{cwd:dir})
+  `,
+    ],
+    { cwd: dir },
+  )
 })

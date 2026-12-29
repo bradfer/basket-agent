@@ -2,11 +2,8 @@ node_modules/
 .env*
 *.log
 .DS_Store
-*.jsonl
-!evals/datasets/*.jsonl
 evals/eval-report.json
 *.tsv
-*.csv
 *.eml
-*.pdf
 private/
+# Fixtures are welcome: do not blanket-ignore data files.

@@ -1,3 +1,5 @@
+<!-- Generated from docs/ by checks/sync-docs.mjs. Edit the docs/ copy, then run: node checks/sync-docs.mjs --write -->
+
 # Example week — synthetic family, Weekly loop bundle
 
 Synthetic only; no real household data. Two working parents, kids, policy preset `two-working-parents-kids`.

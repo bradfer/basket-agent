@@ -1,3 +1,5 @@
+<!-- Generated from docs/ by checks/sync-docs.mjs. Edit the docs/ copy, then run: node checks/sync-docs.mjs --write -->
+
 # Household policy — your rules, your file (M10)
 
 One named, versioned, user-owned artefact holds everything a family customises, so two parents' agents share the same rules and the family can move hosts (Claude → Muse → ChatGPT) without re-teaching a prompt.

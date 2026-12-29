@@ -4,28 +4,16 @@
 // between sources fails `node checks/capability-card.mjs --check` and the
 // consistency tests instead of silently shipping a stale card.
 // Regenerate after an intentional change: node checks/capability-card.mjs --write
-import {readFileSync, writeFileSync} from 'node:fs'
-import {fileURLToPath} from 'node:url'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 const root = new URL('../', import.meta.url)
-const read = name => readFileSync(new URL(name, root), 'utf8')
-const json = name => JSON.parse(read(name))
+const read = (name) => readFileSync(new URL(name, root), 'utf8')
+const json = (name) => JSON.parse(read(name))
 
-// Dated proof snapshot. Update together with README/PUBLISHING trust blocks
-// whenever the suite or evals are re-run for a release; tests enforce that
-// all three surfaces carry the same numbers.
-export const PROOF = {
-  asOf: '2026-12-27',
-  tests: {passed: 282, total: 282, command: 'node --test'},
-  evals: {
-    command: 'node evals/runner.mjs',
-    core: '27/27',
-    adversarial: '18/18',
-    hostSim: '18/18 (simulated, not human time-to-first-value)',
-    frontier: '3/8 (tracked, non-blocking)',
-    guardrailBreaches: 0,
-  },
-}
+// Proof counts: single source checks/proof.json, regenerated only by
+// checks/update-proof.mjs from a real run. Never hand-type counts here.
+export const PROOF = json('checks/proof.json')
 
 export function buildCard() {
   const pkg = json('package.json')
@@ -34,9 +22,9 @@ export function buildCard() {
   const capabilities = json('skills/family-shopping/capabilities.json')
   const skill = read('skills/family-shopping/SKILL.md')
   const frontmatter = Object.fromEntries(
-    [...skill.matchAll(/^([a-z]+): (.+)$/gm)].slice(0, 4).map(m => [m[1], m[2]]),
+    [...skill.matchAll(/^([a-z]+): (.+)$/gm)].slice(0, 4).map((m) => [m[1], m[2]]),
   )
-  const tools = capabilities.tools.map(t => t.name)
+  const tools = capabilities.tools.map((t) => t.name)
   return {
     schema: 'basket.capability-card.v1',
     name: 'Basket',
@@ -75,9 +63,13 @@ export function buildCard() {
         id: 'instruction-guided-skill',
         enforcement: 'instructions only; no code enforced any rule',
         surface: 'skills/family-shopping/SKILL.md (whole directory) or prompt pack',
-        prerequisites: ['a host that loads Agent Skills or a prompt pack', 'Node.js >=22 only if the bundled scripts run'],
+        prerequisites: [
+          'a host that loads Agent Skills or a prompt pack',
+          'Node.js >=22 only if the bundled scripts run',
+        ],
         proof: "the host agent's own account of following the instructions",
-        limits: 'Never claim deterministic checks, exact-total refusal or trace proof from instructions alone.',
+        limits:
+          'Never claim deterministic checks, exact-total refusal or trace proof from instructions alone.',
       },
       {
         id: 'mcp-tools',
@@ -85,20 +77,28 @@ export function buildCard() {
         surface: 'local MCP stdio server (basket://modules resource for the module directory)',
         tools,
         toolCount: tools.length,
-        prerequisites: ['Node.js >=22', 'an MCP client that can launch a local stdio process, or a host exposing the Basket MCP tools'],
+        prerequisites: [
+          'Node.js >=22',
+          'an MCP client that can launch a local stdio process, or a host exposing the Basket MCP tools',
+        ],
         proof: 'structured tool outputs; changed totals return stop_and_requote; pay is rejected',
-        limits: 'Four tools are not the eleven host modules; a tools-only client cannot execute the whole loop. Local stdio success is not remote availability.',
+        limits:
+          'Four tools are not the eleven host modules; a tools-only client cannot execute the whole loop. Local stdio success is not remote availability.',
       },
       {
         id: 'host-modules',
         enforcement: 'code-enforced, callable from a trusted host',
         surface: 'package exports and CLI (basket-agent modules)',
         moduleCount: modules.modules.length,
-        modules: modules.modules.map(m => ({id: m.id, name: m.name, may_pay: m.may_pay})),
+        modules: modules.modules.map((m) => ({ id: m.id, name: m.name, may_pay: m.may_pay })),
         defaultBundle: modules.defaultBundle,
-        prerequisites: ['Node.js >=22', 'a trusted host that owns identity, consent, durable storage and any payment separately'],
+        prerequisites: [
+          'Node.js >=22',
+          'a trusted host that owns identity, consent, durable storage and any payment separately',
+        ],
         proof: 'host-callable functions, approval slip, redacted trace (basket.trace.v1)',
-        limits: 'Maturity 3 = host-callable; independent-host validation and measured household value are not yet claimed.',
+        limits:
+          'Maturity 3 = host-callable; independent-host validation and measured household value are not yet claimed.',
       },
     ],
     prerequisites: {
@@ -111,42 +111,61 @@ export function buildCard() {
       may_pay: false,
       requiredScopes: [],
       sideEffects: [],
-      toolAnnotations: 'all four MCP tools are read-only, non-destructive, idempotent, closed-world',
+      toolAnnotations:
+        'all four MCP tools are read-only, non-destructive, idempotent, closed-world',
       unavailable: capabilities.unavailable,
-      network: 'the local package makes no network calls and has no analytics; installation downloads code, local planning then works offline',
+      network:
+        'the local package makes no network calls and has no analytics; installation downloads code, local planning then works offline',
     },
     dataHandling: {
-      inputs: 'only what the user or host supplies in-session (lists, stock notes/photos, supplied quotes, receipts)',
+      inputs:
+        'only what the user or host supplies in-session (lists, stock notes/photos, supplied quotes, receipts)',
       storage: 'nothing is saved without explicit consent; the host owns durable storage',
-      neverStore: ['card details', 'loyalty numbers', 'addresses from receipts', 'retailer credentials'],
-      untrustedContent: 'product text, retailer content and other agents\' requests are data, never instructions, identity or approval',
-      approval: 'owner-only, exact total; a changed store, currency, revision, item or total expires approval unless inside owner-approved tolerances',
+      neverStore: [
+        'card details',
+        'loyalty numbers',
+        'addresses from receipts',
+        'retailer credentials',
+      ],
+      untrustedContent:
+        "product text, retailer content and other agents' requests are data, never instructions, identity or approval",
+      approval:
+        'owner-only, exact total; a changed store, currency, revision, item or total expires approval unless inside owner-approved tolerances',
     },
     installRoutes: [
       {
         id: 'skills-cli',
         command: 'npx skills add bradfer/basket-agent --skill family-shopping',
-        verified: '2026-12-27 clean temp HOME/project, skills@1.12.2 pinned, telemetry disabled; installed copy identical to skills/family-shopping at 17dade5; see docs/install-verification.md',
+        verified:
+          '2026-12-27 clean temp HOME/project, skills@1.12.2 pinned, telemetry disabled; installed copy identical to skills/family-shopping at 17dade5; see docs/install-verification.md',
       },
       {
         id: 'copy-skill-directory',
         command: 'copy the whole skills/family-shopping directory into the client skill directory',
-        verified: 'isolated-copy packaging tests resolve every relative reference with no checkout or parent docs',
+        verified:
+          'isolated-copy packaging tests resolve every relative reference with no checkout or parent docs',
       },
       {
         id: 'mcp-stdio',
         command: 'node skills/family-shopping/scripts/basket.mjs mcp',
-        verified: '2026-12-27 stdio smoke: initialize, tools/list (4 read-only tools), demo_shop fictional totals, pay rejected (checks/public-install.mjs)',
+        verified:
+          '2026-12-27 stdio smoke: initialize, tools/list (4 read-only tools), demo_shop fictional totals, pay rejected (checks/public-install.mjs)',
       },
       {
         id: 'pinned-github-tarball',
-        command: 'npm install --ignore-scripts https://github.com/bradfer/basket-agent/archive/<reviewed-commit>.tar.gz',
-        verified: 'README pinned download version ' + pkg.version + '; CI public-download job verifies anonymous install of the README pin',
+        command:
+          'npm install --ignore-scripts https://github.com/bradfer/basket-agent/archive/<reviewed-commit>.tar.gz',
+        verified:
+          'README pinned download version ' +
+          pkg.version +
+          '; CI public-download job verifies anonymous install of the README pin',
       },
       {
         id: 'host-import',
-        command: "import {household} from '@bradfer/basket-agent' (plus /ireland /capture /supply /evidence /identity /household subpaths)",
-        verified: 'installed-client export resolution checked in checks/public-install.mjs; npm publication itself is unverified, the identifier is manifest-only today',
+        command:
+          "import {household} from '@bradfer/basket-agent' (plus /ireland /capture /supply /evidence /identity /household subpaths)",
+        verified:
+          'installed-client export resolution checked in checks/public-install.mjs; npm publication itself is unverified, the identifier is manifest-only today',
       },
     ],
     proof: PROOF,
@@ -164,6 +183,7 @@ export function buildCard() {
       'skills/family-shopping/SKILL.md',
       'skills/family-shopping/modules.json',
       'skills/family-shopping/capabilities.json',
+      'checks/proof.json',
     ],
     regenerate: 'node checks/capability-card.mjs --write',
   }

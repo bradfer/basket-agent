@@ -1,3 +1,5 @@
+> Tier: Experiment (see ARCHITECTURE.md). Review by 31 Jan 2027: promote with tests or archive. Synthetic only, may_pay=false.
+
 # Household memory decision record · 28 December 2026
 
 Run `node experiments/memory/run.mjs` from the repository root on Node 22+.

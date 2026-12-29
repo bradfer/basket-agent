@@ -201,10 +201,10 @@
     }
   ],
   "proof": {
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-29",
     "tests": {
-      "passed": 282,
-      "total": 282,
+      "passed": 314,
+      "total": 314,
       "command": "node --test"
     },
     "evals": {
@@ -229,7 +229,8 @@
     "server.json",
     "skills/family-shopping/SKILL.md",
     "skills/family-shopping/modules.json",
-    "skills/family-shopping/capabilities.json"
+    "skills/family-shopping/capabilities.json",
+    "checks/proof.json"
   ],
   "regenerate": "node checks/capability-card.mjs --write"
 }

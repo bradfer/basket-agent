@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {buildCard, renderCard, PROOF} from '../checks/capability-card.mjs'
-const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
-const json = name => JSON.parse(read(name))
+import { readFileSync } from 'node:fs'
+import { buildCard, renderCard, PROOF } from '../checks/capability-card.mjs'
+const read = (name) => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
+const json = (name) => JSON.parse(read(name))
 const card = json('capability-card.json')
 
 test('capability card is generated, not hand-edited (no drift from sources)', () => {
@@ -12,12 +12,16 @@ test('capability card is generated, not hand-edited (no drift from sources)', ()
 })
 
 test('card identity, version and aliases match package/server/skill manifests', () => {
-  const pkg = json('package.json'), server = json('server.json')
+  const pkg = json('package.json'),
+    server = json('server.json')
   assert.equal(card.schema, 'basket.capability-card.v1')
   assert.equal(card.version, pkg.version)
   assert.equal(card.version, server.version)
   assert.equal(card.licence, pkg.license)
-  assert.match(read('skills/family-shopping/SKILL.md'), new RegExp('^license: ' + pkg.license + '$', 'm'))
+  assert.match(
+    read('skills/family-shopping/SKILL.md'),
+    new RegExp('^license: ' + pkg.license + '$', 'm'),
+  )
   assert.deepEqual(card.aliases, {
     github: 'bradfer/basket-agent',
     agensi: 'basket-agent',
@@ -33,12 +37,22 @@ test('card identity, version and aliases match package/server/skill manifests', 
 test('card modes match the real surfaces: skill, 4 MCP tools, 11 host modules', () => {
   const capabilities = json('skills/family-shopping/capabilities.json')
   const modules = json('skills/family-shopping/modules.json')
-  assert.deepEqual(card.modes.map(m => m.id), ['instruction-guided-skill', 'mcp-tools', 'host-modules'])
-  const mcp = card.modes[1], host = card.modes[2]
-  assert.deepEqual(mcp.tools, capabilities.tools.map(t => t.name))
+  assert.deepEqual(
+    card.modes.map((m) => m.id),
+    ['instruction-guided-skill', 'mcp-tools', 'host-modules'],
+  )
+  const mcp = card.modes[1],
+    host = card.modes[2]
+  assert.deepEqual(
+    mcp.tools,
+    capabilities.tools.map((t) => t.name),
+  )
   assert.equal(mcp.toolCount, 4)
   assert.equal(host.moduleCount, 11)
-  assert.deepEqual(host.modules.map(m => m.id), modules.modules.map(m => m.id))
+  assert.deepEqual(
+    host.modules.map((m) => m.id),
+    modules.modules.map((m) => m.id),
+  )
   assert.deepEqual(host.defaultBundle, modules.defaultBundle)
   assert.match(card.modes[0].enforcement, /no code enforced/)
 })
@@ -63,14 +77,27 @@ test('card permissions are may_pay=false everywhere, no scopes or side effects',
 
 test('card triggers and non-triggers stay aligned with the skill description', () => {
   const desc = read('skills/family-shopping/SKILL.md').match(/^description: (.+)$/m)[1]
-  for (const phrase of ['weekly family grocery shop', 'merging two household lists',
-    'fridge/pantry stock', 'duplicates', 'expires', 'supplied totals', 'exact-total owner approval'])
+  for (const phrase of [
+    'weekly family grocery shop',
+    'merging two household lists',
+    'fridge/pantry stock',
+    'duplicates',
+    'expires',
+    'supplied totals',
+    'exact-total owner approval',
+  ])
     assert.ok(desc.includes(phrase), phrase)
-  for (const phrase of ['restaurant booking', 'nutrition advice', 'receipt filing', 'payment/checkout', 'may_pay=false'])
+  for (const phrase of [
+    'restaurant booking',
+    'nutrition advice',
+    'receipt filing',
+    'payment/checkout',
+    'may_pay=false',
+  ])
     assert.ok(desc.includes(phrase), phrase)
-  assert.ok(card.nonTriggers.some(t => /allergen/.test(t) && /no claim/.test(t)))
-  assert.ok(card.limits.some(l => /allergen/i.test(l) && /not a current claim/.test(l)))
-  assert.ok(card.limits.some(l => /No live supermarket prices/.test(l)))
+  assert.ok(card.nonTriggers.some((t) => /allergen/.test(t) && /no claim/.test(t)))
+  assert.ok(card.limits.some((l) => /allergen/i.test(l) && /not a current claim/.test(l)))
+  assert.ok(card.limits.some((l) => /No live supermarket prices/.test(l)))
 })
 
 test('trust blocks in README and PUBLISHING carry the same dated proof as the card', () => {
@@ -88,9 +115,14 @@ test('trust blocks in README and PUBLISHING carry the same dated proof as the ca
 })
 
 test('install routes on the card are the documented, verified ones', () => {
-  assert.deepEqual(card.installRoutes.map(r => r.id),
-    ['skills-cli', 'copy-skill-directory', 'mcp-stdio', 'pinned-github-tarball', 'host-import'])
-  assert.match(card.installRoutes[0].command, /^npx skills add bradfer\/basket-agent --skill family-shopping$/)
+  assert.deepEqual(
+    card.installRoutes.map((r) => r.id),
+    ['skills-cli', 'copy-skill-directory', 'mcp-stdio', 'pinned-github-tarball', 'host-import'],
+  )
+  assert.match(
+    card.installRoutes[0].command,
+    /^npx skills add bradfer\/basket-agent --skill family-shopping$/,
+  )
   const verify = read('docs/install-verification.md')
   for (const phrase of ['skills@1.12.2', 'DISABLE_TELEMETRY=1', 'demo_shop', 'may_pay=false'])
     assert.ok(verify.includes(phrase), phrase)
