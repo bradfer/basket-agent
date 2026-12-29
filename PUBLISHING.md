@@ -37,7 +37,7 @@ more than the card.
 - **Pinned version:** 0.4.0 · **Licence:** Apache-2.0 · **Runtime:** Node.js 22+, no runtime dependencies, no account or API keys.
 - **Permissions:** `may_pay=false` everywhere; four read-only MCP tools, no required scopes, no side effects.
 - **Data policy:** supplied inputs only, consent before saving, no card/loyalty/address storage, no network calls or analytics in the local package.
-- **Proof (2026-12-27):** tests 282/282 (`node --test`); evals core 27/27, adversarial 18/18, host-sim 18/18 simulated, frontier 3/8 tracked, guardrail breaches 0. Clean-environment install evidence: [docs/install-verification.md](docs/install-verification.md) (skills CLI audited and pinned, telemetry disabled; MCP stdio smoke; time to first fictional result).
+- **Proof (2026-12-29):** tests 314/314 (`node --test`); evals core 27/27, adversarial 18/18, host-sim 18/18 simulated, frontier 3/8 tracked, guardrail breaches 0 (`node evals/runner.mjs`). Clean-environment install evidence: [docs/install-verification.md](docs/install-verification.md) (skills CLI audited and pinned, telemetry disabled; MCP stdio smoke; time to first fictional result).
 - **Limits:** no live prices/stock, ordering or payment; supplied-quote compare only; allergen checking is future direction with no claim today; instruction-guided mode is not code-enforced. npm publication remains unverified — the identifier is manifest-only until a release passes clean public retrieval.
 
 ## Release commands
