@@ -10,15 +10,32 @@ const ACCOUNT = new Set(['guest', 'account', 'loyalty-account', 'unknown'])
 const STATUS = new Set(['verified-desk', 'unverified', 'candidate'])
 const RIGHTS = new Set(['allowed', 'restricted', 'forbidden', 'unknown'])
 export const RIGHTS_QUESTIONS = [
-  'compare', 'cache', 'displaySideBySide', 'retain', 'redistribute',
-  'agentOutput', 'marketingComparison',
+  'compare',
+  'cache',
+  'displaySideBySide',
+  'retain',
+  'redistribute',
+  'agentOutput',
+  'marketingComparison',
 ]
 const ALLOWED = new Set([
-  'id', 'retailer', 'country', 'channel', 'fulfilment', 'accountState',
-  'status', 'capabilities', 'rights', 'rightsBasis', 'evidence',
-  'verifiedOn', 'recheckBy', 'notes',
+  'id',
+  'retailer',
+  'country',
+  'channel',
+  'fulfilment',
+  'accountState',
+  'status',
+  'capabilities',
+  'rights',
+  'rightsBasis',
+  'evidence',
+  'verifiedOn',
+  'recheckBy',
+  'notes',
 ])
-const date = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x))
+const date = (x) =>
+  typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x))
 
 export function combinationKey(e) {
   return [e.retailer, e.country, e.channel, e.fulfilment, e.accountState].join('|')
@@ -39,10 +56,12 @@ export function validateCombination(e) {
     throw Error(`unverified combination ${e.id} cannot claim capabilities`)
   if (!e.rights || typeof e.rights !== 'object') throw Error('rights checklist required')
   for (const q of RIGHTS_QUESTIONS)
-    if (!RIGHTS.has(e.rights[q])) throw Error(`rights.${q} must be allowed|restricted|forbidden|unknown`)
+    if (!RIGHTS.has(e.rights[q]))
+      throw Error(`rights.${q} must be allowed|restricted|forbidden|unknown`)
   if (!e.rightsBasis) throw Error('rightsBasis required (agreement or unknown)')
   if (!Array.isArray(e.evidence) || !e.evidence.length) throw Error('evidence links required')
-  if (!date(e.verifiedOn) || !date(e.recheckBy)) throw Error('verifiedOn/recheckBy must be YYYY-MM-DD')
+  if (!date(e.verifiedOn) || !date(e.recheckBy))
+    throw Error('verifiedOn/recheckBy must be YYYY-MM-DD')
   if (e.recheckBy <= e.verifiedOn) throw Error('recheckBy must be after verifiedOn')
   return e
 }
@@ -50,7 +69,8 @@ export function validateCombination(e) {
 export function validateRegistry(doc) {
   if (doc?.schema !== COMBINATION_SCHEMA) throw Error(`schema must be ${COMBINATION_SCHEMA}`)
   if (!Array.isArray(doc.entries) || !doc.entries.length) throw Error('entries required')
-  const ids = new Set(), tuples = new Set()
+  const ids = new Set(),
+    tuples = new Set()
   for (const e of doc.entries) {
     validateCombination(e)
     if (ids.has(e.id)) throw Error(`duplicate id ${e.id}`)
@@ -70,12 +90,21 @@ export function comparisonPermitted(e) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const {readFileSync} = await import('node:fs')
-  const doc = validateRegistry(JSON.parse(readFileSync(process.argv[2] ?? 'evals/grocer-combinations.json', 'utf8')))
-  console.log(JSON.stringify({
-    schema: doc.schema, entries: doc.entries.length,
-    verifiedDesk: doc.entries.filter(e => e.status === 'verified-desk').length,
-    unverified: doc.entries.filter(e => e.status === 'unverified').length,
-    comparisonPermitted: doc.entries.filter(comparisonPermitted).map(e => e.id),
-  }, null, 2))
+  const { readFileSync } = await import('node:fs')
+  const doc = validateRegistry(
+    JSON.parse(readFileSync(process.argv[2] ?? 'evals/grocer-combinations.json', 'utf8')),
+  )
+  console.log(
+    JSON.stringify(
+      {
+        schema: doc.schema,
+        entries: doc.entries.length,
+        verifiedDesk: doc.entries.filter((e) => e.status === 'verified-desk').length,
+        unverified: doc.entries.filter((e) => e.status === 'unverified').length,
+        comparisonPermitted: doc.entries.filter(comparisonPermitted).map((e) => e.id),
+      },
+      null,
+      2,
+    ),
+  )
 }
