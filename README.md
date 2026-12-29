@@ -174,3 +174,13 @@ Run node --test before submitting changes. Use synthetic fixtures only. See [pub
 ## Hosted demonstration
 
 For a read-only trial, use the [hosted connector guide](https://basket-slips.bradleyferns.chatgpt.site/agents). This separate implementation offers remote MCP with a fixed fictional shopping fixture. Hosted tools and local tools differ. The hosted service measures aggregate activity and pseudonymous grant and workspace retention. The local package has no analytics or connection back to the hosted service.
+
+## Looking for a technical co-maintainer
+
+Basket helps families delegate the weekly shop to an AI agent without giving up control: less mental load, fewer duplicates and wasted trips, and the important decisions stay with you. Plug in the rules. Keep the judgement.
+
+Personal open-source project, not monetised. Tested safety kernel/demo today: checks what you have, avoids duplicates, respects choices you keep, only proceeds on exact total you approved. Cannot pay, no live checkout, no allergen claim — deliberate.
+
+Looking for deep technical co-maintainer: host integration, local-first household memory consent/provenance, adversarial evals, release engineering. Unpaid, joint recognition README/releases, named ownership, equal architecture voice after 4-week trial (one PR + design note + adversarial eval).
+
+Reply with area you'd own.
