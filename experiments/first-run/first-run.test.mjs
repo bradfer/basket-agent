@@ -50,3 +50,29 @@ test('explicit add-usual releases hold into review', () => {
   r.addHold(parseHold('leave coffee to me Saturday')); r.resolveHold('add-usual');
   assert.ok(r.slip().lines.some(l => l.key === 'coffee'));
 });
+
+test('stale slip rejected after in-store purchase', () => {
+  const r = createFirstRun(); r.ingest({ text: 'milk, coffee' });
+  r.addHold(parseHold('leave coffee to me Saturday'));
+  const s = r.slip(); r.invalidateForInStorePurchase('coffee');
+  assert.equal(r.approve(s, s.totalCents).approved, false);
+  assert.match(r.approve(s, s.totalCents).reason, /stale/);
+});
+test('stale slip rejected after hold resolution; handled stays out', () => {
+  const r = createFirstRun(); r.ingest({ text: 'milk, coffee' });
+  r.addHold(parseHold('leave coffee to me Saturday'));
+  const s = r.slip(); r.resolveHold('handled');
+  assert.equal(r.approve(s, s.totalCents).approved, false);
+  const fresh = r.slip();
+  assert.ok(!fresh.lines.some(l => l.key === 'coffee'));
+  assert.deepEqual(fresh.uncovered, []);
+  assert.equal(fresh.totalCents, 219);
+  assert.equal(r.approve(fresh, fresh.totalCents).approved, true);
+});
+test('help-requested stays out; explicit add-usual brings back', () => {
+  const r = createFirstRun(); r.ingest({ text: 'milk, coffee' });
+  r.addHold(parseHold('leave coffee to me Saturday')); r.resolveHold('help-choose');
+  assert.ok(!r.slip().lines.some(l => l.key === 'coffee'));
+  r.resolveHold('handled'); assert.ok(!r.slip().lines.some(l => l.key === 'coffee'));
+  r.resolveHold('add-usual'); assert.ok(r.slip().lines.some(l => l.key === 'coffee'));
+});
