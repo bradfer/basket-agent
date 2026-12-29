@@ -206,3 +206,39 @@ Pilot gate: no design-partner pilot success claim on turns alone; the
 ledger is reviewed with the owner, transfer and started-carrying checked.
 Synthetic example in `syntheticLedgerExample()` (tested): weighted catches
 4, weighted interruptions 4, omission rate 0.5, transfer flag true.
+
+## MEM-09 · Meta-weights (`ledger.mjs`, 29 Dec 2026)
+
+Every visible judgement hides the next one in whoever set the defaults,
+the range or the label. MEM-09 gives each hiding place the same
+treatment: named, owned, pre-committed where possible, adjustable by
+the person bearing the cost. Synthetic only, `may_pay=false`, no
+composite score, experiments only — not in the distributed package.
+
+- **Sensitivity-range provenance + pre-commitment.** The plausible
+  range carries `chosen_by` / `chosen_at` / `committed_before_verdict`.
+  A range committed after the verdict was seen (or with no provenance)
+  is flagged `post_hoc_range_negotiation_not_a_sensitivity_check` —
+  negotiation, not a check. "Too close to call" firing often is
+  information (marginal value or real household disagreement), never a
+  failure to tune away (`too_close_is_information: true`).
+- **Anchors.** Sensitivity always includes equal weights ("turns are
+  turns" is a position a household member may hold) and each bearer's
+  own weights (`bearerWeights`, with per-bearer provenance). A sign
+  flip under the bearer's weights sets `transfer_flag` with reason
+  `bearer_weight_flip`: bearer disagreement is the transfer detected,
+  not noise.
+- **Bearer-only veto labelling.** Only the bearer may label
+  resentment / monitoring / feeding-the-memory, and only as
+  `bearer_self_report`; other-labelled or classifier/inferred labels
+  are rejected. Carrying-audit text alone no longer infers an
+  immediate veto (supersedes MEM-08 text matching). A bearer label
+  means `pause_and_confirm_with_bearer`, not an automatic kill;
+  confirmation/withdrawal must also come from the bearer. Label
+  content (note) stays private to the bearer — the household sees
+  `pause_flag_only`, and the note never appears in summaries.
+- **Provenance review moment.** `provenance_review` events record who
+  read the weights + range provenance and whether they agreed,
+  disagreed or changed it. Until both scopes are reviewed the summary
+  reports `review_due_...` with a prompt — provenance nobody may
+  disagree with is theatre.

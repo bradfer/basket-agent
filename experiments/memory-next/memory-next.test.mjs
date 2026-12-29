@@ -259,9 +259,11 @@ test('MEM-08 ledger fixes: provenance, sensitivity, fat-tail, vetoes', () => {
     {type:'omission_sample',sampled_at:'x',missed:['severe derailed dinner'],should_have_surfaced:['dinner'],owner_confirmed:true}])
   assert.equal(fat.fat_tail.verdict,'severe_miss_present_not_offset_by_volume')
   assert.equal(fat.fat_tail.volume_cancels_severity,false)
-  // Immediate veto + twice flag
+  // MEM-09 supersedes text-inferred immediate veto: audit text alone
+  // never labels resentment; bearer self-report required (below).
   const imm = summariseLedger([{type:'carrying_audit',at:'x',stopped_carrying:['a','b','c'],started_carrying:['resentment at prompts']}])
-  assert.match(imm.carrying.verdict,/immediate_veto/)
+  assert.equal(imm.carrying.verdict,'stopped_carrying_ahead')
+  assert.deepEqual(imm.carrying.immediate_veto_items,[])
   const twice = summariseLedger([
     {type:'carrying_audit',at:'1',stopped_carrying:['a'],started_carrying:['x']},
     {type:'carrying_audit',at:'2',stopped_carrying:['a'],started_carrying:['y']}])
@@ -271,4 +273,83 @@ test('MEM-08 ledger fixes: provenance, sensitivity, fat-tail, vetoes', () => {
     {weights:{timing:{weekend_morning:3},provenance:{chosen_by:'owner',chosen_at:'2027-01-01'}}})
   assert.equal(custom.weighted_interruptions,3)
   assert.equal(custom.weights.provenance.chosen_by,'owner')
+})
+
+test('MEM-09 meta-weights: range provenance, anchors, bearer flip', () => {
+  const events = [
+    {type:'consequential_catch',kind:'other',weight:3,prevented:'x',person:'parent_b'},
+    {type:'interruption',timing:'cooking',bearer:'parent_a'}]
+  // Default range: provenance + pre-committed, equal anchor present
+  const base = summariseLedger(events)
+  assert.equal(base.sensitivity.range.provenance.chosen_by,'basket_default')
+  assert.equal(base.sensitivity.range.pre_committed,true)
+  assert.ok(base.sensitivity.anchors.some(a=>a.name==='equal_weights'&&a.net===2))
+  assert.equal(base.sensitivity.too_close_is_information,true)
+  // Post-hoc range = negotiation, not a sensitivity check
+  const post = summariseLedger(events,{verdictSeenAt:'2026-12-29',
+    sensitivityRange:{sets:[{cooking:1}],
+      provenance:{chosen_by:'parent_b',chosen_at:'2026-12-30',
+        committed_before_verdict:false}}})
+  assert.equal(post.sensitivity.verdict,
+    'post_hoc_range_negotiation_not_a_sensitivity_check')
+  assert.equal(post.sensitivity.range.pre_committed,false)
+  // Range with no provenance is flagged, not silently trusted
+  const bare = summariseLedger(events,
+    {sensitivityRange:{sets:[{cooking:1}]}})
+  assert.equal(bare.sensitivity.range.provenance.chosen_by,'unspecified')
+  assert.equal(bare.sensitivity.range.pre_committed,false)
+  // Bearer weights flip sign vs chosen -> transfer flag
+  const flip = summariseLedger(events,{bearerWeights:{
+    parent_a:{timing:{cooking:5},
+      provenance:{chosen_by:'parent_a',chosen_at:'2026-12-29'}},
+    parent_b:{timing:{cooking:1}}}})
+  assert.equal(flip.sensitivity.bearer_nets.parent_a,-2)
+  assert.equal(flip.sensitivity.bearer_weight_disagreement,true)
+  assert.equal(flip.transfer_flag,true)
+  assert.ok(flip.transfer_reasons.includes('bearer_weight_flip'))
+  assert.ok(flip.sensitivity.anchors.some(
+    a=>a.name==='bearer_weights:parent_a'))
+})
+
+test('MEM-09 bearer-only veto: pause-confirm, private, review moment', () => {
+  // Only bearer may label; inferred/other-labelled rejected
+  for (const e of [
+    {type:'veto_label',bearer:'parent_a',label:'resentment',
+     labelled_by:'parent_b',source:'bearer_self_report'},
+    {type:'veto_label',bearer:'parent_a',label:'monitoring',
+     labelled_by:'parent_a',source:'classifier'},
+    {type:'veto_confirmation',bearer:'parent_a',
+     confirmed_by:'parent_b',decision:'confirm'},
+  ]) assert.throws(()=>validateLedgerEvent(e),/invalid_ledger_event/)
+  const paused = summariseLedger([
+    {type:'carrying_audit',at:'x',stopped_carrying:['a'],
+     started_carrying:[]},
+    {type:'veto_label',bearer:'parent_a',label:'resentment',
+     labelled_by:'parent_a',source:'bearer_self_report',at:'2026-12-29',
+     note:'private bearer words'}])
+  assert.equal(paused.carrying.verdict,'pause_and_confirm_with_bearer')
+  assert.equal(paused.carrying.veto.automatic_kill,false)
+  assert.equal(paused.carrying.veto.household_visible,'pause_flag_only')
+  assert.equal(JSON.stringify(paused).includes('private bearer words'),false)
+  const confirmed = summariseLedger([
+    {type:'veto_label',bearer:'parent_a',label:'monitoring',
+     labelled_by:'parent_a',source:'bearer_self_report'},
+    {type:'veto_confirmation',bearer:'parent_a',
+     confirmed_by:'parent_a',decision:'confirm'}])
+  assert.equal(confirmed.carrying.verdict,
+    'veto_confirmed_by_bearer_pause_and_redesign')
+  const withdrawn = summariseLedger([
+    {type:'veto_label',bearer:'parent_a',label:'feeding_memory',
+     labelled_by:'parent_a',source:'bearer_self_report'},
+    {type:'veto_confirmation',bearer:'parent_a',
+     confirmed_by:'parent_a',decision:'withdraw'}])
+  assert.equal(withdrawn.carrying.verdict,'veto_withdrawn_by_bearer')
+  // Provenance review moment
+  assert.match(paused.provenance_review.status,/review_due/)
+  const reviewed = summariseLedger([
+    {type:'provenance_review',reviewer:'parent_a',at:'2026-12-29',
+     scope:['weights','sensitivity_range'],outcome:'disagreed'}])
+  assert.equal(reviewed.provenance_review.status,'reviewed')
+  assert.equal(reviewed.provenance_review.disagreement_recorded,true)
+  assert.equal(reviewed.may_pay,false)
 })
