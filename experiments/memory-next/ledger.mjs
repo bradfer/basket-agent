@@ -46,7 +46,7 @@ export const DEFAULT_SENSITIVITY_RANGE = Object.freeze({
 })
 const KINDS = {
   consequential_catch: ['kind', 'weight', 'prevented', 'evidence', 'person'],
-  omission_sample: ['sampled_at', 'missed', 'should_have_surfaced', 'owner_confirmed'],
+  omission_sample: ['sampled_at', 'missed', 'should_have_surfaced', 'owner_confirmed', 'severity'],
   interruption: ['timing', 'bearer', 'prompted_by'],
   capture_labour: ['person', 'mode', 'items', 'turns'],
   benefit_by_person: ['person', 'catches_weighted'],
@@ -73,6 +73,16 @@ const num = (v, lo, hi, name) => {
   if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi) bad(`${name} out of range`)
   return v
 }
+// Deep clone + deep freeze: a validated event can never be mutated
+// through a nested array/object the caller still holds (or vice versa).
+function deepFreezeClone(value) {
+  if (Array.isArray(value)) return Object.freeze(value.map(deepFreezeClone))
+  if (value && typeof value === 'object')
+    return Object.freeze(
+      Object.fromEntries(Object.entries(value).map(([k, v]) => [k, deepFreezeClone(v)])),
+    )
+  return value
+}
 export function validateLedgerEvent(e) {
   if (!e || typeof e !== 'object' || Array.isArray(e)) bad('not an object')
   const allowed = KINDS[e.type]
@@ -92,6 +102,20 @@ export function validateLedgerEvent(e) {
   if (e.type === 'omission_sample') {
     if (typeof e.owner_confirmed !== 'boolean') bad('owner_confirmed')
     if (!Array.isArray(e.missed) || !Array.isArray(e.should_have_surfaced)) bad('omission lists')
+    // Severity is explicit only: a missed item is a plain label (severity
+    // unknown) or {label, severity}; the event may carry one severity
+    // for items without their own. Severity is never inferred from text.
+    if (e.severity !== undefined && typeof e.severity !== 'string') bad('omission severity')
+    for (const m of e.missed) {
+      if (typeof m === 'string') {
+        if (!m) bad('missed label')
+      } else if (m && typeof m === 'object' && !Array.isArray(m)) {
+        if (Object.keys(m).some((k) => !['label', 'severity'].includes(k)))
+          bad('missed item fields')
+        if (typeof m.label !== 'string' || !m.label) bad('missed label')
+        if (m.severity !== undefined && typeof m.severity !== 'string') bad('missed severity')
+      } else bad('missed item')
+    }
   }
   if (e.type === 'interruption') {
     if (!(e.timing in TIMING_WEIGHTS)) bad('timing')
@@ -141,7 +165,7 @@ export function validateLedgerEvent(e) {
       bad('provenance review scope')
     if (!['agreed', 'disagreed', 'changed'].includes(e.outcome)) bad('provenance review outcome')
   }
-  return Object.freeze({ ...e })
+  return deepFreezeClone(e)
 }
 export function createLedger() {
   const events = []
@@ -223,16 +247,31 @@ export function summariseLedger(
   // (missed consequential item in omission sample, owner-confirmed)
   // or weight-3 catch asymmetry is reported separately; many weight-1
   // catches never offset a severe miss.
-  const severeMisses = omissions.reduce(
-    (n, e) => n + e.missed.filter((m) => /severe|derailed|stockout/i.test(String(m))).length,
-    0,
-  )
+  // Explicit severity only: {label, severity: 'severe'} items, or an
+  // event-level severity applying to items without their own. A label
+  // that merely sounds severe is severity-unknown, never rated for the
+  // owner by inference.
+  const KNOWN_SEVERITIES = ['severe', 'non_severe', 'not_severe', 'minor', 'moderate']
+  let severeMisses = 0
+  let severityUnknown = 0
+  for (const e of omissions)
+    for (const m of e.missed) {
+      const severity = (m && typeof m === 'object' ? m.severity : undefined) ?? e.severity
+      if (severity === 'severe') severeMisses++
+      else if (!KNOWN_SEVERITIES.includes(severity)) severityUnknown++
+    }
   const fatTail = {
     severe_misses: severeMisses,
+    severity_unknown: severityUnknown,
     weight3_catches: catches.filter((e) => e.weight === 3).length,
     weight1_catches: catches.filter((e) => e.weight === 1).length,
     volume_cancels_severity: false,
-    verdict: severeMisses > 0 ? 'severe_miss_present_not_offset_by_volume' : 'no_severe_miss',
+    verdict:
+      severeMisses > 0
+        ? 'severe_miss_present_not_offset_by_volume'
+        : severityUnknown > 0
+          ? 'severity_unknown_not_rated_by_owner'
+          : 'no_severe_miss',
   }
   // Sensitivity (MEM-09 meta-weights): anchors always include equal
   // weights ("turns are turns" is a position a household member may
@@ -248,8 +287,16 @@ export function summariseLedger(
     label: 'range_provenance_unspecified',
   }
   const committedAt = rangeProvenance.committed_at || rangeProvenance.chosen_at || null
+  // Pre-committed only when all three are explicit: committed before the
+  // verdict, a named chooser, and a commitment time. Anything missing
+  // is post-hoc negotiation, not a sensitivity check.
   const postHoc =
-    rangeProvenance.committed_before_verdict === false ||
+    !(
+      rangeProvenance.committed_before_verdict === true &&
+      rangeProvenance.chosen_by &&
+      rangeProvenance.chosen_by !== 'unspecified' &&
+      committedAt
+    ) ||
     (verdictSeenAt && committedAt && String(committedAt) > String(verdictSeenAt))
   const net = (w) => weightedCatches - interruptions.reduce((sum, e) => sum + w[e.timing], 0)
   const anchors = [
@@ -271,10 +318,11 @@ export function summariseLedger(
   const rangeNets = rangeSets.map(net)
   const nets = [...anchors.map((a) => a.net), ...rangeNets]
   const bearerValues = Object.values(bearerNets)
+  const chosenNet = net(timingW)
   const bearerFlip =
     bearerValues.length > 0 &&
-    ((bearerValues.some((n) => n < 0) && net(timingW) > 0) ||
-      (bearerValues.some((n) => n > 0) && bearerValues.some((n) => n < 0)))
+    ((chosenNet >= 0 && bearerValues.some((n) => n < 0)) ||
+      (chosenNet <= 0 && bearerValues.some((n) => n > 0)))
   const sensitivity = {
     anchors,
     bearer_nets: bearerNets,
@@ -304,15 +352,36 @@ export function summariseLedger(
   const flag = (a) =>
     a && a.started_carrying.length >= a.stopped_carrying.length && a.started_carrying.length > 0
   const consecutiveFlags =
-    audits.length >= 2 && flag(audits[audits.length - 1]) && flag(audits[audits.length - 2])
+    audits.length >= 2 &&
+    flag(audits[audits.length - 1]) &&
+    flag(audits[audits.length - 2]) &&
+    audits[audits.length - 1].at != null &&
+    audits[audits.length - 2].at != null &&
+    audits[audits.length - 1].at !== audits[audits.length - 2].at
   // MEM-09 bearer-only veto: started-carrying text alone never labels
   // resentment/monitoring (that would be inference). Only a bearer
   // self-report veto_label counts, and it means pause-and-confirm with
   // that bearer, not an automatic kill. Label content stays private
   // to the bearer; the household sees a pause flag only.
   const vetoLabels = by('veto_label')
-  const vetoConfirmations = by('veto_confirmation')
-  const lastConfirmation = vetoConfirmations[vetoConfirmations.length - 1]
+  // Resolved per bearer, in event order: one bearer's withdrawal never
+  // clears another's label, and a fresh label reopens that bearer's
+  // pause even after an earlier withdrawal or confirmation.
+  const stateByBearer = {}
+  for (const e of ev) {
+    if (e.type === 'veto_label') stateByBearer[e.bearer] = 'pause_and_confirm_with_bearer'
+    else if (e.type === 'veto_confirmation' && e.bearer in stateByBearer)
+      stateByBearer[e.bearer] =
+        e.decision === 'confirm'
+          ? 'veto_confirmed_by_bearer_pause_and_redesign'
+          : 'veto_withdrawn_by_bearer'
+  }
+  const bearerStates = Object.values(stateByBearer)
+  const vetoState = bearerStates.includes('pause_and_confirm_with_bearer')
+    ? 'pause_and_confirm_with_bearer'
+    : bearerStates.includes('veto_confirmed_by_bearer_pause_and_redesign')
+      ? 'veto_confirmed_by_bearer_pause_and_redesign'
+      : 'veto_withdrawn_by_bearer'
   const veto = vetoLabels.length
     ? {
         labels: vetoLabels.map((e) => ({
@@ -322,12 +391,11 @@ export function summariseLedger(
           content_private_to_bearer: true,
         })),
         household_visible: 'pause_flag_only',
-        state: !lastConfirmation
-          ? 'pause_and_confirm_with_bearer'
-          : lastConfirmation.decision === 'confirm'
-            ? 'veto_confirmed_by_bearer_pause_and_redesign'
-            : 'veto_withdrawn_by_bearer',
-        confirm_with: [...new Set(vetoLabels.map((e) => e.bearer))],
+        state: vetoState,
+        state_by_bearer: stateByBearer,
+        confirm_with: Object.keys(stateByBearer).filter(
+          (b) => stateByBearer[b] === 'pause_and_confirm_with_bearer',
+        ),
         automatic_kill: false,
       }
     : null

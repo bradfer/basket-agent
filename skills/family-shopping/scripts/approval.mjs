@@ -74,6 +74,8 @@ function validSlotWindow(w) {
 export function ownerTolerances({
   maxTotalDeltaCents = 0,
   maxLineDeltaCents = 0,
+  maxPriceChangeLineDeltaCents = maxLineDeltaCents,
+  maxSubstituteLineDeltaCents = maxLineDeltaCents,
   allowSamePackSubstitute = false,
   maxCumulativeDriftCents = maxTotalDeltaCents,
   neverTolerateIds = [],
@@ -82,6 +84,8 @@ export function ownerTolerances({
   need(
     int(maxTotalDeltaCents, 0, 100000) &&
       int(maxLineDeltaCents, 0, 100000) &&
+      int(maxPriceChangeLineDeltaCents, 0, 100000) &&
+      int(maxSubstituteLineDeltaCents, 0, 100000) &&
       int(maxCumulativeDriftCents, 0, 100000),
     'invalid_tolerances',
   )
@@ -95,7 +99,9 @@ export function ownerTolerances({
   return Object.freeze({
     schema: TOLERANCE_SCHEMA,
     maxTotalDeltaCents,
-    maxLineDeltaCents,
+    maxLineDeltaCents: Math.max(maxPriceChangeLineDeltaCents, maxSubstituteLineDeltaCents),
+    maxPriceChangeLineDeltaCents,
+    maxSubstituteLineDeltaCents,
     allowSamePackSubstitute,
     maxCumulativeDriftCents,
     neverTolerateIds: Object.freeze([...new Set(neverTolerateIds)]),
@@ -128,7 +134,7 @@ const slotLabel = (slot) => {
 // evidence is not "unchanged" — it is unverifiable, so it re-approves.
 function freshnessMap(cart, lines) {
   const map = {}
-  for (const id of lines.keys()) {
+  for (const id of [...lines.keys()].sort()) {
     const line = lines.get(id)
     const raw = cart.freshnessDates?.[id] ?? line.freshnessDate ?? line.useBy?.date ?? line.useBy
     if (!validDate(raw)) return null
@@ -266,7 +272,10 @@ export function assessApprovalChange({
     if (never.has(id)) breaches.push({ id, kind: 'never_tolerate' })
     else if (substituted && !tol.allowSamePackSubstitute)
       breaches.push({ id, kind: 'substitute_not_tolerated' })
-    else if (Math.abs(lineDeltaCents) > tol.maxLineDeltaCents)
+    else if (
+      Math.abs(lineDeltaCents) >
+      (substituted ? tol.maxSubstituteLineDeltaCents : tol.maxPriceChangeLineDeltaCents)
+    )
       breaches.push({ id, kind: 'line_delta_over_tolerance' })
   }
   if (Math.abs(totalDeltaCents) > tol.maxTotalDeltaCents)
@@ -321,6 +330,11 @@ export function assessApprovalChange({
       ...(toleratedSlotChange
         ? [
             `Delivery slot: ${slotLabel(toleratedSlotChange.from)} → ${slotLabel(toleratedSlotChange.to)} — inside your ${toleratedSlotChange.window.earliest}–${toleratedSlotChange.window.latest} window on ${toleratedSlotChange.window.date}, fee ${toleratedSlotChange.feeDeltaCents >= 0 ? '+' : ''}${formatCents(toleratedSlotChange.feeDeltaCents)} within drift budget, freshness dates unchanged — slot-window tolerance`,
+          ]
+        : []),
+      ...(unexplainedCents !== 0
+        ? [
+            `Fees/discounts: ${unexplainedCents >= 0 ? '+' : ''}${formatCents(unexplainedCents)} — total movement not explained by line changes`,
           ]
         : []),
       ...changes.map(
@@ -433,7 +447,7 @@ export function decayStockCandidates(candidates = [], now = Date.now(), { freshn
       freshnessFraction: Math.round(fraction * 1000) / 1000,
       effectiveConfidence,
       stale,
-      action: stale || effectiveConfidence === 'low' ? 'ask' : 'show',
+      action: steps > 0 || stale || effectiveConfidence === 'low' ? 'ask' : 'show',
       canSuggestSkip: false, // decay view alone never skips; confirm flow decides
       reasonCode: stale ? 'BSK-STK-STALE' : steps ? 'BSK-STK-DECAYED' : 'BSK-STK-COVER-CANDIDATE',
       may_pay: false,

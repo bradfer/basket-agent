@@ -37,7 +37,10 @@ export declare function provenanceSlip(...args: any[]): any
 export declare function decayStockCandidates(...args: any[]): any
 export declare function adversarialDemo(...args: any[]): any
 export declare const TOLERANCE_SCHEMA: any
-export declare function TOLERANCE_PROPOSAL_THRESHOLDS(...args: any[]): any
+export declare const TOLERANCE_PROPOSAL_THRESHOLDS: Readonly<{
+  price_change: number
+  same_pack_substitute: number
+}>
 export declare function proposeTolerances(...args: any[]): any
 export declare function declineToleranceProposal(...args: any[]): any
 export declare function acceptToleranceProposal(...args: any[]): any

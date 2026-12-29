@@ -181,7 +181,10 @@ function createStore({
       scopeOk(scope)
       usable()
       if (grants().has(scope)) return this.status()
-      commit(pack, { ...authority, grants: [...authority.grants, scope] })
+      commit(bump(structuredClone(pack)), {
+        ...authority,
+        grants: [...authority.grants, scope],
+      })
       return {
         granted: scope,
         reason: `Owner granted ${scope} saving. ` + 'No other scope is saved.',
@@ -193,7 +196,10 @@ function createStore({
       scopeOk(scope)
       usable()
       // Revocation stops writes AND use; data stays until forget/regrant.
-      commit(pack, { ...authority, grants: authority.grants.filter((s) => s !== scope) })
+      commit(bump(structuredClone(pack)), {
+        ...authority,
+        grants: authority.grants.filter((s) => s !== scope),
+      })
       return {
         revoked: scope,
         reason:

@@ -89,7 +89,10 @@ export function gradeRecord(r) {
   const withinTolerance =
     checkoutErrorCents !== null && checkoutErrorCents <= toleranceCents(r.verifiedTotalCents)
   const completeUsableQuote =
-    autoFailures.length === 0 && r.matchedLines === r.requestedLines && withinTolerance
+    autoFailures.length === 0 &&
+    r.matchedLines === r.requestedLines &&
+    r.feesIncluded !== false &&
+    withinTolerance
   const reversalCounts =
     r.rankingReversal === true &&
     r.correctedMarginCents !== undefined &&

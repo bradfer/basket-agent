@@ -92,8 +92,15 @@ export function buildGroupedReview({
   const evidenceKey = JSON.stringify({
     household,
     revision,
-    items: items.map((i) => [i.id, i.evidence.map((e) => e.observedAt)]),
-    list: relevant.map((i) => i.id),
+    items: items.map((i) => [
+      i.id,
+      i.pack,
+      i.qty,
+      i.group,
+      i.eligible,
+      i.evidence.map((e) => [e.source, e.observedAt, e.qty, e.pack, e.confirmation, e.expiresAt]),
+    ]),
+    list: relevant.map((i) => [i.id, i.pack, i.qty]),
   })
   const reviewId = 'rev_' + createHash('sha256').update(evidenceKey).digest('hex').slice(0, 16)
   const groups = { fresh: [], stale: [], conflicting: [] }
