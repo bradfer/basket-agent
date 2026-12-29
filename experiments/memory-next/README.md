@@ -1,3 +1,5 @@
+> Tier: Experiment (see ARCHITECTURE.md). Review by 31 Jan 2027: promote with tests or archive. Synthetic only, may_pay=false.
+
 # Household memory next · MEM-02–07 · 28 December 2026
 
 Lab prototype only, outside the distributed package (`package.json` files

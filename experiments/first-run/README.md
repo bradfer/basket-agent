@@ -1,3 +1,5 @@
+> Tier: Experiment (see ARCHITECTURE.md). Review by 31 Jan 2027: promote with tests or archive. Synthetic only, may_pay=false.
+
 # Basket 60-second first run + DISC-02 holds · 29 Dec 2026
 
 Simulation/experiment only, outside distributed package. Synthetic fictional
