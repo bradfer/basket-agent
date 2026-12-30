@@ -1,5 +1,17 @@
 # Change record
 
+## Unreleased · 30 December 2026
+
+### Discoverability and distribution
+README, package metadata and skill description rewritten for household,
+developer, search-engine and personal-agent discovery; natural-language
+request examples; eight consolidated discovery guides and a machine-readable
+discovery audit; 30-request discovery evaluation (simulated, not third-party
+agent testing). No payment or authorisation boundary changed, no retailer
+integration or unverified compatibility claimed. GitHub repository
+description/topics still need owner-side update (connector has no repo
+metadata tool).
+
 ## Unreleased · 29 December 2026
 
 ### Repository audit fixes
