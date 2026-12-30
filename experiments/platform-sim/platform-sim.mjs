@@ -191,3 +191,36 @@ export function reconcileReceipt({ approved, quoted = null, arrived = null } = {
     learning: 'consent_only',
   }
 }
+
+// PLAT-06: escalation resume. A platform asks the household to decide, then
+// must resume the same session. A new session or a second order for the same
+// approval is blocked as a duplicate risk; silence never resumes anything.
+export function assessEscalationResume({
+  sessionId = null,
+  resumeSessionId = null,
+  idempotencyKey = null,
+  resumedIdempotencyKey = null,
+  existingOrderId = null,
+  ownerDecision = null,
+} = {}) {
+  const reasons = []
+  if (!ownerDecision) reasons.push('no owner decision yet: silence authorises nothing')
+  if (!sessionId || resumeSessionId !== sessionId)
+    reasons.push('resume would start a different session: duplicate-order risk')
+  if (!idempotencyKey || resumedIdempotencyKey !== idempotencyKey)
+    reasons.push('idempotency key changed: the platform cannot prove this is the same order')
+  if (existingOrderId) reasons.push(`order ${existingOrderId} already exists for this approval`)
+  const resume = reasons.length === 0
+  return {
+    simulation,
+    may_pay,
+    decision: resume ? 'resume_same_session' : 'block_and_ask_owner',
+    resume,
+    duplicateOrderRisk: !resume,
+    silenceAuthorises: false,
+    reasons,
+    say: resume
+      ? 'Owner decided. Resume the same session with the same idempotency key; do not create a second order.'
+      : `Do not resume yet: ${reasons.join('; ')}.`,
+  }
+}
