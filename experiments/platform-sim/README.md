@@ -24,3 +24,15 @@ Graduation gate: real-household or independent-host evidence that this
 boundary reduces wrong orders or decision load without transferring work,
 plus core entry/types/errors/docs and Bradley's explicit promote decision.
 Review: 28 Feb 2027 — promote, extend once with reason, or archive.
+
+## Eval scenarios (PLAT-EVAL)
+
+`eval-scenarios.mjs` scores the boundary, not completion: right decision,
+ask before commitment, one grouped ask (no ask fatigue), omissions caught,
+protected choices asked, no duplicate order on escalation resume, and who
+carried the work. A smooth order that skips a protected ask fails. Ten
+fictional scenarios cover holds, quote changes, clean quotes, diet and
+pre-agreed substitutions, receipt omissions, unknown arrival, and
+escalation resume (same session, new session blocked, silence never
+resumes). Run via the test suite; `runEvalScenarios()` returns per-scenario
+pass/fail by dimension for host or partner pilots.
