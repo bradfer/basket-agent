@@ -10,7 +10,7 @@ It helps your agent work out what you already have, what you need, what to use f
 
 **Plug in the rules. Keep the judgement.**
 
-[Add Basket](#add-basket) · [Try the demo](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
+[Add Basket](#add-basket) · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
 
 ## What can Basket help with?
 
