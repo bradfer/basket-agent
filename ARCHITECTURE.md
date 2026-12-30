@@ -58,6 +58,10 @@ persistence, and Bradley's explicit promote decision at review date
 - Failure/unsuccessful-outcomes simulation — outcome: one grouped
   exception when a shop goes wrong, correction without carrying
   labour, no live retailer/refund claim until pilot evidence.
+- `experiments/platform-sim/` — Basket beside powerful grocer
+  platforms. Outcome: right order, right questions, proof of what
+  happened, without Basket becoming catalogue/checkout/payment.
+  ACP/UCP/AP2-shaped fictional fixtures only. Review: 28 Feb 2027.
 - Discovery DISC-03–05 — not built; holds proven first, permitted
   data only. Validation PR #22 — rebase/rerun or close, do not rot.
 
