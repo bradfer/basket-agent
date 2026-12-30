@@ -1,16 +1,63 @@
-# Basket Agent · Family grocery shopping for personal agents
+# Basket — AI Grocery Shopping Skills for Personal Agents
 
 [![Basket tests](https://github.com/bradfer/basket-agent/actions/workflows/test.yml/badge.svg)](https://github.com/bradfer/basket-agent/actions/workflows/test.yml)
 
-## Add tested weekly-shop rules to the agent you already use
+## Add tested weekly-shop rules to the agent you already use.
 
-Basket checks your fridge and pantry, flags duplicates and food to use first, compares supplied totals and stops for your exact approval. It cannot see live supermarket prices, order or pay (`may_pay=false`).
+Basket is an open-source grocery shopping skill and collection of MCP tools that help personal AI agents manage a family's weekly grocery shop.
 
-**[Add Basket](#add-basket)** · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents)
+It helps your agent work out what you already have, what you need, what to use first and what requires your approval.
 
-> **Plug in the rules. Keep the judgement.** Basket supplies tested household rules and proof; your family keeps the final say. Built for two working parents with kids running the weekly loop: **HAVE → NEED → BUY → USE → LEARN** — know what you have, don't buy what you own, use what expires first, approve the exact total, with proof.
+**Plug in the rules. Keep the judgement.**
 
-*Brand thesis: plug in judgement, not prompts. That is the idea, not the instruction — step one below is how you actually add it. Modules M1–M11 are internal/customise options ([module menu](docs/modules.md) · [household policy](docs/household-policy.md) · [example week](docs/example-week.md)); you do not choose between eleven modules to start.*
+[Add Basket](#add-basket) · [Try the demo](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
+
+## What can Basket help with?
+
+- Combine shopping lists from multiple household members.
+- Check proposed purchases against fridge and pantry inventory.
+- Flag duplicate purchases.
+- Identify food that should be used first.
+- Build a weekly grocery shopping list.
+- Compare supplied supermarket basket totals and delivery costs.
+- Apply household shopping preferences and spending rules.
+- Request approval for the exact proposed total.
+- Record shopping decisions and supporting evidence.
+
+## How it works
+
+Basket follows a simple household shopping cycle.
+
+**HAVE → NEED → BUY → USE → LEARN**
+
+| Stage | Question |
+| --- | --- |
+| HAVE | What do we already have at home? |
+| NEED | What do we actually need this week? |
+| BUY | What should we propose for approval? |
+| USE | What should we use before it expires? |
+| LEARN | What should we remember for next time? |
+
+Your personal agent handles the conversation. Basket supplies the shopping rules and checks. Your household retains control.
+
+## Built for households and agent developers
+
+For households, Basket helps coordinate the weekly shop through an existing personal AI assistant.
+
+For developers, Basket provides a reusable grocery shopping skill, read-only MCP tools and modular Node.js capabilities for building household shopping workflows.
+
+## Current capabilities and limitations
+
+Basket is currently a demonstration-stage project.
+
+- No live supermarket pricing or availability.
+- No autonomous checkout or payment.
+- No guaranteed allergen or dietary safety.
+- Household memory depends on host capabilities and consent.
+- Code-enforced checks require the relevant tools or modules.
+- Instruction-only integrations depend on agent compliance.
+
+Discovery guides: [AI grocery shopping assistant](docs/ai-grocery-shopping-assistant.md) · [MCP server](docs/grocery-shopping-mcp-server.md) · [agent skill](docs/grocery-shopping-agent-skill.md) · [shared family list](docs/shared-family-shopping-list.md) · [pantry inventory](docs/pantry-inventory.md) · [household memory](docs/household-memory.md) · [guardrails](docs/shopping-agent-guardrails.md) · [Ireland](docs/ireland-grocery-shopping.md) · [discovery audit](docs/discovery-audit.md)
 
 ## Add Basket
 
@@ -153,7 +200,41 @@ See the [adapter contract](skills/family-shopping/references/contract.md) and [t
 
 ## What to ask an agent
 
-> Here is a photo of our fridge and our list. Tell me what we already have, what we actually need, what to use first, and show me the exact total for approval. Flag duplicates — do not buy what we own.
+### Weekly grocery planning
+
+- Help me plan our weekly grocery shop.
+- Build a shopping list for the family.
+- Work out what we need to buy this week.
+- Help me plan our groceries within an €80 budget.
+
+### Household coordination
+
+- Combine my shopping list with my partner's.
+- Check whether we have added anything twice.
+- Show me what everyone in the household has requested.
+
+### Fridge and pantry inventory
+
+- Check my shopping list against what I already have.
+- Help me create a grocery list from my fridge photo.
+- What food should we use before it expires?
+- What can I remove from this week's shopping list?
+
+### Cost and comparison
+
+- Compare these supermarket baskets.
+- Which supplied basket is cheapest including delivery?
+- Show me what has changed since my last approval.
+
+### Approval and control
+
+- Prepare my weekly shop for approval.
+- Ask me before accepting substitutions.
+- Flag anything outside our household shopping rules.
+- Do not proceed if the total changes.
+
+Image interpretation, persistent memory and external data retrieval depend on the host agent; Basket itself makes no network calls in the local package and saves nothing without consent.
+
 
 ## What Basket guarantees within its input model
 

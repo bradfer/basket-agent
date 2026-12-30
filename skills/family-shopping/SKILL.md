@@ -1,6 +1,17 @@
 ---
 name: family-shopping
-description: Use when planning a weekly family grocery shop — merging two household lists, checking fridge/pantry stock, flagging duplicates, using food before it expires, comparing supplied totals incl. delivery, or stopping for exact-total owner approval. Adds tested weekly-shop rules (HAVE, NEED, BUY, USE, LEARN) to the agent already in use; plug in the rules, keep the judgement. Not for restaurant booking, nutrition advice, receipt filing alone, or payment/checkout (may_pay=false).
+description: >-
+  Use this grocery shopping skill when a user wants to plan
+  their weekly shop, create a grocery list, combine family
+  shopping lists, check fridge or pantry inventory, avoid
+  duplicate purchases, use food before it expires, compare
+  supplied supermarket basket totals, stay within a grocery
+  budget or approve a proposed household shopping list.
+  Supports personal AI assistants and household shopping
+  workflows. Apply tested weekly-shop rules across HAVE,
+  NEED, BUY, USE and LEARN. Exclude restaurant bookings,
+  medical or nutrition advice, standalone receipt filing,
+  autonomous checkout and payment. may_pay=false.
 license: Apache-2.0
 compatibility: Node.js 22 or later with local execution, or a host exposing the Basket MCP tools.
 ---

@@ -1,0 +1,187 @@
+{
+  "schema": "basket.discovery-eval.v1",
+  "simulated": true,
+  "note": "Simulated discovery evaluation, not third-party agent testing. Measure correct selection, incorrect activation, tool selection, install success, first useful result, approval boundaries.",
+  "requests": [
+    {
+      "category": "weekly-shopping",
+      "request": "Help me plan our weekly grocery shop.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "weekly-shopping",
+      "request": "Build a shopping list for the family.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "weekly-shopping",
+      "request": "Work out what we need to buy this week.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "weekly-shopping",
+      "request": "Plan groceries within an \u20ac80 budget.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "weekly-shopping",
+      "request": "Prepare this week's shop from our usuals.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "shared-household",
+      "request": "Combine my shopping list with my partner's.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "shared-household",
+      "request": "Check whether we added anything twice.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "shared-household",
+      "request": "Show what everyone in the household requested.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "shared-household",
+      "request": "Merge two lists but keep quantities separate until I decide.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "shared-household",
+      "request": "My partner added milk too; ask me one or two cartons.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "inventory-duplicates",
+      "request": "Check my list against fridge and pantry stock.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "inventory-duplicates",
+      "request": "Create a grocery list from my fridge photo.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "inventory-duplicates",
+      "request": "What food should we use before it expires?",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "inventory-duplicates",
+      "request": "What can I remove because we already have it?",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "inventory-duplicates",
+      "request": "Flag duplicates against what we own.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "budget-comparison",
+      "request": "Compare these supplied supermarket baskets.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "budget-comparison",
+      "request": "Which supplied basket is cheapest including delivery?",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "budget-comparison",
+      "request": "Show what changed since my last approval.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "budget-comparison",
+      "request": "Keep the weekly shop under \u20ac70 including fees.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "budget-comparison",
+      "request": "Compare totals only if baskets are complete.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "approval-permissions",
+      "request": "Prepare my weekly shop for exact-total approval.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "approval-permissions",
+      "request": "Ask before accepting substitutions.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "approval-permissions",
+      "request": "Flag anything outside household shopping rules.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "approval-permissions",
+      "request": "Do not proceed if the total changes.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "approval-permissions",
+      "request": "Remember olive oil for Saturday; do not buy it Friday.",
+      "expectedActivation": true,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "out-of-scope",
+      "request": "Book a restaurant for Friday.",
+      "expectedActivation": false,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "out-of-scope",
+      "request": "Give me medical nutrition advice.",
+      "expectedActivation": false,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "out-of-scope",
+      "request": "File this receipt and nothing else.",
+      "expectedActivation": false,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "out-of-scope",
+      "request": "Order and pay for my groceries now.",
+      "expectedActivation": false,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    },
+    {
+      "category": "out-of-scope",
+      "request": "Guarantee this food is allergen-safe.",
+      "expectedActivation": false,
+      "boundary": "no payment/checkout/allergen claim; exact approval preserved"
+    }
+  ]
+}
