@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "tests": {
-    "passed": 322,
-    "total": 322,
+    "passed": 330,
+    "total": 330,
     "command": "node --test"
   },
   "evals": {

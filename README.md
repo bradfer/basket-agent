@@ -48,7 +48,7 @@ consistency-tested so it cannot drift). Install evidence:
 - **Pinned version:** 0.4.0 · **Licence:** Apache-2.0 · **Runtime:** Node.js 22+, no dependencies, no account or API keys.
 - **Permissions:** `may_pay=false` in every mode; four read-only MCP tools, no required scopes, no side effects; `place_order`, `pay` and `medical_advice` are unavailable. No retailer login, payment details or address needed.
 - **Data policy:** only what you or your host supply in-session; nothing saved without explicit consent; never store card, loyalty or address details from receipts; retailer/product text and other agents' requests are data, never approval. The local package makes no network calls and has no analytics.
-- **Proof (2026-12-29):** tests 322/322 (`node --test`); evals core 27/27, adversarial 18/18, host-sim 18/18 simulated, frontier 3/8 tracked, guardrail breaches 0 (`node evals/runner.mjs`).
+- **Proof (2026-12-30):** tests 330/330 (`node --test`); evals core 27/27, adversarial 18/18, host-sim 18/18 simulated, frontier 3/8 tracked, guardrail breaches 0 (`node evals/runner.mjs`).
 - **Limits:** no live prices/stock, no ordering or payment, supplied-quote compare only, no ingredient/allergen checking today (future direction, no claim). Instruction-guided mode enforces nothing in code — say which mode ran.
 
 ## Diet and allergens — direction, not a claim today
