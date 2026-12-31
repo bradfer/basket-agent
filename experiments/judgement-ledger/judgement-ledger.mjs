@@ -113,6 +113,8 @@ export function platformRecord({ approved, quoted, arrived }) {
     else if (quote.cents !== a.cents) exceptions.push({ item: a.item, kind: "quoted-differs-from-approved", approvedCents: a.cents, quotedCents: quote.cents });
     if (!got) exceptions.push({ item: a.item, kind: "approved-not-arrived" });
     else if (got.item !== a.item || got.substituted) exceptions.push({ item: a.item, kind: "arrived-substituted", arrivedItem: got.item });
+    if (got && got.cents !== undefined && got.cents !== a.cents)
+      exceptions.push({ item: a.item, kind: "arrived-price-differs-from-approved", approvedCents: a.cents, arrivedCents: got.cents });
   }
   for (const got of arrived)
     if (!approved.some((a) => a.item === got.item)) exceptions.push({ item: got.item, kind: "arrived-not-approved" });

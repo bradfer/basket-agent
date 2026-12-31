@@ -60,6 +60,13 @@ test("own record catches quoted/arrived divergence without platform receipt", ()
   assert.ok(r.exceptions.some((e) => e.kind === "quoted-differs-from-approved"));
   assert.ok(r.exceptions.some((e) => e.kind === "approved-not-arrived"));
   assert.ok(r.exceptions.some((e) => e.kind === "arrived-not-approved"));
+  const over = platformRecord({
+    approved: [{ item: "milk", cents: 150 }],
+    quoted: [{ item: "milk", cents: 150 }],
+    arrived: [{ item: "milk", cents: 250 }],
+  });
+  assert.equal(over.clean, false);
+  assert.ok(over.exceptions.some((e) => e.kind === "arrived-price-differs-from-approved"));
 });
 test("platform policy change requires re-approval", () => {
   assert.equal(platformPolicyChange({ substitution: "ask" }, { substitution: "auto" }).requiresReapproval, true);
