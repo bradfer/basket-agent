@@ -107,6 +107,21 @@ export function platformRecord({ approved, quoted, arrived }) {
   const key = (x) => x.item;
   const q = new Map(quoted.map((x) => [key(x), x])), ar = new Map(arrived.map((x) => [key(x), x]));
   const exceptions = [];
+  // Duplicates/quantities: last-wins maps must not hide a substituted
+  // or double delivery behind a later clean entry.
+  for (const [label, rows] of [["quoted", quoted], ["arrived", arrived]]) {
+    const counts = new Map();
+    for (const r of rows) counts.set(r.item, (counts.get(r.item) ?? 0) + 1);
+    for (const [item, n] of counts)
+      if (n > 1) exceptions.push({ item, kind: `duplicate-${label}-entries`, count: n });
+    for (const r of rows)
+      if (r.substituted) exceptions.push({ item: r.item, kind: `${label}-substituted-entry` });
+  }
+  for (const a of approved) {
+    const got = ar.get(a.item);
+    if (got && a.qty !== undefined && got.qty !== undefined && got.qty !== a.qty)
+      exceptions.push({ item: a.item, kind: "arrived-qty-differs-from-approved", approvedQty: a.qty, arrivedQty: got.qty });
+  }
   for (const a of approved) {
     const quote = q.get(a.item), got = ar.get(a.item);
     if (!quote) exceptions.push({ item: a.item, kind: "approved-not-quoted" });

@@ -24,7 +24,11 @@ export function measureProof(now = new Date()) {
   // are the only failures allowed here; anything else blocks the update.
   const blocking = failing.filter((name) => !/proof|capability card|trust blocks/i.test(name))
   if (!total || blocking.length) throw Error('test suite not green: ' + blocking.join('; '))
-  const pass = total
+  // Skipped/todo tests are not passed tests; report TAP's own counts.
+  const pass = Number(tap.match(/^# pass (\d+)$/m)?.[1])
+  const skipped = Number(tap.match(/^# skipped (\d+)$/m)?.[1] ?? 0)
+  if (!Number.isSafeInteger(pass) || skipped > 0)
+    throw Error(`proof counts unverifiable: pass=${pass} skipped=${skipped}`)
   const evals = JSON.parse(
     execFileSync(process.execPath, ['evals/runner.mjs', '--json'], {
       cwd: fileURLToPath(root),

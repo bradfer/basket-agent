@@ -250,6 +250,14 @@ export function bridgeStockCandidates({
     refused = []
   const decidedItems = new Map()
   for (const d of decisions) {
+    if (!['confirm', 'correct', 'reject'].includes(d?.decision)) {
+      // A non-decision ('maybe', a typo) is never owner confirmation.
+      refused.push({
+        candidateId: d?.candidateId ?? null,
+        reasonCode: 'BSK-STK-INVALID-DECISION',
+      })
+      continue
+    }
     const c = byId.get(d?.candidateId)
     if (!c || !c.itemId || d.decision === 'reject') {
       if (d?.decision !== 'reject')

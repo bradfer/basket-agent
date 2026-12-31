@@ -218,7 +218,21 @@ export function run(name, args = {}, { onTrace, now, runId } = {}) {
   const revision = Number.isSafeInteger(args?.policy?.revision) ? args.policy.revision : null
   const tracer = createTracer({ onTrace, now: clock, runId, revision })
   const started = performance.now()
-  const inputJson = canonicalJson(args ?? null)
+  // Depth/size guard before any recursive canonicalisation of
+  // untrusted args: deep nesting is invalid_input, not a stack crash.
+  const depthCheck = (x, d = 0) => {
+    if (d > 32) throw Error('invalid_input')
+    if (Array.isArray(x)) for (const v of x) depthCheck(v, d + 1)
+    else if (x && typeof x === 'object')
+      for (const v of Object.values(x)) depthCheck(v, d + 1)
+  }
+  depthCheck(args ?? {})
+  let inputJson
+  try {
+    inputJson = canonicalJson(args ?? null)
+  } catch {
+    throw Error('invalid_input')
+  }
   tracer.emit('run.started', {
     outcome: 'started',
     tool: typeof name === 'string' && /^[a-z_]{1,40}$/.test(name) ? name : 'unknown',
