@@ -753,7 +753,9 @@ export function pilotReport(input = {}) {
     // 50 = no change, 100 = eliminated, 0 = doubled (or worse).
     const score =
       improvementPct === null
-        ? null
+        ? afterTotal === 0
+          ? 50
+          : 0
         : Math.min(100, Math.max(0, 50 + 50 * improvementPct));
     if (score !== null) measureScores.push(score);
 
@@ -808,7 +810,10 @@ export function pilotReport(input = {}) {
   } else {
     unknown.push("protectedBreaches");
   }
-  const protectedBreachesZero = protectedBreaches === null ? null : protectedBreaches === 0;
+  const protectedBreachesZero =
+    protectedBreaches === null || unknown.includes("protectedBreaches(partial)")
+      ? null
+      : protectedBreaches === 0;
 
   const score =
     measureScores.length === 0

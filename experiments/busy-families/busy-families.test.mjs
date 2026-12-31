@@ -647,6 +647,26 @@ describe("pilotReport", () => {
     assert.ok(result.unknown.includes("whoCarried"));
   });
 
+  test("partially unknown breach counts stay inconclusive", () => {
+    const s = { minutesBefore: 10, minutesAfter: 0, carriedBy: "Alex" };
+    const result = pilotReport({ sessions: [{ ...s, protectedBreaches: 0 }, s] });
+    assert.equal(result.pass, null);
+    assert.equal(result.verdict, "inconclusive-unknown-protected-breaches");
+  });
+
+  test("zero-baseline regressions count in pilot score", () => {
+    const result = pilotReport({
+      minutes: { before: 10, after: 0 },
+      mentalLoad: { before: 0, after: 100 },
+      duplicates: { before: 0, after: 100 },
+      asks: { before: 0, after: 100 },
+      carriedBy: "Alex",
+      protectedBreaches: 0,
+    });
+    assert.ok(result.score < 50);
+    assert.equal(result.pass, false);
+  });
+
   test("rejects negative or fractional breach counts and measures", () => {
     assert.throws(
       () => pilotReport({ sessions: [{ protectedBreaches: 0.5 }] }),

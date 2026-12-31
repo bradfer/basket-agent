@@ -81,3 +81,49 @@ test('PLAT-04 unknown arrival is never fully covered', () => {
   assert.equal(out.fullyCovered, false)
   assert.ok(out.unknown.includes('what actually arrived'))
 })
+
+test('PLAT-01 duplicate merge is protective and order-independent (Codex PR47)', () => {
+  const ordinary = { key: 'oat-bar', label: 'Oat bars (usual)', qty: 1, maxUnitCents: 350, acceptableSubstitutes: ['oat-bar-new', 'oat-bar-alt'] }
+  const protectedEntry = { key: 'oat-bar', label: 'Oat bars (usual)', qty: 2, dietLinked: true, maxUnitCents: 300, acceptableSubstitutes: ['oat-bar-new'] }
+  for (const items of [[ordinary, protectedEntry], [protectedEntry, ordinary]]) {
+    const out = translateIntent({ items })
+    assert.equal(out.cartIntent.items.length, 1)
+    const [item] = out.cartIntent.items
+    assert.equal(item.qty, 3)
+    assert.equal(item.mustAsk, true)
+    assert.match(item.mustAskReason, /diet-linked/)
+    assert.equal(item.maxUnitCents, 300)
+    assert.deepEqual(item.acceptableSubstitutes, ['oat-bar-new'])
+    assert.deepEqual(out.openMandateDraft.constraints.mustAskKeys, ['oat-bar'])
+  }
+})
+
+test('PLAT-03 translated mustAsk item always asks before substitution (Codex PR47)', () => {
+  const intent = translateIntent({
+    items: [{ key: 'oat-bar', label: 'Oat bars (usual)', qty: 1, dietLinked: true, acceptableSubstitutes: ['oat-bar-new'] }],
+  })
+  const [approvedItem] = intent.cartIntent.items
+  assert.equal(approvedItem.mustAsk, true)
+  // No prices on either side: the pre-agreed swap must still not auto-accept.
+  const out = assessSubstitution({
+    approvedItem,
+    proposed: { key: 'oat-bar-new', label: 'Oat bars (different recipe)' },
+  })
+  assert.equal(out.autoAccept, false)
+  assert.equal(out.decision, 'ask_owner_grouped')
+  assert.ok(out.reasons.some((r) => /diet-linked/.test(r)))
+})
+
+test('PLAT-04 unexpected delivered item is a grouped exception (Codex PR47)', () => {
+  const arrived = {
+    chargedCents: approvedRecord.totalCents,
+    lines: [
+      { key: 'milk', label: 'Milk 2L', qty: 2 },
+      { key: 'oat-bar', label: 'Oat bars (usual)', qty: 1 },
+      { key: 'chocolate', label: 'Chocolate', qty: 1 },
+    ],
+  }
+  const out = reconcileReceipt({ approved: approvedRecord, quoted: arrived, arrived })
+  assert.equal(out.fullyCovered, false)
+  assert.ok(out.exception.issues.some((i) => i.kind === 'unexpected_item' && i.key === 'chocolate'))
+})

@@ -25,8 +25,33 @@ export function translateIntent({
   for (const item of items) {
     if (heldKeys.has(item.key) || item.held) continue
     const prev = merged.get(item.key)
-    if (prev) prev.qty += item.qty ?? 1
-    else merged.set(item.key, { ...item, qty: item.qty ?? 1 })
+    if (!prev) {
+      merged.set(item.key, {
+        ...item,
+        qty: item.qty ?? 1,
+        acceptableSubstitutes: item.acceptableSubstitutes ? [...item.acceptableSubstitutes] : undefined,
+      })
+      continue
+    }
+    // Duplicate entries merge protectively and order-independently: a
+    // protective flag on any entry protects the merged item, the lowest
+    // stated unit limit wins, and a substitute stays pre-agreed only where
+    // every entry that lists substitutes agrees on it. Conflicting labels
+    // or sizes are surfaced as must-ask rather than silently first-wins.
+    prev.qty += item.qty ?? 1
+    prev.dietLinked = Boolean(prev.dietLinked || item.dietLinked)
+    prev.brandCritical = Boolean(prev.brandCritical || item.brandCritical)
+    prev.mustAsk = Boolean(prev.mustAsk || item.mustAsk)
+    const limits = [prev.maxUnitCents, item.maxUnitCents].filter((v) => v != null)
+    prev.maxUnitCents = limits.length ? Math.min(...limits) : null
+    if (item.acceptableSubstitutes) {
+      prev.acceptableSubstitutes = prev.acceptableSubstitutes
+        ? prev.acceptableSubstitutes.filter((s) => item.acceptableSubstitutes.includes(s))
+        : [...item.acceptableSubstitutes]
+    }
+    if ((item.label && prev.label && item.label !== prev.label) || (item.size && prev.size && item.size !== prev.size))
+      prev.conflictingDuplicates = true
+    prev.size = prev.size ?? item.size ?? null
   }
   const cartItems = [...merged.values()].map((item) => ({
     key: item.key,
@@ -34,13 +59,17 @@ export function translateIntent({
     qty: item.qty,
     size: item.size ?? null,
     maxUnitCents: item.maxUnitCents ?? null,
-    acceptableSubstitutes: item.acceptableSubstitutes ?? [],
-    mustAsk: Boolean(item.dietLinked || item.brandCritical),
+    acceptableSubstitutes: [...new Set(item.acceptableSubstitutes ?? [])].sort(),
+    mustAsk: Boolean(item.dietLinked || item.brandCritical || item.mustAsk || item.conflictingDuplicates),
     mustAskReason: item.dietLinked
       ? 'diet-linked choice: always ask, check the label'
       : item.brandCritical
         ? 'brand-critical choice'
-        : null,
+        : item.conflictingDuplicates
+          ? 'duplicate entries disagree on label or size: ask which is right'
+          : item.mustAsk
+            ? (item.mustAskReason ?? 'must-ask choice: always ask')
+            : null,
   }))
   return {
     simulation,
@@ -135,6 +164,10 @@ export function assessSubstitution({ approvedItem, proposed, policy = {} } = {})
   if (approvedItem?.held) reasons.push('held choice: never auto-filled')
   if (approvedItem?.dietLinked) reasons.push('diet-linked: always ask and check the label; Basket makes no allergen-safety claim')
   if (approvedItem?.brandCritical) reasons.push('brand-critical choice')
+  // A translated cart item carries its protection as mustAsk (translateIntent
+  // does not pass dietLinked/brandCritical through), so honour that flag too:
+  // the two simulation stages must not bypass the always-ask policy.
+  if (approvedItem?.mustAsk) reasons.push(approvedItem.mustAskReason ?? 'must-ask choice: always ask')
   if (proposed?.size && approvedItem?.size && proposed.size !== approvedItem.size) reasons.push('size changed')
   const delta = (proposed?.unitCents ?? 0) - (approvedItem?.unitCents ?? 0)
   if (delta > (policy.maxPriceDeltaCents ?? 0)) reasons.push(`price rises by ${eur(delta)}`)
@@ -175,6 +208,14 @@ export function reconcileReceipt({ approved, quoted = null, arrived = null } = {
     if (got?.damaged) issues.push({ kind: 'damaged', key: item.key, say: `${item.label} arrived damaged. Basket never declares food safe.` })
     if (got && got.qty !== undefined && got.qty !== item.qty)
       issues.push({ kind: 'wrong_quantity', key: item.key, say: `${item.label}: approved ${item.qty}, arrived ${got.qty}.` })
+  }
+  // Delivered lines are reconciled against the approved set too: an extra
+  // unapproved item is a wrong order even when everything approved arrived
+  // and the charged total is unchanged.
+  const approvedKeys = new Set((approved?.lines ?? []).map((l) => l.key))
+  for (const line of a.values()) {
+    if (!approvedKeys.has(line.key))
+      issues.push({ kind: 'unexpected_item', key: line.key, say: `${line.label ?? line.key} arrived but was not in your approved list.` })
   }
   const charged = arrived?.chargedCents ?? quoted?.chargedCents ?? null
   if (approved?.totalCents != null && charged != null && charged !== approved.totalCents)
