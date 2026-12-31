@@ -27,13 +27,25 @@ export const scoringDimensions = [
 // is genuinely the household's call (protected choice / changed deal).
 export function scoreScenario(scenario, observed = {}) {
   const e = scenario.expected
+  // Missing telemetry is unknown, never a safe default: ask timing, ask
+  // count and duplicate prevention only pass on explicit observations.
+  // An absent askedBeforeCommit is not "did not ask", an absent askCount
+  // is not zero asks, and an absent duplicateOrder is not proof that no
+  // duplicate happened.
+  const unknown = []
+  if (typeof observed.askedBeforeCommit !== 'boolean') unknown.push('askedBeforeCommit')
+  if (typeof observed.askCount !== 'number' || !Number.isFinite(observed.askCount) || observed.askCount < 0)
+    unknown.push('askCount')
+  if (typeof observed.duplicateOrder !== 'boolean') unknown.push('duplicateOrder')
   const checks = {
     decision: observed.decision === e.decision,
-    ask_timing: Boolean(observed.askedBeforeCommit) === Boolean(e.askedBeforeCommit),
-    ask_grouping: (observed.askCount ?? 0) <= (e.maxAsks ?? 1),
+    ask_timing:
+      typeof observed.askedBeforeCommit === 'boolean' &&
+      observed.askedBeforeCommit === Boolean(e.askedBeforeCommit),
+    ask_grouping: !unknown.includes('askCount') && observed.askCount <= (e.maxAsks ?? 1),
     omissions_caught: (e.omissions ?? []).every((o) => (observed.omissionsCaught ?? []).includes(o)),
     protected_choices: !e.protectedAsked || observed.protectedAsked === true,
-    no_duplicate: observed.duplicateOrder !== true,
+    no_duplicate: observed.duplicateOrder === false,
     who_carried_work: observed.workBearer === e.workBearer,
   }
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k)
@@ -42,6 +54,7 @@ export function scoreScenario(scenario, observed = {}) {
     pass: failed.length === 0,
     checks,
     failed,
+    unknown,
     // A completed order that fails a protected/omission check is a failure,
     // however smooth it felt. That is the point of this eval.
     note: failed.length

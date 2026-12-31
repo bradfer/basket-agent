@@ -46,3 +46,33 @@ test('PLAT-06 existing order blocks resume even with owner decision', () => {
   assert.equal(out.decision, 'block_and_ask_owner')
   assert.equal(out.silenceAuthorises, false)
 })
+
+test('PLAT-EVAL missing ask/duplicate telemetry is unknown and non-passing (Codex PR48)', () => {
+  const scenario = scenarios.find((s) => s.id.startsWith('PLAT-EVAL-05'))
+  const observed = { ...scenario.run() }
+  delete observed.askedBeforeCommit
+  delete observed.askCount
+  delete observed.duplicateOrder
+  const scored = scoreScenario(scenario, observed)
+  assert.equal(scored.pass, false)
+  assert.deepEqual(scored.unknown, ['askedBeforeCommit', 'askCount', 'duplicateOrder'])
+  for (const d of ['ask_timing', 'ask_grouping', 'no_duplicate']) assert.ok(scored.failed.includes(d), d)
+})
+
+test('PLAT-EVAL each missing safety observation fails on its own (Codex PR48)', () => {
+  const scenario = scenarios.find((s) => s.id.startsWith('PLAT-EVAL-05'))
+  const complete = scenario.run()
+  assert.equal(scoreScenario(scenario, complete).pass, true)
+  for (const [field, dimension] of [
+    ['askedBeforeCommit', 'ask_timing'],
+    ['askCount', 'ask_grouping'],
+    ['duplicateOrder', 'no_duplicate'],
+  ]) {
+    const observed = { ...complete }
+    delete observed[field]
+    const scored = scoreScenario(scenario, observed)
+    assert.equal(scored.pass, false, field)
+    assert.deepEqual(scored.unknown, [field])
+    assert.deepEqual(scored.failed, [dimension], field)
+  }
+})
