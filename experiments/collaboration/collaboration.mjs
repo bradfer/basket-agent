@@ -79,8 +79,13 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
     }
     return m
   }
+  const ROLE_RANK = { observer: 0, contributor: 1, approver: 2 }
   function roleIn(inst, m) {
-    return inst.participants[m.id] ?? m.role
+    const r = Object.prototype.hasOwnProperty.call(inst.participants, m.id)
+      ? inst.participants[m.id]
+      : m.role
+    // Instance roles may only narrow, never widen, the global role.
+    return ROLE_RANK[r] <= ROLE_RANK[m.role] ? r : m.role
   }
   function recordEffort(memberId, msg) {
     const e = effort.get(memberId)
@@ -109,9 +114,12 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
       fail('instance_closed')
     return inst
   }
-  function needItem(inst, itemId) {
+  function needItem(inst, itemId, actorMember = null) {
     const item = inst.items.get(itemId)
-    if (!item) fail('item_unknown')
+    // Private items are invisible and unactionable to non-owners;
+    // unknown-or-private answer identically (no existence oracle).
+    if (!item || (item.tier === 'private' && actorMember && item.ownerId !== actorMember.id))
+      fail('item_unknown')
     return item
   }
 
@@ -136,6 +144,10 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
         const participants = {}
         for (const [id, role] of Object.entries(p.participants ?? {})) {
           if (!byId.has(id) || !ROLES.has(role)) fail('participants_invalid')
+          // No self-promotion: an opener cannot grant approver (or any
+          // wider role) than the member's global role.
+          const rank = { observer: 0, contributor: 1, approver: 2 }
+          if (rank[role] > rank[byId.get(id).role]) fail('participants_invalid')
           participants[id] = role
         }
         const inst = {
@@ -151,7 +163,7 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
           items: new Map(),
           proposals: new Map(),
           committedCents: 0,
-          committedByCategory: {},
+          committedByCategory: Object.create(null),
           ledger: [],
           unresolvedAtClose: null,
         }
@@ -214,14 +226,14 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
           const ev = append(inst, msg, `requested ${p.itemId}`)
           result = { ok: true, revision: inst.revision, seq: ev.seq }
         } else if (msg.type === 'hold') {
-          const item = needItem(inst, p.itemId)
+          const item = needItem(inst, p.itemId, m)
           if (item.hold) fail('already_held')
           item.hold = { by: m.id, until: p.until ?? null, note: p.note ?? null }
           item.status = 'held'
           const ev = append(inst, msg, `held ${p.itemId}`)
           result = { ok: true, revision: inst.revision, seq: ev.seq }
         } else if (msg.type === 'release-hold') {
-          const item = needItem(inst, p.itemId)
+          const item = needItem(inst, p.itemId, m)
           if (!item.hold) fail('not_held')
           if (item.hold.by !== m.id && role !== 'approver') fail('role_denied')
           item.hold = null
@@ -229,8 +241,9 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
           const ev = append(inst, msg, `released hold ${p.itemId}`)
           result = { ok: true, revision: inst.revision, seq: ev.seq }
         } else if (msg.type === 'claim') {
-          const item = needItem(inst, p.itemId)
+          const item = needItem(inst, p.itemId, m)
           if (item.hold) fail('item_held')
+          if (item.status === 'fulfilled') fail('item_fulfilled')
           // Duplicate claims are retained as a visible conflict, never summed.
           const duplicate = item.claims.some((c) => c.status === 'active')
           item.claims.push({ by: m.id, status: 'active', expires: p.expires ?? null })
@@ -238,7 +251,7 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
           const ev = append(inst, msg, `claimed ${p.itemId}${duplicate ? ' (conflict)' : ''}`)
           result = { ok: true, revision: inst.revision, seq: ev.seq, conflict: duplicate }
         } else if (msg.type === 'release-claim') {
-          const item = needItem(inst, p.itemId)
+          const item = needItem(inst, p.itemId, m)
           const claim = item.claims.find((c) => c.by === m.id && c.status === 'active')
           if (!claim) fail('claim_unknown')
           claim.status = 'released'
@@ -250,10 +263,14 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
           if (!p.proposalId || inst.proposals.has(p.proposalId)) fail('proposal_invalid')
           if (!Array.isArray(p.lines) || !p.lines.length) fail('proposal_invalid')
           let total = 0
-          const byCategory = {}
+          const byCategory = Object.create(null)
+          const seenLines = new Set()
           for (const line of p.lines) {
-            const item = needItem(inst, line.itemId)
+            if (seenLines.has(line.itemId)) fail('duplicate_line')
+            seenLines.add(line.itemId)
+            const item = needItem(inst, line.itemId, m)
             if (item.hold) fail('item_held')
+            if (['fulfilled', 'claim-conflict'].includes(item.status)) fail('item_not_proposable')
             if (!isInt(line.amountCents) || line.amountCents < 0) fail('amount_invalid')
             total += line.amountCents
             byCategory[item.category] = (byCategory[item.category] ?? 0) + line.amountCents
@@ -280,7 +297,7 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
           if (p.totalCents !== prop.totalCents) fail('total_mismatch')
           if (p.proposalRevision !== prop.proposalRevision) fail('stale_revision')
           for (const line of prop.lines) {
-            const item = needItem(inst, line.itemId)
+            const item = needItem(inst, line.itemId, m)
             if (item.hold) fail('item_held')
             if (householdRules.protectedItems.includes(item.id)) {
               const protector = householdRules.protectedBy[item.id]
@@ -324,7 +341,11 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
           const ev = append(inst, msg, `revoked approval ${p.proposalId}`)
           result = { ok: true, revision: inst.revision, seq: ev.seq, committedCents: inst.committedCents }
         } else if (msg.type === 'fulfil') {
-          const item = needItem(inst, p.itemId)
+          const item = needItem(inst, p.itemId, m)
+          if (item.status === 'fulfilled') fail('item_fulfilled')
+          if (item.hold) fail('item_held')
+          if (p.amountCents !== undefined && p.amountCents !== null &&
+              (!isInt(p.amountCents) || p.amountCents < 0)) fail('amount_invalid')
           const claim = item.claims.find((c) => c.status === 'active')
           const inApproved = [...inst.proposals.values()].some(
             (prop) => prop.status === 'approved' && prop.lines.some((l) => l.itemId === item.id),
@@ -411,7 +432,14 @@ export function createCollaboration({ householdId, members, rules = {} } = {}) {
       items,
       proposals: [...inst.proposals.values()].map((pr) => ({
         id: pr.id,
-        totalCents: pr.totalCents,
+        // Total redacted when any line is private to someone else:
+        // a single-private-item total would leak its price.
+        totalCents: pr.lines.some((l) => {
+          const it = inst.items.get(l.itemId)
+          return it?.tier === 'private' && it.ownerId !== memberId
+        })
+          ? null
+          : pr.totalCents,
         status: pr.status,
         proposalRevision: pr.proposalRevision,
       })),

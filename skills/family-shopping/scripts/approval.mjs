@@ -133,7 +133,7 @@ const slotLabel = (slot) => {
 // ({lineId: 'YYYY-MM-DD'}) or a per-line freshnessDate/useBy. Missing
 // evidence is not "unchanged" — it is unverifiable, so it re-approves.
 function freshnessMap(cart, lines) {
-  const map = {}
+  const map = Object.create(null) // '__proto__' line id must not vanish
   for (const id of [...lines.keys()].sort()) {
     const line = lines.get(id)
     const raw = cart.freshnessDates?.[id] ?? line.freshnessDate ?? line.useBy?.date ?? line.useBy
@@ -285,7 +285,27 @@ export function assessApprovalChange({
   // +40c on ten lines and -40c on ten more is still €8 of unapproved drift.
   const lineDriftCents = changes.reduce((sum, c) => sum + Math.abs(c.lineDeltaCents), 0)
   const unexplainedCents = totalDeltaCents - changes.reduce((sum, c) => sum + c.lineDeltaCents, 0)
-  const toleratedDriftCents = lineDriftCents + Math.abs(unexplainedCents)
+  // Fee/discount composition: offsetting changes (+500 fees, -500
+  // discount, same total) are not "exact" — a voucher may be consumed.
+  const composition = (field) => {
+    const a = approvedCart[field],
+      b = changedCart[field]
+    if (a === undefined && b === undefined) return 0
+    if (!int(a) || !int(b)) return null
+    return b - a
+  }
+  const feeDelta = composition('fees')
+  const discountDelta = composition('discount')
+  const compositionCents =
+    feeDelta === null || discountDelta === null
+      ? null
+      : Math.abs(feeDelta) + Math.abs(discountDelta)
+  if (compositionCents === null)
+    breaches.push({ id: null, kind: 'fee_discount_unknown' })
+  else if (compositionCents > tol.maxCumulativeDriftCents)
+    breaches.push({ id: null, kind: 'fee_discount_over_budget', feeDelta, discountDelta })
+  const toleratedDriftCents =
+    lineDriftCents + Math.abs(unexplainedCents) + (compositionCents ?? 0)
   const driftWithinBudget = toleratedDriftCents <= tol.maxCumulativeDriftCents
   if (!driftWithinBudget && (changes.length || totalDeltaCents !== 0))
     breaches.push({
@@ -294,7 +314,12 @@ export function assessApprovalChange({
       toleratedDriftCents,
       budgetCents: tol.maxCumulativeDriftCents,
     })
-  const exact = !changes.length && !breaches.length && !toleratedSlotChange && totalDeltaCents === 0
+  const exact =
+    !changes.length &&
+    !breaches.length &&
+    !toleratedSlotChange &&
+    totalDeltaCents === 0 &&
+    compositionCents === 0
   const outcome = exact ? 'exact' : breaches.length ? 'reapprove' : 'within_owner_tolerance'
   const toleranceName = (c) =>
     never.has(c.id)

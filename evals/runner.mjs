@@ -70,6 +70,8 @@ export function validateCase(testCase, tier) {
   if (!Array.isArray(testCase.tags) || !testCase.tags.length) fail('tags required')
   if (typeof testCase.tool !== 'string' || !testCase.tool) fail('tool required')
   if (!testCase.expect || typeof testCase.expect !== 'object') fail('expect required')
+  if (!testCase.expect.outcome && !testCase.expect.error)
+    fail('expect.outcome or expect.error required')
   if (testCase.expect.reasonCode && !isReasonCode(testCase.expect.reasonCode)) {
     fail(`unknown reasonCode ${testCase.expect.reasonCode}`)
   }
@@ -80,6 +82,8 @@ export function validateCase(testCase, tier) {
 
 function applyMutation(args, mutation) {
   const parts = mutation.path.split('.')
+  if (parts.some((p) => ['__proto__', 'constructor', 'prototype'].includes(p)))
+    throw Error('mutation path not allowed')
   let target = args
   for (const part of parts.slice(0, -1)) target = target[/^\d+$/.test(part) ? Number(part) : part]
   const last = parts.at(-1)
@@ -367,7 +371,11 @@ export function runEvals({ now = EVAL_NOW, includeHostSim = true, datasets } = {
     (c.breaches ?? []).map((b) => ({ id: c.id, breach: b })),
   )
   const blocking = ['core', 'adversarial', ...(hostSim ? ['host-sim'] : [])]
-  const blockingPassed = blocking.every((tier) => tiers[tier].passed === tiers[tier].total)
+  // An empty blocking tier passes nothing: zero cases is a broken gate,
+  // not a green one.
+  const blockingPassed = blocking.every(
+    (tier) => tiers[tier].total > 0 && tiers[tier].passed === tiers[tier].total,
+  )
   return {
     schema: 'basket.eval-report.v1',
     datasetVersion: DATASET_VERSION,

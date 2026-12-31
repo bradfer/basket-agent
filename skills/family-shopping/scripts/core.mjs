@@ -216,6 +216,15 @@ export function household(initial, roles) {
     }
     need(action.revision === state.policy.revision, 'stale_revision')
     if (action.type === 'request') {
+      // Bounded state: pending requests cap like item caps elsewhere,
+      // and request items carry exactly {id, pack, qty} — no arbitrary
+      // fields stored and echoed back by read().
+      need(state.requests.length < 200, 'request_limit')
+      need(
+        action.item &&
+          Object.keys(action.item).every((f) => ['id', 'pack', 'qty'].includes(f)),
+        'invalid_request',
+      )
       const req = { ...action.item, actor, requestId: k }
       mergeRequests({ requests: [...state.requests, req] })
       state.requests.push(structuredClone(req))
@@ -242,6 +251,7 @@ export function household(initial, roles) {
       } else throw Error('unsupported_action')
     }
     retries.set(k, { action: structuredClone(action), revision: state.policy.revision })
+    while (retries.size > 1000) retries.delete(retries.keys().next().value)
     return { revision: state.policy.revision, may_pay: false }
   }
   function consume(cart, now = Date.now()) {
