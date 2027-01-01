@@ -1,12 +1,9 @@
 # Basket — core product vs experiments: developer handover map
-29 Dec 2026 · main 44430bd (PR #39) · PR #40 failure simulation open · PR #22 validation open/stale
+2 January 2027 · reviewed against 901eae8
 
 ## One-line outcome
-Basket helps families delegate the weekly shop to an AI agent without
-giving up control: less mental load, fewer duplicates and wasted trips,
-important decisions stay with you. Personal project, not monetised at
-the moment; Bradley is not a founder. External copy is outcome-first —
-no test counts, eval scores or technical flags.
+Catch a household shopping mistake before approval while leaving
+the family free to choose what matters in store.
 
 ## How to read this repo (tiers)
 Higher tier wins on conflict; lower tier disagreeing is a bug.
@@ -93,9 +90,11 @@ ledger reviewed with owners, no transfer flag unresolved, identity/
 encryption/recovery/deletion reviewed, two independent hosts prove
 transfer with zero inherited authority. History prompts stay off
 unless grouped budgeted test beats uniform incl capture cost.
-Archive memory/ once memory-next supersedes. Review 31 Jan 2027.
+Retain memory/ as the reproducible MEM-01 baseline. Direct further
+analysis to memory-next only. Review 31 Jan 2027.
 
-### E3 Unsuccessful outcomes — PR #40 experiments/failures (open, not main)
+### E3 Unsuccessful outcomes — experiments/failures/ (merged)
+
 Question: when shop goes wrong (unavailable, substitution, damage,
 discount missing, refund), does family find out early in one grouped
 exception and get it put right without carrying correction labour?
@@ -120,10 +119,21 @@ Question: can strangers find/install Basket and transfer household
 history across clients?
 Expected: reproducible search coverage, clean installs, cross-client
 transfer on fictional evidence.
-Graduate/close when: rebased on current main, rerun after Agensi v1.6
-indexing, results logged without attribution claims; merge test
-harness only, or close as superseded by A–E baseline. Do not let it
-rot as a second truth.
+Review outcome: keep #22 open for checks/portable.py (Python MCP
+client) and checks/transfer.mjs (paired Node installations). Current
+main already has discovery checks. Revalidate the isolated checks
+against a current package before considering reuse. Historical results
+do not establish independent host adoption.
+
+### E6–E10 Other simulations under experiments/
+- busy-families/ tests routine replenishment and interruption costs.
+- platform-sim/ tests boundaries with a fictional retailer platform.
+- collaboration/ tests conflicting requests, holds and shared totals.
+- judgement-ledger/ keeps money and effort separate.
+- authority/ tests whether approval concentrates work on one person.
+
+Freeze these until a named pilot failure or safety finding justifies
+work. Require measured benefit by participant before promotion.
 
 ## RESEARCH (no claim)
 - evals/ datasets/scorers/host-sim: does it behave under adversarial
@@ -148,8 +158,8 @@ LinkedIn copy outcome-first. Views/rank ≠ activation ≠ household value.
 ## Developer handover: first week
 1. Read ARCHITECTURE.md, docs/adr/, docs/modules.md, this map.
 2. Run test suite + evals; read checks/proof.json (generated).
-3. Pick ONE graduation candidate (recommend E1 first-run pilot
-   instrumentation) — do not promote experiments wholesale.
+3. Follow the supervised pilot protocol. Record misses and extra work.
+
 4. Any core change: tests first, docs/ source, regenerate references
    + proof + card, CHANGELOG, version bump thought.
 5. Never add: payment, live prices, allergen claim, silent memory,

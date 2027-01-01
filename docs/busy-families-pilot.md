@@ -1,6 +1,25 @@
-# Busy-families pilot — ON HOLD (1 Jan 2027)
+# Busy-families pilot — supervised internal trial only · 2 January 2027
 
-**Pilot is held: no invites are being sent and none should be sent until Bradley reopens it.** Stop rule: no new simulation or protocol surface unless a pilot failure names the need or a safety finding demands it; critiques are answered by deleting, deferring or simplifying at least as often as building.
+External recruitment remains on hold. No invitations. Freeze new
+simulations or protocols unless a pilot failure or safety finding
+names the need. Keep private household observations out of this repo.
+
+## First household · four ordinary shops
+1. Before review, keep the usual list and mark any deliberate in-store
+   choices. Record who prepared it and a rough time estimate.
+2. Check supplied information for duplicates, stock already at home,
+   missing needs and unacceptable swaps. Ask only about consequential
+   uncertainty. Never infer stock, safety or permission from silence.
+3. Show one grouped review. Leave protected choices open. A named
+   adult checks the final cart and handles any purchase outside Basket.
+4. After shopping, ask what changed and who had to follow up. Record
+   confirmed catches, false alarms, misses, effort by person and whether
+   an open choice was lost. Unknown stays unknown. No raw receipts.
+5. For shops two to four record who initiated reuse before prompting.
+   Treat internal results as usability evidence only. Keep the external
+   five-household threshold separate.
+
+## External recruitment (paused)
 
 When reopened, recruit problem-first, not generic weekly-shop households. Screen in, in order: (1) allergy, medical-diet or care households where a wrong item genuinely hurts — no allergen-safety claim, labels always checked by the household; what is tested is whether the agent asks instead of substituting; (2) the household where one person carries all the memory; (3) a deadline event with several contributors as the entry wedge, weekly shop as retention test. Screening questions: what did you buy wrong, twice, or nearly buy in the last month and what did it cost; who remembers what the household has, cannot have and already bought; what have you tried and where does it break. Only a specific recent mistake or a named load-carrier, unprompted, screens in. “Sounds useful” screens out. Pass, decided in advance: at least 3 of 5 return unprompted by week 4, name a prevented mistake in their own words, and would change behaviour or pay something. Fail is praise without return — then simplify or archive, not build more protocol.
 

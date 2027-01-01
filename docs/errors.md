@@ -8,6 +8,8 @@ wording belongs to the host (see `reason-codes.mjs` for display text).
 Codes present in the codebase at the 29 Dec 2026 audit fix:
 
 - `access_denied`
+- `approval_active` — revoke the current approval before replacing it.
+- `approval_blocked`
 - `correction_requires_owner_and_history`
 - `corrupt_authority`
 - `denied`

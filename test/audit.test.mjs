@@ -18,16 +18,16 @@ test('private journal records denial, retry, revocation and stopped handoff', ()
   assert.throws(() => h.dispatch('visitor', approve, now), /owner_only/)
   h.dispatch('sensitive', approve, now)
   h.dispatch('sensitive', approve, now)
-  h.dispatch('sensitive', { type: 'revoke', revision: 1, key: 'r' }, now)
+  h.dispatch('sensitive', { type: 'revoke', revision: 2, key: 'r' }, now)
   assert.equal(h.consume(cart, now).matched, false)
   assert.deepEqual(
     events.map((e) => [e.sequence, e.outcome, e.after]),
     [
       [1, 'denied', 1],
-      [2, 'accepted', 1],
-      [3, 'retry', 1],
-      [4, 'accepted', 2],
-      [5, 'stopped', 3],
+      [2, 'accepted', 2],
+      [3, 'retry', 2],
+      [4, 'accepted', 3],
+      [5, 'stopped', 4],
     ],
   )
   assert.ok(events.every((e) => Object.isFrozen(e) && e.may_pay === false))
@@ -103,4 +103,48 @@ test('private file persists redacted decisions and rejects writes after close', 
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('a second owner must revoke and re-quote before replacing a cart', () => {
+  const traces = []
+  const h = auditedHousehold(data.policy, { a: 'owner', b: 'owner' }, {
+    runId,
+    append: () => true,
+    onTrace: (e) => traces.push(e),
+  })
+  function replacement(revision) {
+    const policy = { ...data.policy, revision }
+    const quotes = data.quotes.map((q) => ({
+      ...q, revision, fees: q.fees + 1, checkout: q.checkout + 1,
+    }))
+    const next = planShop({ policy, quotes }, now).recommendation
+    assert.equal(next.total, cart.total + 1)
+    return { ...approve, revision, quotes, cart: next, key: 'second' }
+  }
+  const stale = replacement(1)
+  assert.equal(h.dispatch('a', approve, now).revision, 2)
+  assert.throws(() => h.dispatch('b', stale, now), /stale_revision/)
+  assert.throws(() => h.dispatch('b', replacement(2), now), /approval_active/)
+  assert.deepEqual(h.read().approval, cart)
+  h.dispatch('b', { type: 'revoke', key: 'withdraw', revision: 2 }, now)
+  const fresh = replacement(3)
+  h.dispatch('b', fresh, now)
+  assert.equal(h.dispatch('a', approve, now).replayed, true)
+  assert.deepEqual(h.read().approval, fresh.cart)
+  assert.equal(h.consume(fresh.cart, now).matched, true)
+  assert.equal(h.consume(fresh.cart, now).matched, false)
+  assert.deepEqual(traces.map((e) => e.type), [
+    'run.started', 'approval.granted', 'approval.denied', 'approval.denied',
+    'approval.revoked', 'approval.granted',
+  ])
+  assert.doesNotMatch(JSON.stringify(traces), /private-key|whole-milk|Oak|fixture/)
+})
+
+test('no approval trace when the journal rejects a write', () => {
+  const traces = []
+  const h = auditedHousehold(data.policy, { a: 'owner' }, {
+    runId, append: () => false, onTrace: (e) => traces.push(e),
+  })
+  assert.throws(() => h.dispatch('a', approve, now), /journal_unavailable/)
+  assert.deepEqual(traces, [])
 })

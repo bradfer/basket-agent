@@ -204,10 +204,10 @@
     }
   ],
   "proof": {
-    "asOf": "2026-12-30",
+    "asOf": "2027-01-01",
     "tests": {
-      "passed": 356,
-      "total": 356,
+      "passed": 495,
+      "total": 495,
       "command": "node --test"
     },
     "evals": {
@@ -215,7 +215,7 @@
       "core": "27/27",
       "adversarial": "18/18",
       "hostSim": "18/18 (simulated, not human time-to-first-value)",
-      "frontier": "3/8 (tracked, non-blocking)",
+      "frontier": "5/8 (tracked, non-blocking)",
       "guardrailBreaches": 0
     }
   },

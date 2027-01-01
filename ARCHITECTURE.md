@@ -5,9 +5,8 @@ If two surfaces disagree, the higher tier wins and the lower is a bug.
 Full handover, expected outcomes and graduation criteria:
 [docs/handover-core-vs-experiments.md](docs/handover-core-vs-experiments.md)
 
-Outcome: Basket helps families delegate the weekly shop to an AI
-agent without giving up control — less mental load, fewer duplicates
-and wasted trips, important decisions stay with you.
+Outcome: Catch a household shopping mistake before approval. Keep
+deliberate in-store choices open and show who still has work to do.
 
 ## Product (canonical, shipped in the npm package)
 
@@ -55,15 +54,22 @@ persistence, and Bradley's explicit promote decision at review date
   transfer still unproven. Review: 31 Jan 2027.
 - `experiments/memory/` — earlier synthetic memory study. Review:
   31 Jan 2027; archive if memory-next supersedes it.
-- Failure/unsuccessful-outcomes simulation — outcome: one grouped
-  exception when a shop goes wrong, correction without carrying
-  labour, no live retailer/refund claim until pilot evidence.
+- `experiments/failures/` — grouped exceptions and corrections.
+- `experiments/busy-families/` — routine replenishment and exceptions.
+- `experiments/collaboration/` — conflicts between household contributors.
+- `experiments/judgement-ledger/` — money, time and attention trade-offs.
+- `experiments/authority/` — approval burden and responsibility.
+
 - `experiments/platform-sim/` — Basket beside powerful grocer
   platforms. Outcome: right order, right questions, proof of what
   happened, without Basket becoming catalogue/checkout/payment.
   ACP/UCP/AP2-shaped fictional fixtures only. Review: 28 Feb 2027.
-- Discovery DISC-03–05 — not built; holds proven first, permitted
-  data only. Validation PR #22 — rebase/rerun or close, do not rot.
+- Discovery DISC-03–05 remains deferred. Keep PR #22 for its isolated
+  portability checks pending revalidation.
+
+Freeze new simulations until a pilot failure or safety finding warrants
+one. Use memory-next for analysis and retain memory as the original
+baseline. See [pilot protocol](docs/busy-families-pilot.md).
 
 ## Research (not product, no claims)
 
