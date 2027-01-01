@@ -3,7 +3,7 @@
   "version": "0.4.0",
   "type": "module",
   "license": "Apache-2.0",
-  "description": "Add tested weekly-shop rules to the agent you already use: open-source grocery shopping skills and MCP tools for personal AI agents. Weekly grocery planning, pantry inventory checks, shared shopping lists, duplicate prevention and household approval rules.",
+  "description": "Your agent should never buy the wrong thing for your household: open-source grocery shopping skills and MCP tools for personal AI agents. Household profile, duplicate and substitution checks, exact-total approval and a receipt of what was caught. No allergen-safety claim; may_pay=false.",
   "keywords": [
     "ai-agent",
     "agent-skills",

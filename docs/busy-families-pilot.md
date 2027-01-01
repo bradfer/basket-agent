@@ -1,6 +1,14 @@
+# Busy-families pilot — ON HOLD (1 Jan 2027)
+
+**Pilot is held: no invites are being sent and none should be sent until Bradley reopens it.** Stop rule: no new simulation or protocol surface unless a pilot failure names the need or a safety finding demands it; critiques are answered by deleting, deferring or simplifying at least as often as building.
+
+When reopened, recruit problem-first, not generic weekly-shop households. Screen in, in order: (1) allergy, medical-diet or care households where a wrong item genuinely hurts — no allergen-safety claim, labels always checked by the household; what is tested is whether the agent asks instead of substituting; (2) the household where one person carries all the memory; (3) a deadline event with several contributors as the entry wedge, weekly shop as retention test. Screening questions: what did you buy wrong, twice, or nearly buy in the last month and what did it cost; who remembers what the household has, cannot have and already bought; what have you tried and where does it break. Only a specific recent mistake or a named load-carrier, unprompted, screens in. “Sounds useful” screens out. Pass, decided in advance: at least 3 of 5 return unprompted by week 4, name a prevented mistake in their own words, and would change behaviour or pay something. Fail is praise without return — then simplify or archive, not build more protocol.
+
+---
+
 # Basket for Busy Families — Pilot Pack
 
-**Add tested weekly-shop rules to the agent you already use.**
+**Your agent should never buy the wrong thing for your household.**
 **Plug in the rules. Keep the judgement.**
 
 Basket is a personal project, not monetised at the moment. It helps a busy household turn “what do we need this week?” into a short, checked list — without handing over the final decision.

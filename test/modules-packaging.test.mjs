@@ -35,7 +35,7 @@ test('packaging docs reposition have-need-use and label prompt pack weaker', () 
   assert.match(read('docs/example-week.md'), /Synthetic only/)
 })
 test('language stack: product headline leads, thesis never step one, Agensi freeze', () => {
-  const headline = 'Add tested weekly-shop rules to the agent you already use'
+  const headline = 'Your agent should never buy the wrong thing for your household'
   for (const p of [
     'README.md',
     'skills/family-shopping/SKILL.md',
@@ -52,7 +52,7 @@ test('language stack: product headline leads, thesis never step one, Agensi free
   assert.match(read('README.md'), /Weekly shop: on/)
   // catalogue description is intent-led, not thesis-led
   const desc = read('skills/family-shopping/SKILL.md').match(/^description: (.+)$/m)[1]
-  assert.match(desc, /^Use when planning a weekly family grocery shop/)
+  assert.match(desc, /^Use when a household shopping mistake would genuinely hurt/)
   assert.doesNotMatch(desc, /^Plug in judgement/)
   assert.match(desc, /Not for restaurant booking/)
   assert.ok(JSON.parse(read('package.json')).description.startsWith(headline))
