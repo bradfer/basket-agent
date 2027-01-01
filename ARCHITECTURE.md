@@ -1,12 +1,11 @@
 # Basket architecture map
 
-One page: what is canonical, what is experiment, what is research.
-If two surfaces disagree, the higher tier wins and the lower is a bug.
-Full handover, expected outcomes and graduation criteria:
-[docs/handover-core-vs-experiments.md](docs/handover-core-vs-experiments.md)
+[Documentation](docs/README.md) · [Decision records](docs/adr/README.md) · [Experiment register](docs/handover-core-vs-experiments.md)
 
-Outcome: Catch a household shopping mistake before approval. Keep
-deliberate in-store choices open and show who still has work to do.
+Basket separates household decisions from the host that presents them.
+The host authenticates people and supplies observations, quotes and
+storage. The rules engine checks the supplied context. A person reviews
+the result. Purchases happen outside Basket.
 
 ## Product (canonical, shipped in the npm package)
 
@@ -36,40 +35,11 @@ Core non-negotiables: never orders or pays; no live prices/stock;
 no allergen-safety claim; silence never authorises; unknown stays
 unknown; consent before save; authority never imports.
 
-## Experiment (excluded from package, review-dated, synthetic only)
+## Experiments
 
-Each experiment answers one question. Graduation into Product needs
-all of: real-household or independent-host evidence for its stated
-outcome (who carried the work counted), core entry point with types/
-errors/tests/docs/card, consent/privacy/security review for any
-persistence, and Bradley's explicit promote decision at review date
-— promote, extend once with reason, or archive. No accumulation.
-
-- `experiments/first-run/` — 60-second first run + holds. Outcome:
-  value without login, protected choices honoured, missed staples not
-  increased. Review: 31 Jan 2027.
-- `experiments/memory-next/` — household memory + ledger/meta-weights.
-  Outcome: profile-only default, opportunistic grouped stock, no
-  deliberate per-item capture, no transfer of labour. Two-host
-  transfer still unproven. Review: 31 Jan 2027.
-- `experiments/memory/` — earlier synthetic memory study. Review:
-  31 Jan 2027; archive if memory-next supersedes it.
-- `experiments/failures/` — grouped exceptions and corrections.
-- `experiments/busy-families/` — routine replenishment and exceptions.
-- `experiments/collaboration/` — conflicts between household contributors.
-- `experiments/judgement-ledger/` — money, time and attention trade-offs.
-- `experiments/authority/` — approval burden and responsibility.
-
-- `experiments/platform-sim/` — Basket beside powerful grocer
-  platforms. Outcome: right order, right questions, proof of what
-  happened, without Basket becoming catalogue/checkout/payment.
-  ACP/UCP/AP2-shaped fictional fixtures only. Review: 28 Feb 2027.
-- Discovery DISC-03–05 remains deferred. Keep PR #22 for its isolated
-  portability checks pending revalidation.
-
-Freeze new simulations until a pilot failure or safety finding warrants
-one. Use memory-next for analysis and retain memory as the original
-baseline. See [pilot protocol](docs/busy-families-pilot.md).
+The package excludes `experiments/`. The [experiment register](docs/handover-core-vs-experiments.md)
+owns the inventory, evidence requirements and review dates. A simulation
+cannot add an operation to the public interface.
 
 ## Research (not product, no claims)
 

@@ -10,7 +10,7 @@ It matters most where “wrong” genuinely hurts: a child or adult with an alle
 
 **Plug in the rules. Keep the judgement.**
 
-[Add Basket](#add-basket) · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
+[Documentation](docs/README.md) · [Add Basket](#add-basket) · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
 
 ## What mistake does it prevent?
 
@@ -40,7 +40,7 @@ Your personal agent handles the conversation. Basket supplies the shopping rules
 
 ## Built for households and agent developers
 
-For households, Basket is the check before approval, through an existing personal AI assistant. **Pilot status: on hold — no invites are being sent.** New simulation or protocol surface is frozen unless a pilot failure names the need or a safety finding demands it.
+For households, Basket checks a proposed shop through an existing personal assistant. The [pilot guide](docs/busy-families-pilot.md) explains the supervised internal trial. External recruitment is paused.
 
 For developers, Basket provides a reusable grocery shopping skill, read-only MCP tools and modular Node.js capabilities for building household shopping workflows.
 
@@ -80,7 +80,7 @@ Start from what you HAVE: a fridge photo or note becomes confidence-marked stock
 | Give an assistant the workflow | [Family shopping Agent Skill](skills/family-shopping/SKILL.md) · copy the whole skill directory |
 | Run four local MCP tools | [Quick start](#quick-start) · Node.js 22+, no account or API keys |
 | Connect live supermarket data | [Adapter contract](skills/family-shopping/references/contract.md) · bring your own authenticated quotes |
-| Evaluate discovery and safe handoff | [Independent evaluation](EVALUATION.md) · synthetic inputs only |
+| Evaluate discovery and safe handoff | [Independent evaluation](https://github.com/bradfer/basket-agent/blob/main/EVALUATION.md) · synthetic inputs only |
 
 ## Trust pack — check before you plug it in
 
@@ -112,13 +112,15 @@ not a current capability and no allergen-safety claim is made.
 
 Basket packages tested mistake-prevention checks for personal agents — plug in the rules, keep the judgement. The weekly grocery shop is the repeat loop; prevented mistakes are the product. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
 
-**LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Distribution baseline](docs/distribution.md) · [Reviewer handoff](docs/release-handoff.md)
+**LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Distribution baseline](docs/distribution.md) · [Review and release checks](https://github.com/bradfer/basket-agent/blob/main/AUDIT.md)
 
 ## Ireland pilot · 0.4.0
 
+The reviewed download can lag the source branch. Check the [change record](https://github.com/bradfer/basket-agent/blob/main/CHANGELOG.md) for unreleased behaviour.
+
 Pinned download version: 0.4.0
 
-[Import a retailer snapshot](skills/family-shopping/references/ireland.md) · [Private audit journal](AUDIT.md) · [Change record](CHANGELOG.md)
+[Import a retailer snapshot](skills/family-shopping/references/ireland.md) · [Private audit journal](https://github.com/bradfer/basket-agent/blob/main/AUDIT.md) · [Change record](https://github.com/bradfer/basket-agent/blob/main/CHANGELOG.md)
 
 Use the host API to compare a weekly shop across supermarket quotes for the same delivery slot. The Ireland example uses fabricated prices for Tesco Ireland, Dunnes Stores and SuperValu. No retailer is connected. The host supplies verified catalogue mappings and fresh checkout evidence. The optional journal records decisions and retries without writing the shopping list.
 
@@ -248,7 +250,7 @@ Basket does not scrape stores, split orders, connect to a wallet, infer allergy 
 
 ## Contributing and discovery
 
-Run node --test before submitting changes. Use synthetic fixtures only. See [publishing guidance](PUBLISHING.md). Licensed under [Apache License 2.0](LICENSE).
+Start with the [contributor guide](https://github.com/bradfer/basket-agent/blob/main/CONTRIBUTING.md). Use synthetic fixtures only. See [publishing guidance](https://github.com/bradfer/basket-agent/blob/main/PUBLISHING.md). Licensed under [Apache License 2.0](LICENSE).
 
 ## Hosted demonstration
 

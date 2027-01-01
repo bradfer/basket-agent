@@ -9,6 +9,7 @@ npm run docs:check
 node examples/two-agents.mjs
 archive=$(npm pack --silent --offline --ignore-scripts --pack-destination "$scratch")
 npm install --prefix "$scratch/client" --ignore-scripts --offline --no-audit --no-fund "$scratch/$archive"
+node checks/docs-index.mjs "$scratch/client/node_modules/@bradfer/basket-agent"
 export EXPECTED_VERSION=$(node -p 'require("./package.json").version')
 node checks/public-install.mjs "$scratch/client/node_modules/.bin/basket-agent"
 cp checks/stock.mjs "$scratch/client/"

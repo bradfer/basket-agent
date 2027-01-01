@@ -1,5 +1,11 @@
 # Change record
 
+## Unreleased · Documentation
+
+Added a single documentation index and automated guide coverage and link
+checks. Clarified internal pilot scope and labelled historical guidance.
+No runtime changes. Revert this documentation commit to restore the prior layout.
+
 ## Unreleased · 2 January 2027
 
 Household approval now increments revision. Hosts must use the returned

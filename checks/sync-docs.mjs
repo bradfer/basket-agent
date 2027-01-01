@@ -31,7 +31,6 @@ export function renderReference(name, source) {
         '[`skills/family-shopping/modules.json`](../skills/family-shopping/modules.json)',
         '[`modules.json`](../modules.json)',
       )
-      .replace('See [learning tests](../test/learning.test.mjs) in source. ', '')
   }
   return HEADER + out
 }
