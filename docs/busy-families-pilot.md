@@ -1,8 +1,22 @@
-# Busy-families pilot — supervised internal trial only · 2 January 2027
+# Basket household pilot
 
-External recruitment remains on hold. No invitations. Freeze new
-simulations or protocols unless a pilot failure or safety finding
-names the need. Keep private household observations out of this repo.
+[Documentation](README.md) · [Approval rules](adr/0002-exact-approval.md) · [Experiment register](handover-core-vs-experiments.md)
+
+**Supervised internal trial only.** External recruitment is paused.
+Use an ordinary list. Household members keep control of purchases.
+Keep personal details, raw receipts and observations outside this repository.
+
+## Start a shop
+
+> Here is our usual list. Flag likely duplicates and anything we might
+> already have. Ask only when an answer would change the list. Leave
+> anything we want to choose ourselves open for the shop.
+
+Return one grouped review with **Buy**, **Check** and **Choose in store**.
+If two people ask for milk, clarify the quantity once. If someone wants
+to pick coffee in the shop, keep it visible and outside the proposed
+total. Missing prices stay unknown. The household checks labels and any
+dietary requirements independently. Basket cannot verify safety.
 
 ## First household · four ordinary shops
 1. Before review, keep the usual list and mark any deliberate in-store
@@ -19,38 +33,40 @@ names the need. Keep private household observations out of this repo.
    Treat internal results as usability evidence only. Keep the external
    five-household threshold separate.
 
+## Record one row per shop in the private log
+
+| Shop | Main question | Evidence to capture |
+| --- | --- | --- |
+| 1 | What did this change? | Usual preparation effort and time until the first useful decision |
+| 2 | Did anyone choose to repeat it? | Initiator, prompts and questions repeated |
+| 3 | Who did the work? | Minutes and follow-ups for each person, including corrections |
+| 4 | Would each person use it again? | What each would keep, drop or change |
+
+Record catches only when someone confirms what they would otherwise
+have done. A duplicate suggestion alone is a flag. Count unnecessary
+flags and lost choices separately. Leave unobserved fields blank.
+
 ## External recruitment (paused)
 
-When reopened, recruit problem-first, not generic weekly-shop households. Screen in, in order: (1) allergy, medical-diet or care households where a wrong item genuinely hurts — no allergen-safety claim, labels always checked by the household; what is tested is whether the agent asks instead of substituting; (2) the household where one person carries all the memory; (3) a deadline event with several contributors as the entry wedge, weekly shop as retention test. Screening questions: what did you buy wrong, twice, or nearly buy in the last month and what did it cost; who remembers what the household has, cannot have and already bought; what have you tried and where does it break. Only a specific recent mistake or a named load-carrier, unprompted, screens in. “Sounds useful” screens out. Pass, decided in advance: at least 3 of 5 return unprompted by week 4, name a prevented mistake in their own words, and would change behaviour or pay something. Fail is praise without return — then simplify or archive, not build more protocol.
+The later five-household trial has a separate threshold. Screen for
+a recent shopping mistake or a person who carries the remembering.
+Prioritise costly wrong-item decisions, coordination work or a shared
+deadline. Ask what went wrong, what it cost, who remembered and what
+they already tried. Keep allergy decisions with the household.
 
----
+The trial succeeds if at least three of five households return unprompted
+by week four, identify a prevented mistake in their own words and would
+change behaviour or pay something. Praise without reuse warrants
+simplifying or stopping. Internal use does not count toward this threshold.
 
-# Basket for Busy Families — Pilot Pack
+## Optional materials
 
-**Your agent should never buy the wrong thing for your household.**
-**Plug in the rules. Keep the judgement.**
+<details>
+<summary>Earlier templates for planning, substitutions and weekly review</summary>
 
-Basket is a personal project, not monetised at the moment. It helps a busy household turn “what do we need this week?” into a short, checked list — without handing over the final decision.
-
-This pilot pack is for families where two adults are juggling work, school, childcare and everything in between, and the weekly shop keeps becoming a last-minute scramble.
-
-### What this pilot does
-
-- Starts from what you already have at home, so you buy less of what you do not need.
-- Turns meals, routines and “we are out of…” notes into one clear list.
-- Flags swaps, duplicates and likely waste before you shop.
-- Leaves the final yes with you, every time.
-
-### What this pilot does not do
-
-- It does not check live shop prices or stock.
-- It does not order, book a slot, or pay for anything.
-- It does not make allergen or medical safety claims. Always check labels and your own household rules yourself.
-- It does not replace your judgement about what your family will actually eat and use.
-
-The outcome we are testing is simple: **a calmer weekly shop, less waste, fewer forgotten essentials, and less mental load for the person who usually carries the list.**
-
----
+These are optional draft prompts. Time estimates are targets. The host
+would need to implement any storage, export or deletion described below.
+The four-shop protocol above takes precedence.
 
 ## 1. The 60-Second Shop Check — Copy and Paste
 
@@ -345,6 +361,15 @@ Item: __________  Note: ______________________________
 
 ---
 
+</details>
+
+<details>
+<summary>Historical material · inactive invitation and earlier roadmap notes</summary>
+
+Do not send this invitation. “Archived” below refers to exclusion from
+pilot copy. The [experiment register](handover-core-vs-experiments.md)
+records which work remains available for engineering review.
+
 ## 8. Agensi Listing — Busy-Family Outcome and Pilot Invite
 
 > **DRAFT — NOT SENT.** This text is prepared for review only. Do not publish or send it until it has been approved in its exact final wording.
@@ -453,3 +478,5 @@ These notes record what is being set aside so the pilot stays focused. Archiving
 | Household Pack export/delete | On request | Preferences the household controls |
 
 **Basket: add tested weekly-shop rules to the agent you already use. Plug in the rules. Keep the judgement.**
+
+</details>

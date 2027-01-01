@@ -1,8 +1,6 @@
 # Contributing to Basket
 
-Basket helps families delegate the weekly shop to an AI agent without
-giving up control. It is a personal project; contributions should keep
-that promise sharper, not bigger.
+Start with the [documentation index](docs/README.md). Change the guide that owns the topic and link to it from other pages. Keep private pilot observations outside this repository.
 
 ## Ground rules
 
@@ -19,7 +17,8 @@ node --test                 # full suite
 node evals/runner.mjs       # eval gate
 node checks/lint.mjs        # syntax + whitespace lint
 npx prettier --write "**/*.mjs"   # format (dev-only)
-node checks/sync-docs.mjs --write # regenerate skill reference docs from docs/
+npm run docs:sync
+npm run docs:check # regenerate skill reference docs from docs/
 node checks/update-proof.mjs --write # regenerate proof counts after suite changes
 sh checks/verify.sh         # packed-install end-to-end
 ```

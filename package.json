@@ -70,7 +70,7 @@
     "proof": "node checks/update-proof.mjs --write",
     "proof:check": "node checks/update-proof.mjs --check",
     "docs:sync": "node checks/sync-docs.mjs --write",
-    "docs:check": "node checks/sync-docs.mjs --check"
+    "docs:check": "node checks/sync-docs.mjs --check && node checks/docs-index.mjs"
   },
   "bin": {
     "basket-agent": "bin/basket-agent.mjs",

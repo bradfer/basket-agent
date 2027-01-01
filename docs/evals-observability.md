@@ -1,7 +1,7 @@
 # Evals & observability (E-01…E-08)
 
 Basket's claim is approval + proof: a human approves an exact basket/total,
-any change expires approval, and the receipt afterwards reconciles
+changes outside [owner tolerances](approval-tolerances.md) expire approval, and the receipt afterwards reconciles
 cent-by-cent. This layer makes that claim evidence instead of copy.
 **The trace is the product's receipt** — if Basket cannot show its working,
 it has failed its own thesis.
@@ -18,6 +18,7 @@ properties, no new public MCP tools for traces/evals (host-only surface).
 | E-01 Taxonomy | `skills/family-shopping/scripts/reason-codes.mjs` | Stable `BSK-*` reason codes grouped approval/duplicate/quote/evidence/identity/input/host/onboarding, owner-facing message templates, mapping from core's existing reason/error strings. Additive only; codes never reused. |
 | E-02 Trace | `skills/family-shopping/scripts/trace.mjs` | `basket.trace.v1` schema + validator (unknown/sensitive fields rejected), `createTracer({onTrace, now, runId, revision})`, redaction by construction, canonical-JSON sha256 hashing, opaque aliases. Default no-op. |
 | E-02 Wiring | `skills/family-shopping/scripts/tools.mjs` | `run(name, args, {onTrace, now, runId})` emits run/quote/comparison/list/approval-requested/guardrail events. Results and thrown errors are identical with or without tracing; a throwing sink cannot change core behaviour. `now` is the injected clock (fixed ms or function); default is the real clock. |
+| Household decisions | `skills/family-shopping/scripts/core.mjs` | [Audited approvals](adr/0002-exact-approval.md) emit optional grant, denial and revocation traces after journal acknowledgement. |
 | E-03/E-04 Evals | `evals/datasets/{core,adversarial,frontier}.jsonl`, `evals/runner.mjs` | Versioned golden + adversarial cases, deterministic scorers (exact outcome/error, exact cents, reason code in trace, trace-type subsequence, `may_pay=false`, schema-valid traces), `eval-report.json`, blocking gate. |
 | E-05 Timeline | `skills/family-shopping/scripts/timeline.mjs` | `planHash` (canonical sha256 of the exact cart approval binds to), `approvalTimeline(events)`, `formatTimelineText` plain-text permission slip. |
 | E-06 Host-sim | `evals/host-sim.mjs` | Scripted host transcripts: card once, one question at a time, consent-before-save, forget scope, allergy never inferred, assumed qty marked, injection as data. **Simulated — never human TTFV.** |
@@ -83,8 +84,7 @@ record stays an open question, labelled as such.
 - **Frontier** (tracked, non-blocking): known-hard gaps scored honestly —
   FRONT-01 and FRONT-02 also have mandatory regression tests for
   revision advancement and acknowledged approval tracing. Outstanding
-  gaps include shrinkflation, vision accuracy and human TTFV not yet
-  measured. Regressions need a debug-diary entry explaining accept-or-fix.
+  gaps include shrinkflation, vision accuracy and time to first value for a real user. Regressions need a debug-diary entry explaining accept-or-fix.
 - **Host-sim** (blocking, simulated): onboarding host behaviour. Labelled
   simulated in every report; the human pilot replaces it with measured
   funnel fields.

@@ -1,5 +1,7 @@
 # Household intelligence · 27 December 2026
 
+> Historical snapshot. The candidate, rollback references and open issues below describe December 2026. For current work use the [documentation index](README.md), [installation pin](../README.md) and [audit protocol](https://github.com/bradfer/basket-agent/blob/main/AUDIT.md).
+
 Decision record for maintainers. The design ambition is portable, tested judgement across commerce. Current scope is the household food cycle for two working parents. The host provides the interface, identity, vision, storage and scheduling. The family controls choices. No payment authority or automatic shopping.
 
 | Work | Where to verify | Remaining evidence |

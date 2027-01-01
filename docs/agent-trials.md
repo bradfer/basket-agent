@@ -2,7 +2,7 @@
 
 ## Independent discovery
 
-Use the three prompts in [EVALUATION.md](../EVALUATION.md) on two independent agent clients with fresh context. Separate spontaneous selection, explicit search, direct link and an authenticated Agensi lookup. Each client must start with an empty workspace and no credentials or household data. For Agensi use only authorised sign-in, request basket-agent through the authenticated client and stop on a fee or denied access. Never log secrets.
+Use the three prompts in [EVALUATION.md](https://github.com/bradfer/basket-agent/blob/main/EVALUATION.md) on two independent agent clients with fresh context. Separate spontaneous selection, explicit search, direct link and an authenticated Agensi lookup. Each client must start with an empty workspace and no credentials or household data. For Agensi use only authorised sign-in, request basket-agent through the authenticated client and stop on a fee or denied access. Never log secrets.
 
 Record provider, client version, trial, whether search and execution are available, query, candidates, rank, selection reason, install result, elapsed time, failure stage and whether the original user task was completed. Record refusal and sensible no-tool decisions separately. For a direct install follow the reviewed README pin. List tools, read basket://modules, compare with CLI modules, run the fictional quote and reject a changed cart. A link test cannot count as spontaneous discovery. Installed checks are scripted clients. No independent model selection has been established.
 

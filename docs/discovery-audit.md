@@ -5,7 +5,7 @@ Audited 30 December 2026 against `skills/family-shopping/SKILL.md`,
 `skills/family-shopping/modules.json` and the MCP tool descriptions.
 No unsupported protocol declaration or unverified agent compatibility is
 claimed; simulated discovery evaluation is in
-[`evals/discovery-requests.json`](../evals/discovery-requests.json) and is
+[`evals/discovery-requests.json`](https://github.com/bradfer/basket-agent/blob/main/evals/discovery-requests.json) and is
 not third-party agent testing.
 
 | Field | Basket |
