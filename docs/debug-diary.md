@@ -38,17 +38,12 @@ the one at the top."
 Symptom: Approving a cart does not increment the household revision, while
 request/resolve/revoke/consume do. A stale actor holding the pre-approval
 revision is not fenced out by the approval itself. Known gap from the
-security review; still open.
-Repro: eval case FRONT-01 (frontier, tracked, non-blocking).
-Root cause: approve was modelled as recording state, not as a state
-transition — but it changes what a later consume may do, so it must move the
-revision like every other transition.
-Fix: not yet. Eval written before the fix, per plan: FRONT-01 must turn
-green in the PR that increments revision on approve, and this entry gets
-its fix line then.
-Eval added: FRONT-01 (frontier until fixed, then promote to core).
-Lesson: "Every transition that changes what is allowed must move the
-version, including the quiet ones."
+security review. Fixed 2 January 2027.
+Repro: FRONT-01. Approval advances the room revision while the approved
+snapshot retains its exact quoted revision. Retry keys cannot reinstate
+old authority. Replace by revoking and requesting fresh quotes.
+FRONT-02 now observes actual acknowledged grants. Both cases remain
+in the historical frontier cohort with blocking regression tests.
 
 ## DD-003 · 2026-12-26 · BSK-HST-JOURNAL-QUARANTINE
 Symptom: Release/capability drift: the published capability catalogue and

@@ -4,6 +4,8 @@ cd "$(dirname "$0")/.."
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 node --test
+npm run proof:check
+npm run docs:check
 node examples/two-agents.mjs
 archive=$(npm pack --silent --offline --ignore-scripts --pack-destination "$scratch")
 npm install --prefix "$scratch/client" --ignore-scripts --offline --no-audit --no-fund "$scratch/$archive"

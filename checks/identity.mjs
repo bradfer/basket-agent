@@ -154,11 +154,11 @@ for (const scenario of [
   if (scenario === 'late')
     room.dispatch(
       agent,
-      { type: 'request', revision: 1, key: 'late', item: { id: 'tea', pack: '80 bags', qty: 1 } },
+      { type: 'request', revision: 2, key: 'late', item: { id: 'tea', pack: '80 bags', qty: 1 } },
       now,
     )
   if (scenario === 'withdraw')
-    room.dispatch(owner, { type: 'revoke', key: 'withdraw', revision: 1 }, now)
+    room.dispatch(owner, { type: 'revoke', key: 'withdraw', revision: 2 }, now)
   if (['revocation', 'replacement', 'late', 'withdraw'].includes(scenario)) {
     denied(() => room.reviewHandoff(owner, actual, now))
   } else {

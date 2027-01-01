@@ -337,8 +337,10 @@ test('frontier gap cases fail honestly instead of being hidden', () => {
   const frontier = loadDataset('frontier')
   const approveRevision = frontier.find((c) => c.id === 'FRONT-01')
   const scored = runCase(approveRevision)
-  assert.equal(scored.passed, false)
-  assert.equal(scored.outcome, 'revision_unchanged_on_approve')
+  assert.equal(scored.passed, true)
+  assert.equal(scored.outcome, 'revision_incremented_on_approve')
+  assert.equal(runCase(frontier.find((c) => c.id === 'FRONT-02')).passed, true)
+  assert.equal(runCase(frontier.find((c) => c.id === 'FRONT-03')).passed, false)
 })
 
 // --- E-06 host-sim ---

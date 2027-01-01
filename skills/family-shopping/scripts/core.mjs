@@ -1,3 +1,4 @@
+import { createTracer } from './trace.mjs'
 import { isDeepStrictEqual as same } from 'node:util'
 function need(ok, code) {
   if (!ok) throw new Error(code)
@@ -239,12 +240,14 @@ export function household(initial, roles) {
         state.requests = []
         state.approval = null
       } else if (action.type === 'approve') {
+        need(!state.approval, 'approval_active')
         const plan = planShop({ policy: state.policy, quotes: action.quotes }, now)
         need(
           !state.requests.length && plan.recommendation && same(plan.recommendation, action.cart),
           'approval_blocked',
         )
         state.approval = structuredClone(action.cart)
+        state.policy.revision++
       } else if (action.type === 'revoke') {
         state.approval = null
         state.policy.revision++
@@ -264,7 +267,7 @@ export function household(initial, roles) {
 }
 
 // Opt-in single-process pilot. Host assigns a fresh opaque run ID and owns the private journal.
-export function auditedHousehold(initial, roles, { runId, append } = {}) {
+export function auditedHousehold(initial, roles, { runId, append, onTrace } = {}) {
   need(
     typeof runId === 'string' &&
       /^[A-Za-z0-9_-]{8,80}$/.test(runId) &&
@@ -282,10 +285,13 @@ export function auditedHousehold(initial, roles, { runId, append } = {}) {
     'stale_revision',
     'owner_only',
     'approval_blocked',
+    'approval_active',
     'unsupported_action',
     'invalid_request',
     'duplicate_requestId',
   ])
+  let timestamp
+  const tracer = createTracer({ runId, onTrace, now: () => timestamp })
   let seq = 0,
     locked = false,
     busy = false
@@ -340,6 +346,19 @@ export function auditedHousehold(initial, roles, { runId, append } = {}) {
       } catch {
         locked = true
         throw Error('journal_unavailable')
+      }
+      // Trace only acknowledged decisions. Replaying a key grants nothing new.
+      if (tracer.enabled) {
+        timestamp = now
+        if (seq === 1) tracer.emit('run.started', { revision: before })
+        if (operation === 'approve' && outcome !== 'retry') {
+          tracer.emit(reason ? 'approval.denied' : 'approval.granted', {
+            revision: event.after,
+            outcome,
+          })
+        } else if (operation === 'revoke' && outcome === 'accepted') {
+          tracer.emit('approval.revoked', { revision: event.after, outcome })
+        }
       }
       if (reason) throw Error(reason)
       return result

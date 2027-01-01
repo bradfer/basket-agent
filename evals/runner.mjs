@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { demo } from '../skills/family-shopping/scripts/demo.mjs'
-import { planShop, household } from '../skills/family-shopping/scripts/core.mjs'
+import { planShop, auditedHousehold } from '../skills/family-shopping/scripts/core.mjs'
 import { run } from '../skills/family-shopping/scripts/tools.mjs'
 import { validateTraceEvent } from '../skills/family-shopping/scripts/trace.mjs'
 import { isReasonCode } from '../skills/family-shopping/scripts/reason-codes.mjs'
@@ -178,7 +178,12 @@ function runHouseholdCase(testCase, now) {
   // Host-only household surface: approve, then report what observability can
   // and cannot yet see. Frontier cases document the gaps honestly.
   const fixture = demo(now)
-  const room = household(fixture.policy, { owner: 'owner' })
+  const traces = []
+  const room = auditedHousehold(fixture.policy, { owner: 'owner' }, {
+    runId: 'eval-household',
+    append: () => true,
+    onTrace: (event) => traces.push(event),
+  })
   const cart = planShop(fixture, now).recommendation
   room.dispatch(
     'owner',
@@ -193,10 +198,12 @@ function runHouseholdCase(testCase, now) {
         may_pay: false,
         revision,
       },
-      traces: [],
+      traces,
     }
   }
-  return { result: { status: 'approval_not_traced', may_pay: false, revision }, traces: [] }
+  const granted = traces.some((e) => e.type === 'approval.granted' && e.revision === revision)
+  const status = granted ? 'approval_granted_traced' : 'approval_not_traced'
+  return { result: { status, may_pay: false, revision }, traces }
 }
 
 function runStockCase(testCase, now) {
@@ -323,7 +330,9 @@ export function runCase(testCase, now = EVAL_NOW) {
       ;({ result, traces: stockTraces } = runStockCase(testCase, now))
       traces.push(...stockTraces)
     } else if (testCase.kind?.startsWith('household-')) {
-      ;({ result } = runHouseholdCase(testCase, now))
+      const observed = runHouseholdCase(testCase, now)
+      result = observed.result
+      traces.push(...observed.traces)
     } else {
       result = run(testCase.tool, materialise(testCase, now), {
         onTrace: (event) => traces.push(event),

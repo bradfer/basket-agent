@@ -93,7 +93,8 @@ test('agents cannot approve or silently overwrite', () => {
 test('late request cancels previous approval', () => {
   const { s, approve, req, cart } = setup()
   s.dispatch('owner', approve)
-  s.dispatch('b', req)
+  assert.throws(() => s.dispatch('b', req), /stale_revision/)
+  s.dispatch('b', { ...req, revision: 2 })
   assert.equal(s.consume(cart).matched, false)
 })
 test('changed cart stops and consumes approval', () => {
@@ -114,7 +115,7 @@ test('revocation and expiry', () => {
   for (const revoke of [true, false]) {
     const { s, approve, cart } = setup()
     s.dispatch('owner', approve)
-    if (revoke) s.dispatch('owner', { type: 'revoke', revision: 1, key: 'stop' })
+    if (revoke) s.dispatch('owner', { type: 'revoke', revision: 2, key: 'stop' })
     assert.equal(s.consume(cart, revoke ? Date.now() : cart.expires).matched, false)
   }
 })

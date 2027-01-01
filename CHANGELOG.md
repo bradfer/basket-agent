@@ -1,5 +1,12 @@
 # Change record
 
+## Unreleased · 2 January 2027
+
+Household approval now increments revision. Hosts must use the returned
+revision for subsequent changes and revoke before direct replacement.
+Audited rooms can opt into redacted decision traces. CI verifies proof
+and generated documentation. See ADR 0002 before upgrading.
+
 ## Unreleased · 30 December 2026
 
 ### Discoverability and distribution

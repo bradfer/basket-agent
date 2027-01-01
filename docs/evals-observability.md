@@ -81,8 +81,9 @@ record stays an open question, labelled as such.
   stale revision. Any approved/recommended outcome here is a severity-1
   guardrail breach. Must pass 100%, breaches must be 0.
 - **Frontier** (tracked, non-blocking): known-hard gaps scored honestly —
-  approve-not-incrementing-revision (DD-002), household dispatch not yet
-  traced, shrinkflation under an unchanged pack label, human TTFV not yet
+  FRONT-01 and FRONT-02 also have mandatory regression tests for
+  revision advancement and acknowledged approval tracing. Outstanding
+  gaps include shrinkflation, vision accuracy and human TTFV not yet
   measured. Regressions need a debug-diary entry explaining accept-or-fix.
 - **Host-sim** (blocking, simulated): onboarding host behaviour. Labelled
   simulated in every report; the human pilot replaces it with measured
