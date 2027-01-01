@@ -2,7 +2,7 @@
 
 # Basket prompt pack — compatibility mode for agents without skills/MCP
 
-> **Compatibility mode. Weaker by design — not the headline Add Basket experience.** Add tested weekly-shop rules to the agent you already use via the skill/MCP route where possible; plug in the rules, keep the judgement. This copy-paste block gives an agent the Basket rules as instructions only. Nothing enforces them in code: no tested guardrails, no trace, no evals. Prefer the Skill pack or MCP server where your agent supports them. This pack exists so nobody has to write the long instruction list themselves.
+> **Compatibility mode. Weaker by design — not the headline Add Basket experience.** Your agent should never buy the wrong thing for your household via the skill/MCP route where possible; plug in the rules, keep the judgement. This copy-paste block gives an agent the Basket rules as instructions only. Nothing enforces them in code: no tested guardrails, no trace, no evals. Prefer the Skill pack or MCP server where your agent supports them. This pack exists so nobody has to write the long instruction list themselves.
 
 Copy into your personal agent, then add your household policy (see [household-policy.md](household-policy.md)):
 

@@ -28,9 +28,9 @@ export function buildCard() {
   return {
     schema: 'basket.capability-card.v1',
     name: 'Basket',
-    headline: 'Add tested weekly-shop rules to the agent you already use',
+    headline: 'Your agent should never buy the wrong thing for your household',
     trustLine: 'Plug in the rules. Keep the judgement.',
-    job: 'Weekly family grocery shop loop HAVE -> NEED -> BUY -> USE -> LEARN: check fridge/pantry stock, flag duplicates, surface food to use first, compare supplied totals including delivery, and stop for exact-total owner approval.',
+    job: 'Prevent the wrong household purchase: record never-buy, stated diet/allergen and care needs (no allergen-safety claim), brands that matter, budget and approver; check stock and duplicates; stop for exact-total approval; receipt what was requested, caught, changed and approved. Weekly shop loop HAVE -> NEED -> BUY -> USE -> LEARN is the repeat loop.',
     version: pkg.version,
     licence: pkg.license,
     may_pay: false,
@@ -42,6 +42,9 @@ export function buildCard() {
       mcp: server.name,
     },
     triggers: [
+      'a household where a wrong item genuinely hurts: stated allergy, medical diet or care needs (ask, never substitute; no safety claim)',
+      'one person carrying all household memory and being asked repeatedly',
+      'a deadline event shop with several contributors',
       'planning a weekly family grocery shop',
       'merging two household shopping lists',
       'checking fridge or pantry stock before buying',

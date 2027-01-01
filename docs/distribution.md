@@ -9,7 +9,7 @@ by this baseline.
 
 ## Language stack — thesis is not step one
 
-- Product headline: **Add tested weekly-shop rules to the agent you already use.**
+- Product headline: **Your agent should never buy the wrong thing for your household.**
 - Plain explanation: Basket checks fridge/pantry, flags duplicates and food to use first, compares supplied totals, stops for exact approval; no live prices, ordering or payment.
 - Primary action **Add Basket** (default Weekly shop: on; M1–M11 under Customise), secondary **Try the fictional shop**.
 - Trust line: **Plug in the rules. Keep the judgement.**

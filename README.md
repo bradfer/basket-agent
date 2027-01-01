@@ -1,28 +1,26 @@
-# Basket — AI Grocery Shopping Skills for Personal Agents
+# Basket — catch the household shopping mistake before you approve it
 
 [![Basket tests](https://github.com/bradfer/basket-agent/actions/workflows/test.yml/badge.svg)](https://github.com/bradfer/basket-agent/actions/workflows/test.yml)
 
-## Add tested weekly-shop rules to the agent you already use.
+## Your agent should never buy the wrong thing for your household.
 
-Basket is an open-source grocery shopping skill and collection of MCP tools that help personal AI agents manage a family's weekly grocery shop.
+Basket is an open-source skill and collection of MCP tools for personal AI agents. It exists to prevent one expensive, embarrassing or exhausting mistake: buying what your household cannot use, already has, or never approved.
 
-It helps your agent work out what you already have, what you need, what to use first and what requires your approval.
+It matters most where “wrong” genuinely hurts: a child or adult with an allergy, medical diet or care need (Basket records what you state and asks instead of substituting — it makes **no allergen-safety claim** and labels must always be checked); the one person carrying all the household memory; and a deadline event with several contributors. The weekly shop is the repeat loop, not the pitch.
 
 **Plug in the rules. Keep the judgement.**
 
 [Add Basket](#add-basket) · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
 
-## What can Basket help with?
+## What mistake does it prevent?
 
-- Combine shopping lists from multiple household members.
-- Check proposed purchases against fridge and pantry inventory.
-- Flag duplicate purchases.
-- Identify food that should be used first.
-- Build a weekly grocery shopping list.
-- Compare supplied supermarket basket totals and delivery costs.
-- Apply household shopping preferences and spending rules.
-- Request approval for the exact proposed total.
-- Record shopping decisions and supporting evidence.
+- A substitution nobody approved, for a household where the wrong item is not a minor annoyance.
+- Two people buying the same thing because neither knew the other had.
+- Buying what is already in the cupboard, or missing what runs out.
+- A total, item or fee changing after approval and nobody noticing.
+- The load-carrier being asked, again, what the household has and cannot have.
+
+Existing capabilities only: household profile (never-buy, stated diet/allergen needs, brands that matter, budget, who approves), stock and duplicate checks, exact-total approval, and a receipt of what was requested, caught, changed, approved and arrived.
 
 ## How it works
 
@@ -42,7 +40,7 @@ Your personal agent handles the conversation. Basket supplies the shopping rules
 
 ## Built for households and agent developers
 
-For households, Basket helps coordinate the weekly shop through an existing personal AI assistant.
+For households, Basket is the check before approval, through an existing personal AI assistant. **Pilot status: on hold — no invites are being sent.** New simulation or protocol surface is frozen unless a pilot failure names the need or a safety finding demands it.
 
 For developers, Basket provides a reusable grocery shopping skill, read-only MCP tools and modular Node.js capabilities for building household shopping workflows.
 
@@ -112,7 +110,7 @@ not a current capability and no allergen-safety claim is made.
 
 ## What an agent can use
 
-Basket packages tested weekly-shop rules for personal agents — plug in the rules, keep the judgement. The current product is household intelligence, starting with the weekly grocery shop. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
+Basket packages tested mistake-prevention checks for personal agents — plug in the rules, keep the judgement. The weekly grocery shop is the repeat loop; prevented mistakes are the product. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
 
 **LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Distribution baseline](docs/distribution.md) · [Reviewer handoff](docs/release-handoff.md)
 
@@ -258,7 +256,7 @@ For a read-only trial, use the [hosted connector guide](https://basket-slips.bra
 
 ## Looking for a technical co-maintainer
 
-Basket helps families delegate the weekly shop to an AI agent without giving up control: less mental load, fewer duplicates and wasted trips, and the important decisions stay with you. Plug in the rules. Keep the judgement.
+Basket helps families stop an AI agent buying the wrong thing: fewer unapproved substitutions and duplicates, less mental load on whoever remembers everything, and the important decisions stay with you. Plug in the rules. Keep the judgement.
 
 Personal open-source project, not monetised. Tested safety kernel/demo today: checks what you have, avoids duplicates, respects choices you keep, only proceeds on exact total you approved. Cannot pay, no live checkout, no allergen claim — deliberate.
 
