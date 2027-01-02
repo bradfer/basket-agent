@@ -1,14 +1,16 @@
 # Basket documentation
 
-Basket helps you catch a shopping mistake before you approve a cart.
-Start with the list you already have. The household decides what changes
-and handles checkout. Basket cannot order, pay, verify live stock or
-guarantee allergen safety.
+Basket helps a personal agent check a proposed shop against the household’s
+needs. Start with the list you already have. A useful review can end with
+no purchase. The household handles checkout. Basket cannot order, pay,
+verify live stock or guarantee allergen safety.
 
 ## Start with a task
 
 | I want to… | Start here | What to expect |
 | --- | --- | --- |
+| Understand the product | [Whose interests does the shopping agent serve?](household-interest.md) | Intent, commercial independence and limits |
+| Present Basket | [Competition and demo brief](presenting-basket.md) | Short pitch, walkthrough and evidence boundaries |
 | Check a list | [Example week](example-week.md) · [Prompts](prompt-pack.md) | A fictional shop and questions you can reuse |
 | Run the first household trial | [Pilot guide](busy-families-pilot.md) | A supervised review, with external recruitment paused |
 | Add Basket to an agent | [Installation](../README.md#add-basket) · [Quick start](../README.md#quick-start) | An installation pin and a fictional test |
@@ -75,6 +77,7 @@ Check the installed revision before relying on behaviour from main.
 
 | Information | Edit here |
 | --- | --- |
+| Product principles and public claims | Update the household principle first, then its examples in the presentation brief and README. |
 | Household workflow or host instructions | The relevant guide above. For the five shared guides edit the source in docs, then run `npm run docs:sync`. The [generator](https://github.com/bradfer/basket-agent/blob/main/checks/sync-docs.mjs) lists them. Other skill references are maintained in place. |
 | Runtime behaviour | Code and tests first. Explain the decision in the relevant ADR and update the affected guide. |
 | Installation and release | The [README](../README.md) owns the pin. [Publishing](https://github.com/bradfer/basket-agent/blob/main/PUBLISHING.md) owns the release steps. [Audit](https://github.com/bradfer/basket-agent/blob/main/AUDIT.md) owns verification and rollback. |

@@ -6,6 +6,14 @@
 Use an ordinary list. Household members keep control of purchases.
 Keep personal details, raw receipts and observations outside this repository.
 
+## What counts as a useful decision?
+
+Apply the [household principle](household-interest.md). Ask what the household
+would have done with its ordinary list and what changed after the review.
+A deliberate choice left open can be a good outcome. A skipped item that
+causes a second trip is a miss. Include time spent correcting the review.
+If the alternative is unknown, leave the benefit unmeasured.
+
 ## Start a shop
 
 > Here is our usual list. Flag likely duplicates and anything we might
