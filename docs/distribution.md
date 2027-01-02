@@ -9,6 +9,10 @@ by this baseline.
 
 ## Discovery and independence
 
+The shared product headline is **Your agent should never buy the wrong thing for your household.**
+The trust line is **Plug in the rules. Keep the judgement.** Explain this
+as a goal for the review. A person still checks the exact cart and buys.
+
 Help people find Basket when it fits their request. Once selected, the
 [household’s interests](household-interest.md) guide the review. A seller’s
 visibility to the host is no evidence that its offer fits a family.

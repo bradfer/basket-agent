@@ -2,6 +2,8 @@
 
 [![Basket tests](https://github.com/bradfer/basket-agent/actions/workflows/test.yml/badge.svg)](https://github.com/bradfer/basket-agent/actions/workflows/test.yml)
 
+## Your agent should never buy the wrong thing for your household.
+
 **A supermarket can tell your agent which pack costs less per item. Who tells it you already have enough at home?**
 
 Basket is an open-source grocery shopping skill and collection of read-only MCP tools for personal AI agents. Start with your usual list. Check what you have, flag a questionable swap and leave the choices you enjoy making for the shop.
@@ -9,6 +11,8 @@ Basket is an open-source grocery shopping skill and collection of read-only MCP 
 **The household sets the goal.** A retailer can supply an offer. It cannot buy priority under Basket’s [design principles](docs/household-interest.md). Sometimes the best decision is to buy nothing.
 
 Basket is a supervised prototype. You review the exact cart and handle checkout. Basket cannot order, pay or guarantee allergen safety. Always check labels.
+
+**Plug in the rules. Keep the judgement.**
 
 [Documentation](docs/README.md) · [Add Basket](#add-basket) · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
 
