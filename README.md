@@ -1,14 +1,14 @@
-# Basket — catch the household shopping mistake before you approve it
+# Basket — help your personal agent shop for your household
 
 [![Basket tests](https://github.com/bradfer/basket-agent/actions/workflows/test.yml/badge.svg)](https://github.com/bradfer/basket-agent/actions/workflows/test.yml)
 
-## Your agent should never buy the wrong thing for your household.
+**A supermarket can tell your agent which pack costs less per item. Who tells it you already have enough at home?**
 
-Basket is an open-source skill and collection of MCP tools for personal AI agents. It exists to prevent one expensive, embarrassing or exhausting mistake: buying what your household cannot use, already has, or never approved.
+Basket is an open-source grocery shopping skill and collection of read-only MCP tools for personal AI agents. Start with your usual list. Check what you have, flag a questionable swap and leave the choices you enjoy making for the shop.
 
-It matters most where “wrong” genuinely hurts: a child or adult with an allergy, medical diet or care need (Basket records what you state and asks instead of substituting — it makes **no allergen-safety claim** and labels must always be checked); the one person carrying all the household memory; and a deadline event with several contributors. The weekly shop is the repeat loop, not the pitch.
+**The household sets the goal.** A retailer can supply an offer. It cannot buy priority under Basket’s [design principles](docs/household-interest.md). Sometimes the best decision is to buy nothing.
 
-**Plug in the rules. Keep the judgement.**
+Basket is a supervised prototype. You review the exact cart and handle checkout. Basket cannot order, pay or guarantee allergen safety. Always check labels.
 
 [Documentation](docs/README.md) · [Add Basket](#add-basket) · [Try the fictional shop](https://basket-slips.bradleyferns.chatgpt.site/agents) · [Explore the modules](docs/modules.md) · [See an example week](docs/example-week.md)
 
@@ -110,7 +110,7 @@ not a current capability and no allergen-safety claim is made.
 
 ## What an agent can use
 
-Basket packages tested mistake-prevention checks for personal agents — plug in the rules, keep the judgement. The weekly grocery shop is the repeat loop; prevented mistakes are the product. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
+Basket gives personal agents reusable checks for household shopping decisions. The [module directory](skills/family-shopping/modules.json) lists 11 callable **host modules**, their dependencies and the four related read-only MCP tools. Inspect it through `basket-agent modules` or the MCP resource `basket://modules`. Import `moduleMenu` from `@bradfer/basket-agent/household` in a trusted Node host. A client with only the four tools cannot execute the whole loop.
 
 **LEARN** uses four consecutive confirmed weeks, explicit consent and a versioned policy. Repeated shortages or waste can suggest a one-pack adjustment. The owner must accept it, and the host must check the version before saving. [Module boundaries](docs/modules.md) · [Independent trials](docs/agent-trials.md) · [Distribution baseline](docs/distribution.md) · [Review and release checks](https://github.com/bradfer/basket-agent/blob/main/AUDIT.md)
 
@@ -258,7 +258,7 @@ For a read-only trial, use the [hosted connector guide](https://basket-slips.bra
 
 ## Looking for a technical co-maintainer
 
-Basket helps families stop an AI agent buying the wrong thing: fewer unapproved substitutions and duplicates, less mental load on whoever remembers everything, and the important decisions stay with you. Plug in the rules. Keep the judgement.
+Help us test whether Basket makes a shared shop easier for the person who usually remembers everything. See the [presentation brief](docs/presenting-basket.md) for the idea and its limits.
 
 Personal open-source project, not monetised. Tested safety kernel/demo today: checks what you have, avoids duplicates, respects choices you keep, only proceeds on exact total you approved. Cannot pay, no live checkout, no allergen claim — deliberate.
 

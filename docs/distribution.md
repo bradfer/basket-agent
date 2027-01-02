@@ -7,13 +7,20 @@ activation after installation, and unaided quality are measured separately.
 No metadata change, release, marketplace edit or paid inference is implied
 by this baseline.
 
-## Language stack — thesis is not step one
+## Discovery and independence
 
-- Product headline: **Your agent should never buy the wrong thing for your household.**
-- Plain explanation: Basket checks fridge/pantry, flags duplicates and food to use first, compares supplied totals, stops for exact approval; no live prices, ordering or payment.
-- Primary action **Add Basket** (default Weekly shop: on; M1–M11 under Customise), secondary **Try the fictional shop**.
-- Trust line: **Plug in the rules. Keep the judgement.**
-- Brand thesis only: *plug in judgement, not prompts* — never the onboarding instruction or catalogue lead. Catalogue copy is intent-led with near-miss boundaries.
+Help people find Basket when it fits their request. Once selected, the
+[household’s interests](household-interest.md) guide the review. A seller’s
+visibility to the host is no evidence that its offer fits a family.
+Separate discovery and installation metrics from household outcomes.
+
+- Lead with the task. “Check our grocery list against what we already have.”
+- Explain that Basket works with the person’s existing assistant. Name the
+  integration mode and the limits on the offers it can see.
+- Keep the primary action **Add Basket** and the secondary action **Try the fictional shop**.
+- Use the [presentation brief](presenting-basket.md) for demos. This guide
+  does not change published catalogue metadata.
+
 - "Plugged in" means enabled in the household's agent, mode confirmed (code-enforced vs instruction-guided), household policy set, one guardrail demonstrated, and natural repeat activation next week — not a download, ZIP or pasted prompt. Where no one-tap route exists, say setup is manual/about two minutes.
 - Agensi baseline freeze: capture current `best_for`/rank/payload before changing metadata; no Agensi submission until baseline captured.
 

@@ -10,6 +10,13 @@ Start with the [documentation index](docs/README.md). Change the guide that owns
 - Outcome first: external copy describes impact in plain English, not
   internal flags or test counts.
 
+## Review the decision
+
+Read [Whose interests does the shopping agent serve?](docs/household-interest.md).
+Explain which household decision changes and which facts justify it.
+For offer comparisons, check that a commercial incentive alone cannot
+change the outcome. Report limits on coverage and any added household work.
+
 ## Run things
 
 ```sh

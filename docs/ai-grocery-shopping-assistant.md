@@ -2,19 +2,28 @@
 
 ## Problem
 
-Busy families re-decide the same weekly shop and buy duplicates.
+A list says “milk” twice. It cannot tell you whether two people want a carton each or both noticed the same empty bottle.
 
 ## Household scenario
 
-Two working parents both add milk; rice is already covered; olive oil is a Saturday hold.
+Two adults have added milk. They have enough rice. One wants to choose olive oil in the shop.
 
 ## Example request
 
-> Help me plan our weekly grocery shop and flag duplicates.
+> Check our list against what we have. Leave olive oil for Saturday. Flag anything that needs a decision.
 
 ## Expected Basket behaviour
 
-Basket checks have vs need, use-first, holds and exact-total approval; it does not order or pay.
+A supervised review might look like this:
+
+- **Buy** — no confirmed additions yet.
+- **Check** — “Milk appears twice. Do we need one carton or two?” Keep the request open.
+- **Choose in store** — olive oil stays on the list and outside the proposed total. The reviewer tracks it.
+- **Already covered** — rice, based on the household’s report. Correct this if the stock has changed.
+
+A special offer on two cartons cannot answer the quantity question.
+See [how household intent guides the review](household-interest.md).
+When the cart is ready, check the exact total before approval. The person handles checkout.
 
 ## Install or integrate
 

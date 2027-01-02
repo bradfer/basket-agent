@@ -2,6 +2,8 @@
 
 ## Unreleased · Documentation
 
+Added the household decision principle and competition walkthrough. Aligned the overview, distribution guidance, pilot and contributor review. No changes to runtime, pricing or permissions.
+
 Added a single documentation index and automated guide coverage and link
 checks. Clarified internal pilot scope and labelled historical guidance.
 No runtime changes. Revert this documentation commit to restore the prior layout.
